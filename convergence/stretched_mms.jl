@@ -18,6 +18,11 @@ const SPACINGS = (("both sides", (x = ClusteredSpacing(1.5), y = ClusteredSpacin
                   ("west and north", (x = ClusteredSpacing(2.0; toward = :west), y = ClusteredSpacing(2.0; toward = :north))),
                   ("maps", (x = MappedSpacing(ξ -> ξ^2 * (3 - 2ξ) * 0.6 + 0.4ξ), y = MappedSpacing(ξ -> expm1(2ξ) / expm1(2)))))
 
+# The geometric progression begun a quarter of the way along, both along x and y, so that round a
+# periodic box its sevenfold jump lies inside the domain, on a slope of the Taylor–Green vortex.
+geometric(ξ) = expm1(2ξ) / expm1(2)
+const SAWTOOTH = MappedSpacing(ξ -> (η = ξ + 0.25; floor(η) + geometric(η - floor(η)) - geometric(0.25)))
+
 # From 2ν where the fluid is at rest down to 0.2ν, with the relaxation time the problem's own
 # (studies/viscosity_mms.jl).
 carreau(pb) = (ν = SCFD.viscosity(pb); Carreau(zero_shear = 2ν, infinite_shear = 0.2ν,
@@ -60,12 +65,12 @@ function stretched_mms(; ns = (16, 32, 64, 128), tend = 0.25)
         show_orders("$(nameof(typeof(ts))), $lab, scalar", r.ec.c, r.order_c.c)
     end
 
-    # The TVD limiters take their ratios of differences along the indices, which stays second order
-    # where the spacing is smooth. Across a periodic side the widths of cells clustered toward one
-    # end jump (14-fold west and north, 7-fold along the geometric map), and there they clip. A
-    # scalar under Dirichlet sides, carried by the manufactured flow between walls and by the
-    # periodic Taylor–Green vortex, with uniform cells for comparison; the velocity's order with the
-    # vortex only, since next to a wall the velocity's limiters fall back to upwind.
+    # The TVD limiters take the ratios of slopes, so that they stay second order where the widths jump,
+    # as those of cells clustered toward one end do across a periodic side (14-fold west and north,
+    # 7-fold along the geometric map): there the vortex's velocity is largest, where every limiter
+    # clips. On the sawtooth the jump lies on a slope. A scalar under Dirichlet sides, carried by the
+    # manufactured flow between walls and by the periodic Taylor–Green vortex, with uniform cells for
+    # comparison; the velocity's order with the vortex only.
     println("\nMAC2 on stretched grids, TVD convection (κ = 0.02, RK3-CN, t = $tend), N = $ns")
     tg = TaylorGreenVortex(periodic = true)
     for scheme in (VanLeer(), Koren()), (name, pb, s) in (("walls", ms, :dirichlet), ("periodic", tg, :periodic)),
@@ -74,6 +79,10 @@ function stretched_mms(; ns = (16, 32, 64, 128), tend = 0.25)
         r = mms_convergence(n -> MAC2(n; scheme, sp...), ns; pb = WithScalars(pb, (; c)), tend)
         s === :periodic && show_orders("$(nameof(typeof(scheme))), $name, $lab, velocity", r.eu, r.order_u)
         show_orders("$(nameof(typeof(scheme))), $name, $lab, scalar", r.ec.c, r.order_c.c)
+    end
+    for scheme in (VanLeer(), Koren(), Central())
+        r = mms_convergence(n -> MAC2(n; scheme, x = SAWTOOTH, y = SAWTOOTH), ns; pb = tg, tend)
+        show_orders("$(nameof(typeof(scheme))), periodic, sawtooth, velocity", r.eu, r.order_u)
     end
 
     println("\nMAC2 on stretched grids, a variable viscosity and density (walls, RK3-CN, t = $tend), N = $ns")
