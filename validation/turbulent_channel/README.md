@@ -185,10 +185,10 @@ y/δ = 0.996, and over all the DNS's points the peaks of k⁺ are 0.2% higher at
   k-ω's and SST's 41% to 44% below. All four peak further from the wall: the k-ε models at
   y⁺ = 21 to 25 and the k-ω models at 29 to 47, against 15 to 18.
 - **Launder and Sharma's model also has the laminar solution, k = 0.** Started from the default
-  fields with dt = 0.2 on a channel 16 long (the same Courant number along it), its turbulence died
-  away at Re_τ = 587 on 256 cells, and the flow went to the laminar channel's U_b⁺ = Re_τ/3. With
-  dt = 0.05 it reached the turbulent solution at every Re_τ and on every grid here. Chien's model
-  reached the same solution with either step.
+  fields, it goes there if the substeps of k and ε̃ are too long while the turbulence builds up. On a
+  channel 16 long at Re_τ = 587 on 256 cells its turbulence died away with dt = 0.05 as with 0.2
+  when the substeps followed the cells' length alone; MAC2 now counts no cell as longer than half
+  the channel's height, and the turbulence survives with either step.
 
 ## Running it
 
