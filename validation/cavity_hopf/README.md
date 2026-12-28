@@ -61,14 +61,38 @@ cells, would take about eight times as long as the 512² runs. The extension of 
 amplitude at which the flow saturates at Re = 8500 on 256² cells: small enough to decay at the
 linear rate.
 
+### From the eigenvalues
+
+[linear_stability.jl](linear_stability.jl) finds the same bifurcation without following the
+oscillation in time. `steady_state` solves for the steady flow at Re = 1000, 2500, 5000, 6500 and
+8000, each from the one before, and `leading_modes` for the least stable eigenvalues σ ± iω of the
+flow linearized about it; the secant method, from Re = 8000 and 8150, then moves Re to where σ
+vanishes. On 256 × 256 cells:
+
+| Re | σ | ω |
+|---|---|---|
+| 8000 | −0.007040 | 2.7576 |
+| 8150 | −0.002379 | 2.7529 |
+| 8226.6 | +0.000034 | 2.7505 |
+| 8225.5 | 0.000000 | 2.7505 |
+
+So Re_c = 8225.5 and ω_c = 2.7505, 0.03% below the runs' 8228.3 and 2.7512 on the same grid. The
+rates differ from the runs' by 1.5% at Re = 8000 and 0.1% at 8150, the frequencies by at most 0.05%.
+At Re = 8226.6 the steady flow is already unstable, and Newton's method finds it all the same.
+
+The linear solver, GMRES, keeps its vectors in memory: at Re = 8000 on this grid 200 are too few for
+Newton's method to converge in 100 iterations, and the script allows 1000, about 1.6 GB.
+
 ## Running
 
 ```bash
 julia --project=examples examples/cavity_hopf/cavity_hopf.jl          # N = 256 and 512 (about 6 hours)
 julia --project=examples examples/cavity_hopf/cavity_hopf.jl 256      # N = 256 only (about 35 minutes)
+julia --project=examples examples/cavity_hopf/linear_stability.jl     # N = 256 from the eigenvalues (about two hours)
 ```
 
 The study prints the tables above and plots the maxima of ∂²u/∂t² at the first probe against time,
 on a logarithmic scale, in `results/cavity_hopf.png`. The CI check, test.jl, tests `oscillation` on
-known signals and runs the cavity at Re = 1000 on 32 × 32 cells, from rest and continued from its
-own state.
+known signals, runs the cavity at Re = 1000 on 32 × 32 cells, from rest and continued from its own
+state, computes the least stable oscillating mode at Re = 1000 on 24 × 24 cells, and tests the
+search for the critical Reynolds number on a known growth rate.
