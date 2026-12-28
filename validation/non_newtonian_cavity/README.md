@@ -77,7 +77,7 @@ the same sign and of the same order:
 | 0.10 | −0.00052 | −0.00053 | −0.00150 | −0.00150 |
 | 0.05 | −0.00026 | −0.00026 | −0.00074 | −0.00074 |
 
-![Bingham plastic, creeping flow, Bn = 2](../../results/bingham_creeping_bn2.png)
+![Bingham plastic, creeping flow, Bn = 2](../../docs/assets/bingham_creeping_bn2.png)
 
 Each steady state takes about 1300 steps whatever the grid (1244, 1303 and 1361 from 64² to 256²),
 and fewer with a smaller M (709 with M = 200, 369 with M = 100): in creeping flow the residual falls
@@ -121,7 +121,7 @@ extrapolation's largest deviation, 9.3 × 10⁻⁴ at y = 0.92, exceeds that of 
 |u| and |v| over the cavity (Syrakos et al.'s L¹ norms) are 0.16% and 0.31% below theirs on 256²
 (1.05% and 1.76% on 128², 4.42% and 7.57% on 64²).
 
-![Bingham plastic, Re = 1000, Bn = 10](../../results/bingham_re1000_bn10.png)
+![Bingham plastic, Re = 1000, Bn = 10](../../docs/assets/bingham_re1000_bn10.png)
 
 The plastic is unyielded over the lower part of the cavity, where it barely moves, and in a zone
 inside the vortex. The steady states take 5587, 7764 and 11472 steps from 64² to 256² (5 s, 30 s
@@ -170,7 +170,7 @@ most, at n = 0.5: there at order 1.5 at Re = 100, and 0.9 at Re = 500, where it 
 little for its order to mean anything. The steady states take from 753 steps (Re = 100, n = 1.5,
 64²) to 23652 (Re = 500, n = 0.5, 256²).
 
-![Power-law fluids at Re = 100](../../results/power_law_re100.png)
+![Power-law fluids at Re = 100](../../docs/assets/power_law_re100.png)
 
 At Re = 100 on 256², the shear-thinning fluid (n = 0.5, left) is thinnest under the lid and
 reaches the cap in the floor's corners, and its vortex lies nearer the lid's downstream corner. The

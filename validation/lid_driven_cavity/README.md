@@ -39,7 +39,7 @@ by its polynomials at the table's points):
 | DGSEM, K = 4, p = 6 | 4.70e-3 | 8.93e-3 |
 | DGSEM, K = 8, p = 6 | 5.02e-3 | 9.24e-3 |
 
-![Ghia Re=100 comparison](../../results/ghia_re100.png)
+![Ghia Re=100 comparison](../../docs/assets/ghia_re100.png)
 
 From N = 32 on, the deviation no longer falls: it approaches about 5e-3 in u and 9e-3 in v, the
 accuracy of the table itself. MAC4's N = 64 and N = 128 solutions agree to 4e-5 at the table's
