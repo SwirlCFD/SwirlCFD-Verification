@@ -1,7 +1,7 @@
 # CI check of the capillary wave, run by test/runtests.jl. To run it alone, set the test environment
 # up as in the README's Tests section, then julia --project=test examples/capillary_wave/test.jl.
 # The full study is capillary_wave.jl.
-using Test, IncompressibleCFD
+using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 
 # Prosperetti's amplitude in this case against the table of Basilisk's capillary wave test
@@ -9,7 +9,7 @@ include(joinpath(@__DIR__, "helpers.jl"))
 # and at the table's end.
 @testset "Prosperetti's solution" begin
     pb = CapillaryWave()
-    ω0 = IncompressibleCFD.capillary_frequency(pb)
+    ω0 = SwirlCFD.capillary_frequency(pb)
     @test ω0 ≈ 11.1366559937 rtol = 1e-10
     @test prosperetti(0.0, pb) ≈ pb.a0 rtol = 1e-12
     for (τ, a) in ((3.42266, 7.2979e-3), (24.9753, 5.8946e-4))

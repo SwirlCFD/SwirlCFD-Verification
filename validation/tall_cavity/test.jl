@@ -1,7 +1,7 @@
 # CI check of the 8:1 cavity, run by test/runtests.jl. To run it alone, set the test environment up
 # as in the README's Tests section, then julia --project=test examples/tall_cavity/test.jl. The
 # full study is christon.jl.
-using Test, IncompressibleCFD
+using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 
 @testset "the oscillation helper" begin
@@ -33,7 +33,7 @@ speed(st) = maximum(abs(st.U[i, j+1] + st.U[i+1, j+1]) + abs(st.V[i+1, j] + st.V
     st, g = s.state, s.state.grid
     p = probe(st)
     @test s.divmax < 1e-12
-    @test peak[] < 1.1 * IncompressibleCFD.velocity_scale(tall_cavity())
+    @test peak[] < 1.1 * SwirlCFD.velocity_scale(tall_cavity())
     @test abs(p.ε12) < 1e-12
     @test maximum(abs(ψ_vertex(st.U, g.dy, i, g.Ny + 1)) for i in 1:g.Nx+1) < 1e-12
     @test p.u1 > 0 && p.θ1 > 0 && p.ψ1 < 0 && p.nu > 1
@@ -45,13 +45,13 @@ end
 # cavity, ∫ u·u dA = 8³/9 + 8⁵/20 and ∫ ω² dA = 8/3.
 @testset "the DGSEM's probe on known fields" begin
     pb, d = tall_cavity(), DGSEM(2, 16, 4)
-    st = ICFD.initial_state(d, pb)
+    st = SCFD.initial_state(d, pb)
     m = st.mesh
     st.U .= [x * y for x in m.x.x, y in m.y.x]
     st.V .= [-y^2 / 2 for x in m.x.x, y in m.y.x]
     st.C.T .= [0.5 - x for x in m.x.x, y in m.y.x]
     st.P .= [x - y^2 for x in m.x.xp, y in m.y.xp]
-    ICFD.apply_scalar_bc!(d, ICFD.workspace(d, pb, RK3CN()), st, pb, 0.0)
+    SCFD.apply_scalar_bc!(d, SCFD.workspace(d, pb, RK3CN()), st, pb, 0.0)
     q = probe(st)
     (x1, y1), x4 = POINTS[1], POINTS[4][1]
     exact = (u1 = x1 * y1, v1 = -y1^2 / 2, θ1 = 0.5 - x1, ψ1 = x1 * y1^2 / 2, ω1 = -x1, ε12 = 0.0, ΔP14 = x1 - x4, nu = 1.0,
@@ -77,7 +77,7 @@ end
                  callback = (st, t, it) -> (peak[] = max(peak[], dg_speed(st))))
     p = probe(s.state)
     @test s.divmax < 1e-12
-    @test peak[] < 1.1 * IncompressibleCFD.velocity_scale(tall_cavity())
+    @test peak[] < 1.1 * SwirlCFD.velocity_scale(tall_cavity())
     @test abs(p.ε12) < 1e-12
     @test maximum(abs, dg_face_fluxes(s.state)) < 1e-12
     @test p.u1 > 0 && p.θ1 > 0 && p.ψ1 < 0 && p.nu > 1

@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 
 # MAC2's two fluids (two_fluids.jl, mac/two_fluids.jl): the order of accuracy in space against
 # manufactured_phase_field with TwoFluids, densities 10 and 1 and viscosities 0.05 and 0.005, so

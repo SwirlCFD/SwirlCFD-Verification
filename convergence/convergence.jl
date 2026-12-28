@@ -1,4 +1,4 @@
-using IncompressibleCFD, Plots
+using SwirlCFD, Plots
 include(joinpath(@__DIR__, "..", "examples", "lid_driven_cavity", "helpers.jl"))   # interp1, profiles
 
 const OUT = joinpath(@__DIR__, "..", "results")

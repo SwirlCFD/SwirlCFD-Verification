@@ -5,7 +5,7 @@
 # its first run, and of Aland & Voigt's (2012) Model 3, for case 2 over t ≤ 2 too, and plots the
 # centre of mass, the rise velocity and the circularity against TP2D's in results/rising_bubble_1.png
 # and _2.png.
-using IncompressibleCFD, Plots, Printf
+using SwirlCFD, Plots, Printf
 import Downloads
 include(joinpath(@__DIR__, "helpers.jl"))
 

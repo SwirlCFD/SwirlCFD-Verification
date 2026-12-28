@@ -6,7 +6,7 @@
 # three grids at second order and the order they show, and at Re = 2500 the kinetic energy and the
 # enstrophy at t = 0.25, 0.5 and 0.75 against their Table 5. It plots the enstrophy against time in
 # results/dipole_wall.png.
-using IncompressibleCFD, Plots, Printf
+using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "..", "common.jl"))
 include(joinpath(@__DIR__, "helpers.jl"))
 

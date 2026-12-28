@@ -1,14 +1,14 @@
 # CI check of the cylinder in a channel, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then
 # julia --project=test examples/cylinder_channel/test.jl. The full study is cylinder_channel.jl.
-using Test, IncompressibleCFD
+using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 
 # The helpers against known answers: the fluid's cells, the surface pressure on a quadratic field,
 # and the cycle of a known periodic series.
 @testset "the helpers" begin
     pb = CylinderInChannel()
-    st = IncompressibleCFD.initial_state(MAC2(cells(20)...), pb)
+    st = SwirlCFD.initial_state(MAC2(cells(20)...), pb)
     g, fluid = st.grid, fluid_cells(st)
     # the cells inside the forcing points' fence are not the fluid's: all with their centres in the
     # cylinder, none further than a cell's diagonal out of it

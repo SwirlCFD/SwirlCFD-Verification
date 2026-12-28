@@ -23,7 +23,7 @@ end
     a = run_cavity(1000, 32; tend = 1.0)
     @test length(a.t) == a.steps ÷ 5 && all(length.(a.u) .== length(a.t))
     # on the same grid the continued run starts from the other's faces exactly
-    st = IncompressibleCFD.initial_state(MAC2(32), ContinuedCavity(1000, a.state))
+    st = SwirlCFD.initial_state(MAC2(32), ContinuedCavity(1000, a.state))
     g = st.grid
     @test maximum(abs(st.U[i, j] - a.state.U[i, j]) for i in 2:g.Nx, j in 2:g.Ny+1) < 1e-14
     @test maximum(abs(st.V[i, j] - a.state.V[i, j]) for i in 2:g.Nx+1, j in 2:g.Ny) < 1e-14

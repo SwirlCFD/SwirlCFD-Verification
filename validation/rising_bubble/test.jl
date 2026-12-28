@@ -26,10 +26,10 @@ include(joinpath(@__DIR__, "helpers.jl"))
     # perimeter the PLIC segments give within 0.3%: centred at a node, the circle runs nearly along
     # a cell's side in the 8 cells next to the ends of its axes, where they fall short (helpers.jl)
     pb = RisingBubble(case = 1, vof = true)
-    st = IncompressibleCFD.initial_state(MAC2(N, 2N), pb)
+    st = SwirlCFD.initial_state(MAC2(N, 2N), pb)
     q = vof_quantities(st, pb, N)
     @test q.yc ≈ 0.5 && q.vc == 0 && 1.02 < q.circ < 1.035
-    IncompressibleCFD.initial_fractions!(st.C.c, st.grid, IncompressibleCFD.Disk(0.5 + 0.3h, 0.5 + 0.7h, 0.25, false))
+    SwirlCFD.initial_fractions!(st.C.c, st.grid, SwirlCFD.Disk(0.5 + 0.3h, 0.5 + 0.7h, 0.25, false))
     q = vof_quantities(st, pb, N)
     @test isapprox(q.yc, 0.5 + 0.7h; rtol = 1e-4)
     @test q.circ ≈ 1 rtol = 3e-3
@@ -37,7 +37,7 @@ include(joinpath(@__DIR__, "helpers.jl"))
     # profile's π³ε²/3, 5.1% here, raising the circularity to 1.026 (the 0.5-contour's segments fall
     # short of the circle's perimeter by 0.1%)
     pb = RisingBubble(case = 1, level_set = true)
-    st = IncompressibleCFD.initial_state(MAC2(N, 2N), pb)
+    st = SwirlCFD.initial_state(MAC2(N, 2N), pb)
     q = vof_quantities(st, pb, N, :ψ)
     @test isapprox(q.yc, 0.5; atol = 1e-5) && q.vc == 0 && 1.025 < q.circ < 1.028
 end

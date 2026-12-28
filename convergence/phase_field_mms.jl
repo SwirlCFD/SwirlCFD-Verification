@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 
 # MAC2's phase fields (phase_field.jl, mac/phase_field.jl): the order of accuracy in space against
 # manufactured_phase_field, a phase field between 0.61 and 0.96 that the manufactured flow carries

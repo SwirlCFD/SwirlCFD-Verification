@@ -1,5 +1,5 @@
 # Helpers of the Rayleigh–Taylor example, shared by rayleigh_taylor.jl and the CI check test.jl.
-using IncompressibleCFD, LinearAlgebra
+using SwirlCFD, LinearAlgebra
 
 # The growth rate n of the fastest-growing mode e^{ikx + nt} of an inviscid fluid at rest of the
 # density ρ(y) between walls at y = 0 and H, gravity g: the vertical velocity w(y) solves

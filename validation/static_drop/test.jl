@@ -1,7 +1,7 @@
 # CI check of the static drop, run by test/runtests.jl. To run it alone, set the test environment
 # up as in the README's Tests section, then julia --project=test examples/static_drop/test.jl. The
 # full study is static_drop.jl.
-using Test, IncompressibleCFD
+using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 
 # The drop on 32 and 64 cells, ε = 2h and M = 0.01, from the flat-interface profile to a residual of
@@ -14,7 +14,7 @@ include(joinpath(@__DIR__, "helpers.jl"))
     errors = map((32, 64)) do N
         pb, s, peak = run_drop(N)
         st = s.state
-        φ0 = [pb.scalars.φ.initial(IncompressibleCFD.centre(st.grid, i, j)...) for i in 2:N+1, j in 2:N+1]
+        φ0 = [pb.scalars.φ.initial(SwirlCFD.centre(st.grid, i, j)...) for i in 2:N+1, j in 2:N+1]
         μ = chemical_potential(st, pb, :φ)
         @test s.residual <= 1e-10 && s.divmax < 1e-12
         @test max_velocity(st) < 1e-11

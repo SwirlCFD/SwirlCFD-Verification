@@ -1,10 +1,10 @@
 # Helpers for the large-eddy simulations of the cubic cavity at Re = 12 000, shared by the study
 # (cubic_cavity.jl) and the CI check (test.jl): the reference values, the cavity, and its energies,
 # gathered as the run goes.
-using IncompressibleCFD
+using SwirlCFD
 include(joinpath(@__DIR__, "..", "common.jl"))
 
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 
 # Bouffanais, Deville & Leriche (2007), Table II: the time averages of K, the volume integral of the
 # kinetic energy, and of κ, that of the fluctuations' kinetic energy, in the units of the half side
@@ -29,13 +29,13 @@ function kinetic_energy(U, V, W, g)
     Nx, Ny, Nz = g.Nx, g.Ny, g.Nz
     e = 0.0
     for k in 2:Nz+1, j in 2:Ny+1, i in 2:Nx
-        e += U[i, j, k]^2 * ICFD.gap(ax, i) * ICFD.width(ay, j) * ICFD.width(az, k)
+        e += U[i, j, k]^2 * SCFD.gap(ax, i) * SCFD.width(ay, j) * SCFD.width(az, k)
     end
     for k in 2:Nz+1, j in 2:Ny, i in 2:Nx+1
-        e += V[i, j, k]^2 * ICFD.width(ax, i) * ICFD.gap(ay, j) * ICFD.width(az, k)
+        e += V[i, j, k]^2 * SCFD.width(ax, i) * SCFD.gap(ay, j) * SCFD.width(az, k)
     end
     for k in 2:Nz, j in 2:Ny+1, i in 2:Nx+1
-        e += W[i, j, k]^2 * ICFD.width(ax, i) * ICFD.width(ay, j) * ICFD.gap(az, k)
+        e += W[i, j, k]^2 * SCFD.width(ax, i) * SCFD.width(ay, j) * SCFD.gap(az, k)
     end
     return e / 2 / H^3
 end

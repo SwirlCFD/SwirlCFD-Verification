@@ -1,4 +1,4 @@
-using IncompressibleCFD, Plots
+using SwirlCFD, Plots
 const OUT = joinpath(@__DIR__, "..", "results")
 
 function temporal_order(; N = 32, Re = 100.0, T = 0.4, tramp = 0.2,

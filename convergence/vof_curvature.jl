@@ -1,5 +1,5 @@
-using IncompressibleCFD, Printf, Random
-const ICFD = IncompressibleCFD
+using SwirlCFD, Printf, Random
+const SCFD = SwirlCFD
 
 # The height-function curvature of mac/volume_of_fluid.jl on circles of radius 2 to 40 cells, each
 # at 100 random centres within a cell, the volume fractions from initial_fractions!: the largest
@@ -15,19 +15,19 @@ function circle_curvature(; radii = (2, 3, 4, 5, 6, 8, 10, 20, 40), samples = 10
     for Rc in radii
         N = 2 * ceil(Int, Rc + 6)
         h = 1 / N
-        g = ICFD.Grid(N, N)
+        g = SCFD.Grid(N, N)
         C = zeros(N + 2, N + 2)
-        A = ICFD.VOFArrays(g)
+        A = SCFD.VOFArrays(g)
         err = Dict(p => 0.0 for p in (:heights, :fit, :midpoints, :zero))
         cells = Dict(p => 0 for p in keys(err))
         for _ in 1:samples
             x0, y0 = 0.5 + h * rand(rng), 0.5 + h * rand(rng)
-            ICFD.initial_fractions!(C, g, ICFD.Disk(x0, y0, Rc * h))
-            ICFD.vof_ghosts!(C, g, bcs)
-            ICFD.reconstruct!(A, C, g)
+            SCFD.initial_fractions!(C, g, SCFD.Disk(x0, y0, Rc * h))
+            SCFD.vof_ghosts!(C, g, bcs)
+            SCFD.reconstruct!(A, C, g)
             for j in 2:N+1, i in 2:N+1
                 0 < C[i, j] < 1 || continue
-                κ, path = widen ? (ICFD.cell_curvature!(A, C, g, false, false, i, j), nothing) :
+                κ, path = widen ? (SCFD.cell_curvature!(A, C, g, false, false, i, j), nothing) :
                                   three_columns(A, C, g, i, j)
                 path === nothing && (path = curvature_path(A, C, g, i, j))
                 err[path] = max(err[path], abs(κ * Rc - 1))
@@ -52,37 +52,37 @@ end
 # Which path MAC2's cell_curvature! takes in cell (i, j).
 function curvature_path(A, C, g, i, j)
     ds, σs = directions(A, i, j)
-    any(((d, σ),) -> !isnan(ICFD.height_curvature(C, g, false, false, i, j, d, σ)), zip(ds, σs)) && return :heights
+    any(((d, σ),) -> !isnan(SCFD.height_curvature(C, g, false, false, i, j, d, σ)), zip(ds, σs)) && return :heights
     n = 0
     for r in 1:2
         n = 0
         for (d, σ) in zip(ds, σs)
-            n = ICFD.column_positions!(A, C, g, false, false, i, j, d, σ, n, r)
+            n = SCFD.column_positions!(A, C, g, false, false, i, j, d, σ, n, r)
         end
-        ICFD.independent_positions(A, n) >= 3 && return :fit
+        SCFD.independent_positions(A, n) >= 3 && return :fit
     end
-    n = ICFD.segment_midpoints!(A, C, g, false, false, i, j)
-    return ICFD.independent_positions(A, n) >= 3 ? :midpoints : :zero
+    n = SCFD.segment_midpoints!(A, C, g, false, false, i, j)
+    return SCFD.independent_positions(A, n) >= 3 ? :midpoints : :zero
 end
 
 # Popinet's Algorithm 7 with the positions from the three columns only; returns (κ, path).
 function three_columns(A, C, g, i, j)
     ds, σs = directions(A, i, j)
     for (d, σ) in zip(ds, σs)
-        κ = ICFD.height_curvature(C, g, false, false, i, j, d, σ)
+        κ = SCFD.height_curvature(C, g, false, false, i, j, d, σ)
         isnan(κ) || return (κ, :heights)
     end
     n = 0
     for (d, σ) in zip(ds, σs)
-        n = ICFD.column_positions!(A, C, g, false, false, i, j, d, σ, n, 1)
+        n = SCFD.column_positions!(A, C, g, false, false, i, j, d, σ, n, 1)
     end
     path = :fit
-    if ICFD.independent_positions(A, n) < 3
-        n, path = ICFD.segment_midpoints!(A, C, g, false, false, i, j), :midpoints
-        ICFD.independent_positions(A, n) < 3 && return (0.0, :zero)
+    if SCFD.independent_positions(A, n) < 3
+        n, path = SCFD.segment_midpoints!(A, C, g, false, false, i, j), :midpoints
+        SCFD.independent_positions(A, n) < 3 && return (0.0, :zero)
     end
-    (x1, y1), (x2, y2) = ICFD.plic_segment(A.m1[i, j], A.m2[i, j], A.α[i, j])
-    κ = ICFD.parabola_curvature(A, n, A.m1[i, j], A.m2[i, j], ((x1 + x2) / 2 - 0.5, (y1 + y2) / 2 - 0.5))
+    (x1, y1), (x2, y2) = SCFD.plic_segment(A.m1[i, j], A.m2[i, j], A.α[i, j])
+    κ = SCFD.parabola_curvature(A, n, A.m1[i, j], A.m2[i, j], ((x1 + x2) / 2 - 0.5, (y1 + y2) / 2 - 0.5))
     return (isnan(κ) ? 0.0 : κ, path)
 end
 

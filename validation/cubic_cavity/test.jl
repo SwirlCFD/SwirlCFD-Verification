@@ -10,17 +10,17 @@ include(joinpath(@__DIR__, "helpers.jl"))
     # that in h³: at second order at least on clustered cells
     a = 0.6
     err = map((16, 32)) do N
-        st = ICFD.initial_state(cells(N, 1.2), cavity(WALE()))
+        st = SCFD.initial_state(cells(N, 1.2), cavity(WALE()))
         g = st.grid
-        st.U .= [a * sinpi(ICFD.face_at(g.xaxis, i)) * sinpi(ICFD.cell_at(g.yaxis, j)) * sinpi(ICFD.cell_at(g.zaxis, k))
+        st.U .= [a * sinpi(SCFD.face_at(g.xaxis, i)) * sinpi(SCFD.cell_at(g.yaxis, j)) * sinpi(SCFD.cell_at(g.zaxis, k))
                  for i in 1:N+1, j in 1:N+2, k in 1:N+2]
         abs(kinetic_energy(st.U, st.V, st.W, g) - a^2 / 2)
     end
     @test err[2] < 1e-6 * a^2 && err[1] / err[2] > 3.5
     # the time averages over whole blocks: a velocity of two magnitudes, in turn
-    st = ICFD.initial_state(cells(8, 1.2), cavity(WALE()))
+    st = SCFD.initial_state(cells(8, 1.2), cavity(WALE()))
     g = st.grid
-    shape = [sinpi(ICFD.face_at(g.xaxis, i)) * sinpi(ICFD.cell_at(g.yaxis, j)) for i in 1:9, j in 1:10, k in 1:10]
+    shape = [sinpi(SCFD.face_at(g.xaxis, i)) * sinpi(SCFD.cell_at(g.yaxis, j)) for i in 1:9, j in 1:10, k in 1:10]
     e = Energies(1.0)
     cb = gatherer(e, 1)
     for (n, t) in enumerate(0.05:0.1:1.95)                                     # 10 samples a block of h/U₀

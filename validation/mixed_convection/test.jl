@@ -1,7 +1,7 @@
 # CI check of the mixed convection in the lid-driven cavity, run by test/runtests.jl. To run it
 # alone, set the test environment up as in the README's Tests section, then
 # julia --project=test examples/mixed_convection/test.jl. The full study is iwatsu.jl.
-using Test, IncompressibleCFD
+using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 
 @testset "the problem" begin

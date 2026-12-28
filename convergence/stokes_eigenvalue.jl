@@ -1,4 +1,4 @@
-using IncompressibleCFD, LinearAlgebra
+using SwirlCFD, LinearAlgebra
 import Printf: @printf, @sprintf
 
 # Slowest decay rate of the discrete Stokes operator u -> P(lap u) with no-slip walls, a check
@@ -6,10 +6,10 @@ import Printf: @printf, @sprintf
 # eigenvalue of a clamped square plate). The operator is assembled column by column through the
 # interface (laplacian!, then project! with dt = 1) and its eigenvalues are computed densely.
 function stokes_rate(d, pb = LidDrivenCavity(Re = 1.0, ulid = 0.0))     # every wall at rest
-    ws = IncompressibleCFD.workspace(d, pb, RK3())
-    st = IncompressibleCFD.initial_state(d, pb)
+    ws = SwirlCFD.workspace(d, pb, RK3())
+    st = SwirlCFD.initial_state(d, pb)
     Nx, Ny = st.grid.Nx, st.grid.Ny
-    U, V = IncompressibleCFD.velocity(st)
+    U, V = SwirlCFD.velocity(st)
     L = map(zero, (U, V))
     iu = [CartesianIndex(i, j) for j in 2:Ny+1 for i in 2:Nx]       # interior faces
     iv = [CartesianIndex(i, j) for j in 2:Ny for i in 2:Nx+1]
@@ -17,11 +17,11 @@ function stokes_rate(d, pb = LidDrivenCavity(Re = 1.0, ulid = 0.0))     # every 
     J = zeros(length(unknowns), length(unknowns))
     for (k, (A, I)) in enumerate(unknowns)
         U .= 0; V .= 0; A[I] = 1.0
-        IncompressibleCFD.apply_bc!(d, st, pb, 0.0)
-        IncompressibleCFD.laplacian!(L, d, ws, st, pb, 0.0)
+        SwirlCFD.apply_bc!(d, st, pb, 0.0)
+        SwirlCFD.laplacian!(L, d, ws, st, pb, 0.0)
         U .= L[1]; V .= L[2]
-        IncompressibleCFD.apply_bc!(d, st, pb, 0.0)
-        IncompressibleCFD.project!(d, ws, st, 1.0, pb, 0.0)
+        SwirlCFD.apply_bc!(d, st, pb, 0.0)
+        SwirlCFD.project!(d, ws, st, 1.0, pb, 0.0)
         J[:, k] = [U[iu]; V[iv]]
     end
     λ = eigvals(J)
@@ -30,18 +30,18 @@ end
 
 # The same for the DGSEM, every velocity node an unknown (its walls are weak).
 function stokes_rate(d::DGSEM, pb = LidDrivenCavity(Re = 1.0, ulid = 0.0))
-    ws = IncompressibleCFD.workspace(d, pb, RK3())
-    st = IncompressibleCFD.initial_state(d, pb)
-    U, V = IncompressibleCFD.velocity(st)
+    ws = SwirlCFD.workspace(d, pb, RK3())
+    st = SwirlCFD.initial_state(d, pb)
+    U, V = SwirlCFD.velocity(st)
     L = map(zero, (U, V))
     n = length(U)
     J = zeros(2n, 2n)
     for k in 1:2n
         U .= 0; V .= 0
         k <= n ? (U[k] = 1.0) : (V[k-n] = 1.0)
-        IncompressibleCFD.laplacian!(L, d, ws, st, pb, 0.0)
+        SwirlCFD.laplacian!(L, d, ws, st, pb, 0.0)
         U .= L[1]; V .= L[2]
-        IncompressibleCFD.project!(d, ws, st, 1.0, pb, 0.0)
+        SwirlCFD.project!(d, ws, st, 1.0, pb, 0.0)
         J[:, k] = [vec(U); vec(V)]
     end
     λ = eigvals(J)

@@ -1,6 +1,6 @@
-using IncompressibleCFD
+using SwirlCFD
 import Printf: @printf, @sprintf
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 
 # Verification of the DGSEM (src/dgsem/) against the manufactured solution, all errors maxima over
 # the nodes (L∞):
@@ -14,9 +14,9 @@ const ICFD = IncompressibleCFD
 # The exact terms of the manufactured velocity (A = 1) at the velocity nodes of the mesh m.
 function exact_terms(m, pb)
     terms = map(CartesianIndices((m.x.N, m.y.N))) do I
-        x, y = ICFD.nodexy(m, Tuple(I)...)
-        Sx, Sx1, Sx2, Sx3 = ICFD.mms_S(pb, x, pb.Lx)
-        Sy, Sy1, Sy2, Sy3 = ICFD.mms_S(pb, y, pb.Ly)
+        x, y = SCFD.nodexy(m, Tuple(I)...)
+        Sx, Sx1, Sx2, Sx3 = SCFD.mms_S(pb, x, pb.Lx)
+        Sy, Sy1, Sy2, Sy3 = SCFD.mms_S(pb, y, pb.Ly)
         u, v = Sx * Sy1, -Sx1 * Sy
         (; u, v, cu = u * Sx1 * Sy1 + v * Sx * Sy2, cv = -u * Sx2 * Sy - v * Sx1 * Sy1,
            lu = Sx2 * Sy1 + Sx * Sy3, lv = -(Sx3 * Sy + Sx1 * Sy2))
@@ -28,14 +28,14 @@ maxerr(A, B, a, b) = max(maximum(abs, A .- a), maximum(abs, B .- b))
 
 function operator_errors(K, p, pb; c = 0.01)
     d = DGSEM(K, p)
-    st, ws = ICFD.initial_state(d, pb), ICFD.workspace(d, pb, RK3CN())
+    st, ws = SCFD.initial_state(d, pb), SCFD.workspace(d, pb, RK3CN())
     ex = exact_terms(st.mesh, pb)
     C, L = (similar(st.U), similar(st.V)), (similar(st.U), similar(st.V))
-    ICFD.convection!(C, d, ws, st, pb, 0.0)
-    ICFD.laplacian!(L, d, ws, st, pb, 0.0)
+    SCFD.convection!(C, d, ws, st, pb, 0.0)
+    SCFD.laplacian!(L, d, ws, st, pb, 0.0)
     st.U .= ex.u .- c .* ex.lu
     st.V .= ex.v .- c .* ex.lv
-    ICFD.implicit_viscous!(d, ws, st, c, pb, 0.0)
+    SCFD.implicit_viscous!(d, ws, st, c, pb, 0.0)
     return (convection = maxerr(C..., ex.cu, ex.cv), laplacian = maxerr(L..., ex.lu, ex.lv),
             viscous_solve = maxerr(st.U, st.V, ex.u, ex.v))
 end
@@ -70,7 +70,7 @@ function steady(; ps = (2, 3, 4), pmax = 8)
         end
         println("  by p, K = 4: p = 1:$pmax")
         e = [let d = DGSEM(4, p), s = simulate(pb, d, RK3CN(); tol = 1e-10)
-                 (ICFD.velocity_error(d, s.state, pb, s.t), ICFD.pressure_error(d, s.state, pb, s.t))
+                 (SCFD.velocity_error(d, s.state, pb, s.t), SCFD.pressure_error(d, s.state, pb, s.t))
              end for p in 1:pmax]
         @printf("    %-14s L∞ %s\n", "velocity", join((@sprintf("%.2e", x[1]) for x in e), " "))
         @printf("    %-14s L∞ %s\n", "pressure", join((@sprintf("%.2e", x[2]) for x in e), " "))

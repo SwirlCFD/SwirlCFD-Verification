@@ -1,5 +1,5 @@
 # Helpers of the rising bubble example, shared by rising_bubble.jl and the CI check test.jl.
-using IncompressibleCFD
+using SwirlCFD
 
 # The benchmark's time series from the FEATFLOW site, which rising_bubble.jl downloads into data/
 # on its first run (the site states no licence, so the repository does not store them): for each

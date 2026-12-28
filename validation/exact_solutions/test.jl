@@ -1,7 +1,7 @@
 # CI check of the flows with exact solutions, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then
 # julia --project=test examples/exact_solutions/test.jl. The full study is convergence.jl.
-using Test, IncompressibleCFD
+using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 
 # The steady Couette flow is linear in y, which second differences and the ghost cells reproduce.
@@ -9,8 +9,8 @@ include(joinpath(@__DIR__, "helpers.jl"))
     pb = CouetteFlow(A = 0.0, U = 1.5, L = 2.0)
     for ts in (RK3CN(), AB2())
         s = simulate(pb, MAC2(16, 8), ts; tend = 1.0)
-        @test ICFD.velocity_error(s.discretization, s.state, pb, s.t) < 1e-13
-        @test ICFD.pressure_error(s.discretization, s.state, pb, s.t) == 0
+        @test SCFD.velocity_error(s.discretization, s.state, pb, s.t) < 1e-13
+        @test SCFD.pressure_error(s.discretization, s.state, pb, s.t) == 0
     end
 end
 
@@ -30,8 +30,8 @@ end
     for (ts, scheme) in ((RK3CN(), Central()), (AB2(), Central()), (RK3CN(), VanLeer()), (AB2(), Koren()))
         a = simulate(TaylorGreenVortex(), MAC2(n; scheme), ts; tend = 0.5, dt = 5e-3)
         b = simulate(TaylorGreenVortex(periodic = true), MAC2(2n; scheme), ts; tend = 0.5, dt = 5e-3)
-        (U, V), (Ub, Vb) = ICFD.velocity(a.state), ICFD.velocity(b.state)
-        P, Pb = ICFD.pressure(a.state), ICFD.pressure(b.state)
+        (U, V), (Ub, Vb) = SCFD.velocity(a.state), SCFD.velocity(b.state)
+        P, Pb = SCFD.pressure(a.state), SCFD.pressure(b.state)
         @test maximum(abs, U[1:n+1, 2:n+1] .- Ub[1:n+1, 2:n+1]) < 1e-12
         @test maximum(abs, V[2:n+1, 1:n+1] .- Vb[2:n+1, 1:n+1]) < 1e-12
         @test maximum(abs, P .- Pb[1:n, 1:n]) < 1e-12

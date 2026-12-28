@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 import Printf: @printf
 
 # Stability margin of AB2's default steps (ab2_limit, src/mac/stepsize.jl) on the cavity: the
@@ -7,7 +7,7 @@ import Printf: @printf
 # its margin is over that. The arguments, if any, name the schemes to run (central, limiters, blend,
 # mac4, cavity3d), so that they can run side by side; each takes a few minutes. (Superbee at Re = 10⁴
 # is left out: on 32 × 32 cells its flow does not settle with any step or time scheme.)
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 const CASES = [("central",  Central(),  [(32, 30.0), (32, 100.0), (32, 300.0), (32, 1000.0), (64, 100.0), (64, 300.0), (64, 1000.0)]),
                ("limiters", VanLeer(),  [(32, 30.0), (32, 100.0), (32, 300.0), (32, 1000.0), (32, 1e4), (64, 100.0), (64, 1000.0)]),
                ("limiters", Minmod(),   [(32, 100.0), (32, 1000.0), (32, 1e4)]),
@@ -15,7 +15,7 @@ const CASES = [("central",  Central(),  [(32, 30.0), (32, 100.0), (32, 300.0), (
                ("blend",    Blend(0.5), [(32, 100.0), (32, 1000.0), (32, 1e4)]),
                ("blend",    Blend(1.0), [(32, 100.0), (32, 1000.0)])]
 
-limit(d, pb) = ICFD.stable_dt(d, pb, AB2()) / ICFD.AB2_SAFETY
+limit(d, pb) = SCFD.stable_dt(d, pb, AB2()) / SCFD.AB2_SAFETY
 
 function margin(d, pb, T; ladder = (0.7, 0.85, 1.0, 1.2, 1.4, 1.7, 2.0, 2.5, 3.0, 4.0))
     best = 0.0

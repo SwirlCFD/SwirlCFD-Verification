@@ -62,7 +62,7 @@ end
 # The magnitude of the stress, ν(γ̇) γ̇, at the cell centres over the yield stress: at most 1 where
 # the plastic is unyielded, as Syrakos et al. draw it (τ ≤ Bn in their units).
 function stress_over_yield(s, Re, Bn; M = 400)
-    b = IncompressibleCFD.viscosity_model(bingham_cavity(Re, Bn; M))
+    b = SwirlCFD.viscosity_model(bingham_cavity(Re, Bn; M))
     return [b(0.0, 0.0, 0.0, γ̇) * γ̇ / b.yield_stress for γ̇ in strain_rate(s)]
 end
 

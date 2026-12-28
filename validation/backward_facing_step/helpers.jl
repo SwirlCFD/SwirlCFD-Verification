@@ -122,7 +122,7 @@ const ERTURK = (x1 = 5.917, x2 = 4.738, x3 = 10.2765,
 # unless said otherwise.
 
 # ψ and ω at (x, y) in Gartling's coordinates, such as his eddies' centres.
-point(st::ICFD.DGState, x, y) = (ψ = ψ_at(st, x, y + YSHIFT), ω = ω_at(st, x, y + YSHIFT))
+point(st::SCFD.DGState, x, y) = (ψ = ψ_at(st, x, y + YSHIFT), ω = ω_at(st, x, y + YSHIFT))
 
 # ∂u/∂n on the lower (:south) or upper (:north) wall at the nodes along x, n pointing into the flow.
 function dg_wall_flow(st, wall)
@@ -137,7 +137,7 @@ end
 # flow vanishes at that corner, where the polynomial's sign is noise.
 function dg_wall_zeros(st, wall)
     l, τ = st.mesh.x, dg_wall_flow(st, wall)
-    f(e, ξ) = dot(vec(ICFD.interpolation_matrix(l.ξ, [ξ])), view(τ, ICFD.element(e, l.n)))
+    f(e, ξ) = dot(vec(SCFD.interpolation_matrix(l.ξ, [ξ])), view(τ, SCFD.element(e, l.n)))
     zs = NamedTuple{(:x, :kind), Tuple{Float64, Symbol}}[]
     zero!(x, a, b) = push!(zs, (x = x, kind = a > b ? :separation : :reattachment))
     before = NaN                                                # the wall flow at the end of the last element
@@ -174,20 +174,20 @@ function dg_eddy_centre(st, pick)
     for _ in 1:25
         xs = range(max(x - a, 0.0), min(x + a, m.x.L), length = 21)
         ys = range(max(y - b, 0.0), min(y + b, m.y.L), length = 21)
-        Q = reduce(hcat, (ICFD.line_weights(m.x, ξ) for ξ in xs))' * st.U * reduce(hcat, (dg_weights(m.y, η, -1) for η in ys))
+        Q = reduce(hcat, (SCFD.line_weights(m.x, ξ) for ξ in xs))' * st.U * reduce(hcat, (dg_weights(m.y, η, -1) for η in ys))
         i, j = Tuple(pick(Q))
         x, y, a, b = xs[i], ys[j], a / 4, b / 4
     end
     return (ψ = ψ_at(st, x, y), x = x, y = y - YSHIFT, ω = ω_at(st, x, y))
 end
 
-analyse(st::ICFD.DGState) = (; eddy_points(dg_wall_zeros(st, :south), dg_wall_zeros(st, :north))...,
+analyse(st::SCFD.DGState) = (; eddy_points(dg_wall_zeros(st, :south), dg_wall_zeros(st, :north))...,
                              lower = dg_eddy_centre(st, argmin), upper = dg_eddy_centre(st, argmax))
 
 # The flux through each vertical face between elements, of the mean of the two elements' u, and
 # through the outflow. Mass is conserved if each equals the inflow's, 1/2: the inflow's parabola
 # is integrated exactly when the step's edge, y = 1/2, is a face between elements.
-function face_fluxes(st::ICFD.DGState)
+function face_fluxes(st::SCFD.DGState)
     x, F = st.mesh.x, st.U * st.mesh.y.ω
     return [[(F[e * x.n] + F[e * x.n + 1]) / 2 for e in 1:x.K-1]; F[end]]
 end

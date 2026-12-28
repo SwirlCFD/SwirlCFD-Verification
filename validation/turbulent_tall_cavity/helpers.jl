@@ -4,10 +4,10 @@
 # that their temperatures fall nearly linearly from the hot plate to the cold one, which
 # DifferentiallyHeatedCavity's `ends = :conducting` idealizes as θ = 1/2 − x. In its free-fall
 # units: lengths of W, velocities of √(gβΔT W), θ = (T − T_m)/ΔT, the hot plate at x = 0.
-using IncompressibleCFD
+using SwirlCFD
 include(joinpath(@__DIR__, "..", "common.jl"))
 
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 
 const W_MM, H_MM, PR = 76.2, 2180.0, 0.71
 const ASPECT = H_MM / W_MM
@@ -77,13 +77,13 @@ end
 # linearly between the rows of centres either side of it) with the walls' values, v = 0 and θ = ±1/2.
 function computed_profile(st::Fields, y)
     g = st.grid
-    ys = [ICFD.cell_at(g.yaxis, j) for j in 2:g.Ny+1]
+    ys = [SCFD.cell_at(g.yaxis, j) for j in 2:g.Ny+1]
     j = clamp(searchsortedlast(ys, y), 1, g.Ny - 1)
     w = (y - ys[j]) / (ys[j+1] - ys[j])
     at(f, i) = (1 - w) * f(i, j + 1) + w * f(i, j + 2)                 # j + 1, j + 2: rows with ghosts
     vc(i, jj) = (st.V[i, jj-1] + st.V[i, jj]) / 2
     θc(i, jj) = st.C.T[i, jj]
-    x = [0.0; [ICFD.cell_at(g.xaxis, i) for i in 2:g.Nx+1]; 1.0]
+    x = [0.0; [SCFD.cell_at(g.xaxis, i) for i in 2:g.Nx+1]; 1.0]
     return (x = x, v = [0.0; [at(vc, i) for i in 2:g.Nx+1]; 0.0], θ = [0.5; [at(θc, i) for i in 2:g.Nx+1]; -0.5])
 end
 
@@ -91,14 +91,14 @@ end
 function nusselt(st::Fields)
     g = st.grid
     nu = wall_gradient(st, :T, :west)
-    return (local_ = nu, mean = sum(nu[j] * ICFD.width(g.yaxis, j + 1) for j in 1:g.Ny) / ASPECT)
+    return (local_ = nu, mean = sum(nu[j] * SCFD.width(g.yaxis, j + 1) for j in 1:g.Ny) / ASPECT)
 end
 
 # The largest y⁺ of the first cells' centres along the hot plate, x₁u_τ/ν with u_τ = √(ν|∂v/∂x|)
 # from the first cells' v, zero on the plate: √(x₁|v₁|/ν).
 function first_yplus(st::Fields, pb)
-    g, ν = st.grid, ICFD.viscosity(pb)
-    x1 = ICFD.cell_at(g.xaxis, 2)
+    g, ν = st.grid, SCFD.viscosity(pb)
+    x1 = SCFD.cell_at(g.xaxis, 2)
     return maximum(sqrt(x1 * abs(st.V[2, j-1] + st.V[2, j]) / 2 / ν) for j in 2:g.Ny+1)
 end
 

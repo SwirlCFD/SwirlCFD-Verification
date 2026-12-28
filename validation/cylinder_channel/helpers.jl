@@ -1,7 +1,7 @@
 # Helpers of the cylinder in a channel, shared by cylinder_channel.jl and the CI check test.jl:
 # FEATFLOW's reference values, the drag and lift coefficients, the pressure difference across the
 # cylinder, and the cycle of the periodic flow.
-using IncompressibleCFD
+using SwirlCFD
 
 # The FEATFLOW benchmark pages' reference values (see the README): case 1 Nabh's, case 2 level 6
 # with the step 1/200 (Q2/P1disc), case 3 level 6 with the step 1/1600. Case 3's page prints Δp(8)

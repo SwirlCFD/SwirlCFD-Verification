@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 
 # The variable density (density.jl) on MAC2 (mac/density.jl) and the DGSEM (dgsem/properties.jl):
 # the order of accuracy against manufactured
@@ -7,7 +7,7 @@ using IncompressibleCFD
 # every kind of side, and carried by the flow as a scalar without diffusion; the pressure's order at
 # a steady state; and the temporal order of each scheme, the density travelling. With the argument
 # `dgsem` only the DGSEM's, with `mac2` only MAC2's.
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 show_orders(name, e, o) = println(rpad(name, 56), " error ", round.(e, sigdigits = 3), "  order ", round.(o, digits = 2))
 
 # From the exact solution at t = 0 to tend, with the steps of studies/viscosity_mms.jl: the default
@@ -55,7 +55,7 @@ function density_mms(; ns = (16, 32, 64, 128), tend = 0.25)
     pb = manufactured_density(tms; transient = true)
     println("\nMAC2, temporal convergence with ρ(x, y, t) (transient, N = 16)")
     for ts in (Euler(), AB2(), RK3(), RK3CN())
-        n0 = ceil(Int, 0.5 / ICFD.stable_dt(MAC2(16), pb, ts))
+        n0 = ceil(Int, 0.5 / SCFD.stable_dt(MAC2(16), pb, ts))
         r = mms_temporal_order(MAC2(16), ts; pb, ns = ts isa Union{RK3, RK3CN} ? (n0, 2n0, 4n0, 8n0) : (n0, 2n0, 4n0))
         show_orders("$(nameof(typeof(ts))), steps $(r.ns)", r.e, r.order)
         show_orders("$(nameof(typeof(ts))), pressure", r.ep, r.order_p)

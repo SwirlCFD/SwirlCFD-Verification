@@ -14,7 +14,7 @@ include(joinpath(@__DIR__, "helpers.jl"))
     @test at_time(t, 3 .* t .+ 1, 0.257) ≈ 1.771 && at_time(t, t, 1.0) ≈ 1.0
     # the dipole at the start: E = 2 by ω_e's choice and ½∫ω² = 8/r₀² = 800, the enstrophy second order
     e = map((128, 256)) do N
-        st = IncompressibleCFD.initial_state(MAC2(N), DipoleWallCollision())
+        st = SwirlCFD.initial_state(MAC2(N), DipoleWallCollision())
         @test abs(kinetic_energy(st) - 2) < 1e-6
         enstrophy(st) - 800
     end

@@ -1,8 +1,8 @@
 # Helpers of the cavity's first Hopf bifurcation, shared by cavity_hopf.jl and the CI check test.jl:
 # a run continued from another's state, the probes, and the rate and frequency of a damped or growing
 # oscillation in a probe's signal. They use examples/common.jl's bilinear and origin.
-using IncompressibleCFD
-const ICFD = IncompressibleCFD
+using SwirlCFD
+const SCFD = SwirlCFD
 
 # The cavity at Re started from another run's velocity, on this grid or another: each face's velocity
 # bilinear in the other run's faces, ghosts included, so that a coarse grid's flow starts a finer
@@ -14,11 +14,11 @@ struct ContinuedCavity <: Problem
 end
 ContinuedCavity(Re, st) = ContinuedCavity(LidDrivenCavity(Re = Re), copy(st.U), copy(st.V))
 for f in (:domain, :viscosity, :velocity_scale, :ramp_time)
-    @eval ICFD.$f(p::ContinuedCavity) = ICFD.$f(p.cavity)
+    @eval SCFD.$f(p::ContinuedCavity) = SCFD.$f(p.cavity)
 end
-ICFD.lid_speed(p::ContinuedCavity, t) = ICFD.lid_speed(p.cavity, t)
-ICFD.has_initial_velocity(::ContinuedCavity) = true
-function ICFD.initial_velocity(p::ContinuedCavity, x, y)
+SCFD.lid_speed(p::ContinuedCavity, t) = SCFD.lid_speed(p.cavity, t)
+SCFD.has_initial_velocity(::ContinuedCavity) = true
+function SCFD.initial_velocity(p::ContinuedCavity, x, y)
     h = 1 / (size(p.U, 1) - 1)                       # the other run's cells, on the unit square
     return (bilinear(p.U, h, h, x, y; origin(:U, h, h)...), bilinear(p.V, h, h, x, y; origin(:V, h, h)...))
 end

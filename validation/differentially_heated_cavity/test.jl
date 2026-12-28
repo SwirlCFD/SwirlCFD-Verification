@@ -1,7 +1,7 @@
 # CI check of the differentially heated cavity, run by test/runtests.jl. To run it alone, set the
 # test environment up as in the README's Tests section, then
 # julia --project=test examples/differentially_heated_cavity/test.jl. The full study is benchmark.jl.
-using Test, IncompressibleCFD
+using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 
 @testset "heat flux and reference data" begin
@@ -36,7 +36,7 @@ end
 # carries one unit of heat in through the hot wall and out through the cold.
 @testset "the DGSEM's scoring helpers" begin
     pb, d = DifferentiallyHeatedCavity(Ra = 1e3), DGSEM(4, 4)
-    st = ICFD.initial_state(d, pb)
+    st = SCFD.initial_state(d, pb)
     m = st.mesh
     e = dg_extremum(x -> 2 - (x - 0.37)^2, 0.0, 1.0, argmax)
     @test e.x ≈ 0.37 atol = 1e-6
@@ -50,7 +50,7 @@ end
     st.P .= [x^3 - 2x * y^2 + y for x in m.x.xp, y in m.y.xp]
     @test all(isapprox(pressure_at(st, x, y), x^3 - 2x * y^2 + y; atol = 1e-13) for x in (0.0, 0.25, 0.6, 1.0), y in (0.0, 0.5, 0.93))
     st.C.T .= [0.5 - x for x in m.x.x, y in m.y.x]
-    ICFD.apply_scalar_bc!(d, ICFD.workspace(d, pb, RK3CN()), st, pb, 0.0)
+    SCFD.apply_scalar_bc!(d, SCFD.workspace(d, pb, RK3CN()), st, pb, 0.0)
     @test side_integral(m.y, wall_gradient(st, :T, :west)) ≈ 1 atol = 1e-12
     @test side_integral(m.y, wall_gradient(st, :T, :east)) ≈ -1 atol = 1e-12
 end

@@ -1,7 +1,7 @@
 # Helpers of the dipole–wall collision, shared by dipole_wall.jl and the CI check test.jl: Clercx
 # & Bruneau's values, the kinetic energy and the enstrophy of a MAC2 state, a time series' value at a
 # time and its maxima, and a run that records them.
-using IncompressibleCFD
+using SwirlCFD
 
 # Clercx & Bruneau's (2006) maxima of the enstrophy, their times and values, for the normal
 # collision, from their spectral runs, as Lam (2018, Table 1) quotes them (see the README).
@@ -65,7 +65,7 @@ end
 function run_dipole(Re, N; tend = 1.0)
     pb = DipoleWallCollision(Re = Re)
     t, E, Ω = [0.0], Float64[], Float64[]
-    st0 = IncompressibleCFD.initial_state(MAC2(N), pb)
+    st0 = SwirlCFD.initial_state(MAC2(N), pb)
     push!(E, kinetic_energy(st0)); push!(Ω, enstrophy(st0))
     r = simulate(pb, MAC2(N), RK3CN(); tend, callback = (st, s, it) -> (push!(t, s); push!(E, kinetic_energy(st)); push!(Ω, enstrophy(st))))
     return (; t, E, Ω, first = peak(t, Ω, 0.2, 0.5), second = peak(t, Ω, 0.5, 0.8), steps = r.iters, state = r.state)

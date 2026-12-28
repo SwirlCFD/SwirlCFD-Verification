@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 
 # The variable viscosity (viscosity.jl) on MAC2 (mac/stress.jl) and the DGSEM (dgsem/properties.jl):
 # the order of accuracy against
@@ -7,12 +7,12 @@ using IncompressibleCFD
 # strain rate, through every kind of side; the pressure's order at a steady state; and the temporal
 # order of each scheme with a viscosity that also varies in time. With the argument `dgsem` only the
 # DGSEM's, with `mac2` only MAC2's.
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 show_orders(name, e, o) = println(rpad(name, 52), " error ", round.(e, sigdigits = 3), "  order ", round.(o, digits = 2))
 
 # From 2ν where the fluid is at rest down to 0.2ν, with the relaxation time the problem's own.
-carreau(pb) = (ν = ICFD.viscosity(pb); Carreau(zero_shear = 2ν, infinite_shear = 0.2ν,
-                                             time = minimum(ICFD.domain(pb)) / ICFD.velocity_scale(pb), index = 0.5))
+carreau(pb) = (ν = SCFD.viscosity(pb); Carreau(zero_shear = 2ν, infinite_shear = 0.2ν,
+                                             time = minimum(SCFD.domain(pb)) / SCFD.velocity_scale(pb), index = 0.5))
 
 # From the exact solution at t = 0 to tend. The flows whose exact solutions are steady take the
 # default step; those that change in time (Couette's decays to the linear profile) take tend/500,

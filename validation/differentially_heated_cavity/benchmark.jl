@@ -1,4 +1,4 @@
-using IncompressibleCFD, Plots, Printf
+using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "results")

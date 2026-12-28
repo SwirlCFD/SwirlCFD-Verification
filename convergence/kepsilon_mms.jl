@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 
 # MAC2's k-ε models (turbulence.jl, mac/turbulence.jl): the order of accuracy in space against
 # manufactured_turbulence, from the exact state to t = 0.5 (with the sources fixed the k-ε
@@ -7,12 +7,12 @@ using IncompressibleCFD
 # number models on the channel, uniform and clustered at the walls; and the temporal order of k and
 # ε on the decay of homogeneous turbulence, which they follow at first order. About two minutes,
 # most of it N = 128.
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 show_orders(name, e, o) = println(rpad(name, 12), " error ", round.(e, sigdigits = 4), "  order ", round.(o, digits = 2))
 
 function kepsilon_mms(; ns = (16, 32, 64, 128))
     pb = manufactured_turbulence()
-    mt = ICFD.viscosity_model(pb).sources.k.mt
+    mt = SCFD.viscosity_model(pb).sources.k.mt
     println("MAC2, the k-ε manufactured solution (RK3-CN at its default step, t = 0.5, k₀ = ",
             round(mt.k0, sigdigits = 3), ", ε₀ = ", round(mt.ε0, sigdigits = 3), "), N = $ns")
     r = mms_convergence(n -> MAC2(n), ns; pb, tend = 0.5)
@@ -25,7 +25,7 @@ function kepsilon_mms(; ns = (16, 32, 64, 128))
     # walls: on uniform grids, and on grids clustered at the walls as their flows need.
     for (name, model) in (("Launder–Sharma", LaunderSharmaKEpsilon()), ("Chien", ChienKEpsilon()))
         pb = manufactured_turbulence(; model)
-        mt = ICFD.viscosity_model(pb).sources.k.mt
+        mt = SCFD.viscosity_model(pb).sources.k.mt
         for (spacing, grid) in (("uniform", n -> MAC2(n)), ("ClusteredSpacing(1.5) along y", n -> MAC2(n; y = ClusteredSpacing(1.5))))
             println("\nMAC2, $name's model on the channel, $spacing (k₀ = ", round(mt.k0, sigdigits = 3), ", ε₀ = ",
                     round(mt.ε0, sigdigits = 3), "), N = $ns")

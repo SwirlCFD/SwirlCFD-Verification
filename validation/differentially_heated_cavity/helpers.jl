@@ -47,14 +47,14 @@ end
 # along it (wall_gradient), does. A face between elements is no column of faces through which the
 # heat could be taken; `spread` is the difference between the heat the hot wall gives and the heat
 # the cold wall takes, which balance at a steady state.
-function analyse(st::ICFD.DGState, s, Ra)
+function analyse(st::SCFD.DGState, s, Ra)
     m, k = st.mesh, sqrt(Ra * PR)
     e = dg_extremum2((xs, ys) -> ψ_grid(st, xs, ys), m, argmin)
     xψ, yψ = e.x <= 0.5 ? (e.x, e.y) : (1 - e.x, 1 - e.y)
-    u = dg_extremum(y -> ICFD.point_value(st, st.U, 0.5, y), 0.0, 1.0, argmax)
-    v = dg_extremum(x -> ICFD.point_value(st, st.V, x, 0.5), 0.0, 1.0, argmax)
+    u = dg_extremum(y -> SCFD.point_value(st, st.U, 0.5, y), 0.0, 1.0, argmax)
+    v = dg_extremum(x -> SCFD.point_value(st, st.V, x, 0.5), 0.0, 1.0, argmax)
     hot = wall_gradient(st, :T, :west)
-    q = dg_extremum(y -> dot(ICFD.line_weights(m.y, y), hot), 0.0, 1.0, argmax)
+    q = dg_extremum(y -> dot(SCFD.line_weights(m.y, y), hot), 0.0, 1.0, argmax)
     nu = side_integral(m.y, hot)
     return (ψmid = -k * ψ_at(st, 0.5, 0.5), ψmax = -k * e.value, xψ, yψ, umax = k * u.value, yu = u.x, vmax = k * v.value,
             xv = v.x, nu, numax = q.value, ynu = q.x, spread = abs(nu + side_integral(m.y, wall_gradient(st, :T, :east))))

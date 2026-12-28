@@ -1,9 +1,9 @@
 # Helpers for the large-eddy simulations of the channel, shared by the study (les_channel.jl) and the
 # CI check (test.jl): the DNS profiles, a run's statistics, gathered as it goes, and its profiles.
-using IncompressibleCFD
+using SwirlCFD
 include(joinpath(@__DIR__, "..", "common.jl"))
 
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 const DNS_FILE = joinpath(@__DIR__, "..", "turbulent_channel", "data", "moser_kim_mansour_retau180.csv")
 
 # Moser, Kim & Mansour's (1999) run at Re_τ = 178.12 (turbulent_channel/README.md): its bulk velocity
@@ -22,7 +22,7 @@ end
 channel(model) = model === nothing ? TurbulentChannel3D(Re_τ = DNS_RE_TAU) : WithViscosity(TurbulentChannel3D(Re_τ = DNS_RE_TAU), model)
 grid(Nx, Ny, Nz) = MAC2(Nx, Ny, Nz; y = ClusteredSpacing(2.0))
 
-heights(g) = [ICFD.cell_at(g.yaxis, j) for j in 2:g.Ny+1]
+heights(g) = [SCFD.cell_at(g.yaxis, j) for j in 2:g.Ny+1]
 
 # The bulk velocity, u's mean over the box, and the viscous shear stress ν ∂u/∂y on the walls,
 # averaged over both, from the first cells' centres, where u is nearly linear in y (the DNS's
@@ -30,11 +30,11 @@ heights(g) = [ICFD.cell_at(g.yaxis, j) for j in 2:g.Ny+1]
 function bulk_and_wall_stress(st, ν)
     g = st.grid
     Nx, Ny, Nz, U = g.Nx, g.Ny, g.Nz, st.U
-    y1, yn = ICFD.cell_at(g.yaxis, 2), 2 - ICFD.cell_at(g.yaxis, Ny + 1)
+    y1, yn = SCFD.cell_at(g.yaxis, 2), 2 - SCFD.cell_at(g.yaxis, Ny + 1)
     ub, s = 0.0, 0.0
     for k in 2:Nz+1, i in 2:Nx+1
         for j in 2:Ny+1
-            ub += U[i, j, k] * ICFD.width(g.yaxis, j)
+            ub += U[i, j, k] * SCFD.width(g.yaxis, j)
         end
         s += U[i, 2, k] / y1 + U[i, Ny+1, k] / yn
     end

@@ -1,7 +1,7 @@
 # Helpers of the interface advection example, shared by interface_advection.jl and the CI check
 # test.jl: the two shapes and their flows, the distance of a point from each exact interface, and
 # the runs with their errors.
-using IncompressibleCFD
+using SwirlCFD
 
 # Rider & Kothe's (1998) single vortex: the disk of radius 0.15 centred at (0.5, 0.75) in the unit
 # box, carried by the stream function ψ = sin²(πx) sin²(πy) cos(πt/T)/π, which stretches it into a

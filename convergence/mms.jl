@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 
 # Order of accuracy against the manufactured solution (problems.jl): spatial convergence of the
 # steady solution, and temporal convergence of each time scheme with time-dependent forcing, of the

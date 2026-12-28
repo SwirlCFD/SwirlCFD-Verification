@@ -1,7 +1,7 @@
 # Helpers of the capillary wave example: Prosperetti's amplitude, the amplitude of the wave a phase
 # field carries, and the run.
-using IncompressibleCFD, SpecialFunctions
-using IncompressibleCFD.LinearAlgebra: eigvals
+using SwirlCFD, SpecialFunctions
+using SwirlCFD.LinearAlgebra: eigvals
 
 # The amplitude at time t of a small capillary wave of wavenumber k, starting from rest with the
 # amplitude a0, on the interface between two unbounded fluids of density 1 and kinematic viscosity
@@ -26,8 +26,8 @@ prosperetti(t, pb::CapillaryWave) =
 # amplitude_weights(st, pb) gives the cells' cos(kx) ΔxΔy / λ, amplitude(st, w) the sum.
 function amplitude_weights(st, pb::CapillaryWave)
     g = st.grid
-    return [cos(2π * IncompressibleCFD.centre(g, i, j)[1] / pb.λ) * IncompressibleCFD.width(g.xaxis, i) *
-            IncompressibleCFD.width(g.yaxis, j) / pb.λ for i in 2:g.Nx+1, j in 2:g.Ny+1]
+    return [cos(2π * SwirlCFD.centre(g, i, j)[1] / pb.λ) * SwirlCFD.width(g.xaxis, i) *
+            SwirlCFD.width(g.yaxis, j) / pb.λ for i in 2:g.Nx+1, j in 2:g.Ny+1]
 end
 amplitude(st, w) = sum(w .* view(st.C.φ, 2:size(st.C.φ, 1)-1, 2:size(st.C.φ, 2)-1))
 
@@ -41,8 +41,8 @@ wave(N) = CapillaryWave(width = 2 / N, mobility = 1e-4)
 function run_wave(N; τend = 25.0)
     pb = wave(N)
     d = MAC2(N, 3N)
-    w = amplitude_weights(IncompressibleCFD.initial_state(d, pb), pb)
-    ω0 = IncompressibleCFD.capillary_frequency(pb)
+    w = amplitude_weights(SwirlCFD.initial_state(d, pb), pb)
+    ω0 = SwirlCFD.capillary_frequency(pb)
     τs, as, err = Float64[], Float64[], Ref(0.0)
     function record(st, t, it)
         a = amplitude(st, w)

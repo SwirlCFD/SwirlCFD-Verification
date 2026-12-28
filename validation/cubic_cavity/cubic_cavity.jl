@@ -6,7 +6,7 @@
 # dt = 0.28/N L/U₀ from rest to t = 600 h/U₀, recording K every 10 steps. It prints the time
 # averages of K and κ over the last 400, 300 and 200 h/U₀ against the references', writes K's time
 # series to results/cubic_cavity_<model>_<N>.csv and plots it in results/cubic_cavity_<model>_<N>.png.
-using IncompressibleCFD, Plots, Printf
+using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "results")

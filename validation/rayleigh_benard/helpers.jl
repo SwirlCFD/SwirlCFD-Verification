@@ -65,12 +65,12 @@ end
 # The DGSEM's, from its polynomials (../dgsem.jl): the velocities where they peak along the
 # centrelines, and the floor's local Nu, the wall's flux of degree p along it (wall_gradient), where
 # it does.
-function analyse_box(st::ICFD.DGState, s)
+function analyse_box(st::SCFD.DGState, s)
     m = st.mesh
     floor_nu = wall_gradient(st, :T, :south)
-    u = dg_extremum(y -> ICFD.point_value(st, st.U, 0.5, y), 0.0, 1.0, argmax)
-    v = dg_extremum(x -> ICFD.point_value(st, st.V, x, 0.5), 0.0, 1.0, argmin)
-    q = dg_extremum(x -> dot(ICFD.line_weights(m.x, x), floor_nu), 0.0, 1.0, argmax)
+    u = dg_extremum(y -> SCFD.point_value(st, st.U, 0.5, y), 0.0, 1.0, argmax)
+    v = dg_extremum(x -> SCFD.point_value(st, st.V, x, 0.5), 0.0, 1.0, argmin)
+    q = dg_extremum(x -> dot(SCFD.line_weights(m.x, x), floor_nu), 0.0, 1.0, argmax)
     return (nu = side_integral(m.x, floor_nu), nuc = -side_integral(m.x, wall_gradient(st, :T, :north)),
             umax = u.value, yu = u.x, vmax = -v.value, xv = v.x, numax = q.value, xnu = q.x)
 end

@@ -24,8 +24,8 @@ function first_yplus(st, pb)
     c = skin_friction(st, pb)
     k = argmin(abs.(c.x .+ 4))
     uτ = sqrt(abs(c.cf[k]) / 2) * reference_velocity(st, pb)
-    j = findfirst(j -> ICFD.cell_at(g.yaxis, j) > 1, 2:g.Ny+1) + 1
-    return (ICFD.cell_at(g.yaxis, j) - 1) * uτ / ICFD.viscosity(pb)
+    j = findfirst(j -> SCFD.cell_at(g.yaxis, j) > 1, 2:g.Ny+1) + 1
+    return (SCFD.cell_at(g.yaxis, j) - 1) * uτ / SCFD.viscosity(pb)
 end
 
 function study(finest = 2)
@@ -42,7 +42,7 @@ function study(finest = 2)
         xr = reattachment(st, pb)
         dev = profile_deviations(st, pb, data)
         @printf("%5d %4d×%-4d %6.1f %7.0f %9.2e %6.0f %9.3f %+6.1f%%   %s %5.0f s\n", level, d.Nx, d.Ny, first_yplus(st, pb),
-                bl.Reθ, interp1(c.x, c.cf, -4.0), reference_velocity(st, pb) / ICFD.viscosity(pb), xr,
+                bl.Reθ, interp1(c.x, c.cf, -4.0), reference_velocity(st, pb) / SCFD.viscosity(pb), xr,
                 100 * (xr / REATTACHMENT.x - 1), join((@sprintf("%7.3f", dev[s].dev) for s in STATIONS), " "), t)
         s.residual > 1e-5 && @printf("      (not steady: the residual is %.1e after %d steps)\n", s.residual, s.iters)
         flush(stdout)

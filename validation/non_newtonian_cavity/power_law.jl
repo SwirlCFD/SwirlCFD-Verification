@@ -1,4 +1,4 @@
-using IncompressibleCFD, Plots, Printf
+using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "results")
@@ -41,7 +41,7 @@ function figure(finest)
         s = finest[(100, n)]
         g = s.state.grid
         xc, yc = ((1:g.Nx) .- 0.5) .* g.dx, ((1:g.Ny) .- 0.5) .* g.dy
-        model = IncompressibleCFD.viscosity_model(power_law_cavity(100, n))
+        model = SwirlCFD.viscosity_model(power_law_cavity(100, n))
         ν = [model(0.0, 0.0, 0.0, γ̇) for γ̇ in strain_rate(s)]
         p = heatmap(xc, yc, log10.(ν .* 100)', aspect_ratio = :equal, xlims = (0, 1), ylims = (0, 1),
                     title = "Re = 100, n = $n: log₁₀(ν/K), streamlines", color = :viridis)

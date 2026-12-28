@@ -4,7 +4,7 @@
 # default), the interface 2ε wide for ε = 2h and the mobility M = 1e-4. Prints the
 # largest error of the amplitude against Prosperetti's solution, relative to a0, with its order,
 # and plots the amplitudes in results/capillary_wave.png.
-using IncompressibleCFD, Printf, Plots, LinearAlgebra
+using SwirlCFD, Printf, Plots, LinearAlgebra
 BLAS.set_num_threads(1)
 include(joinpath(@__DIR__, "helpers.jl"))
 const OUT = joinpath(@__DIR__, "..", "..", "results")
@@ -25,7 +25,7 @@ function study(Nmax)
         prev, N = e, 2N
     end
     pb = wave(32)
-    ω0 = IncompressibleCFD.capillary_frequency(pb)
+    ω0 = SwirlCFD.capillary_frequency(pb)
     τ = range(0, 25, length = 1001)
     plot!(plt, τ, [prosperetti(t / ω0, pb) / pb.a0 for t in τ], label = "Prosperetti", color = :black, linestyle = :dash)
     mkpath(OUT)

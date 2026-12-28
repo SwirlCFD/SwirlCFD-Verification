@@ -1,7 +1,7 @@
 # CI check of the backward-facing step, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then
 # julia --project=test examples/backward_facing_step/test.jl. The full study is gartling_re800.jl.
-using Test, IncompressibleCFD
+using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 
 # Erturk's tables and the scoring helpers against known answers.
@@ -58,7 +58,7 @@ end
 # derivatives and integrals exact for polynomials of degree p (at the ends, inside an element, on a
 # face), the zeros of a wall flow, and an eddy's centre where ψ is a known bowl.
 @testset "DGSEM scoring helpers" begin
-    st = ICFD.initial_state(DGSEM(3, 2, 4), BackwardFacingStep(L = 3.0))
+    st = SCFD.initial_state(DGSEM(3, 2, 4), BackwardFacingStep(L = 3.0))
     l, f = st.mesh.x, x -> x^4 - 2x
     for x in (0.0, 0.4, 1.0, 2.2, 3.0)
         @test dot(dg_weights(l, x, 1), f.(l.x)) ≈ 4x^3 - 2 atol = 1e-12

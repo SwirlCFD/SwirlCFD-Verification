@@ -4,7 +4,7 @@
 # to its steady state, case 2 to t = 12, measuring its last cycle, and case 3 over [0, 8]. It prints
 # the benchmark's quantities against FEATFLOW's reference values and plots case 3's C_D, C_L and Δp
 # in results/cylinder_channel.png.
-using IncompressibleCFD, Plots, Printf
+using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "results")

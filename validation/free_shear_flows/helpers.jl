@@ -28,7 +28,7 @@
 # number is small, upwind ones where it is large, and monotone for every Péclet number, so that the
 # fields stay positive at the turbulent fronts where the diffusivities vanish), production
 # explicit and destruction implicit, and the cross diffusions as convection (below).
-using IncompressibleCFD
+using SwirlCFD
 include(joinpath(@__DIR__, "..", "common.jl"))
 
 const DATA = joinpath(@__DIR__, "data")

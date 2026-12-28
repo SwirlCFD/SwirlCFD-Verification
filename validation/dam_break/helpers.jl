@@ -1,6 +1,6 @@
 # Helpers of the dam break example, shared by dam_break.jl and the CI check test.jl: Martin & Moyce's
 # (1952) measurements, the surge front and the residual column of a state, and the run.
-using IncompressibleCFD
+using SwirlCFD
 
 # Martin & Moyce's plane collapse with n² = 2, the column of base a = 2¼ in, the means of their
 # records: from Table 2 (p. 317), the surge front Z = z/a against T = n t √(g/a), the times of every

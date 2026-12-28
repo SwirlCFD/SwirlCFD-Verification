@@ -1,16 +1,16 @@
 # Helpers shared by the examples that score the DGSEM, from its polynomials: each quantity is
 # evaluated where it is needed, as interpolating between the nodes would add an error of its own.
-# Each takes the state, or one of its lines (st.mesh.x or st.mesh.y). IncompressibleCFD's
+# Each takes the state, or one of its lines (st.mesh.x or st.mesh.y). SwirlCFD's
 # line_weights gives the weights over a line's nodes that evaluate its polynomial at a point, and
 # point_value a velocity component or a scalar at (x, y). A point on a face between two elements
 # gets the mean of their two polynomials.
-using IncompressibleCFD
-using IncompressibleCFD.LinearAlgebra: dot
-const ICFD = IncompressibleCFD
+using SwirlCFD
+using SwirlCFD.LinearAlgebra: dot
+const SCFD = SwirlCFD
 
 # The elements of a line that hold x, the one it lies in or both on a face between two, and x's
-# position on the reference element [−1, 1] of element e: ICFD.holding.
-const holding = ICFD.holding
+# position on the reference element [−1, 1] of element e: SCFD.holding.
+const holding = SCFD.holding
 
 # Weights over a line's nodes that give, at x, the derivative (k = 1) of the line's polynomial or
 # its integral from 0 (k = −1).
@@ -19,16 +19,16 @@ function dg_weights(l, x, k)
     n, w = l.n, zeros(l.N)
     if k == 1
         for e in es
-            w[ICFD.element(e, n)] .+= vec(ICFD.interpolation_matrix(l.ξ, [ξ(e)]) * l.Dj[:, :, e]) ./ length(es)
+            w[SCFD.element(e, n)] .+= vec(SCFD.interpolation_matrix(l.ξ, [ξ(e)]) * l.Dj[:, :, e]) ./ length(es)
         end
     elseif k == -1
         e = last(es)
         for f in 1:e-1
-            w[ICFD.element(f, n)] .= l.ω[ICFD.element(f, n)]
+            w[SCFD.element(f, n)] .= l.ω[SCFD.element(f, n)]
         end
-        g, gw = ICFD.gauss_nodes_weights(n)                     # exact on [−1, ξ] for degree p
+        g, gw = SCFD.gauss_nodes_weights(n)                     # exact on [−1, ξ] for degree p
         s = ξ(e)
-        w[ICFD.element(e, n)] .= vec(((s + 1) / 2 * l.jac[e] .* gw)' * ICFD.interpolation_matrix(l.ξ, (s + 1) / 2 .* (g .+ 1) .- 1))
+        w[SCFD.element(e, n)] .= vec(((s + 1) / 2 * l.jac[e] .* gw)' * SCFD.interpolation_matrix(l.ξ, (s + 1) / 2 .* (g .+ 1) .- 1))
     else
         throw(ArgumentError("k must be 1 or -1; got $k"))
     end
@@ -36,30 +36,30 @@ function dg_weights(l, x, k)
 end
 
 # ψ = ∫₀ʸ u and ω = ∂v/∂x − ∂u/∂y at (x, y).
-ψ_at(st, x, y) = dot(ICFD.line_weights(st.mesh.x, x), st.U, dg_weights(st.mesh.y, y, -1))
-ω_at(st, x, y) = dot(dg_weights(st.mesh.x, x, 1), st.V, ICFD.line_weights(st.mesh.y, y)) -
-                 dot(ICFD.line_weights(st.mesh.x, x), st.U, dg_weights(st.mesh.y, y, 1))
+ψ_at(st, x, y) = dot(SCFD.line_weights(st.mesh.x, x), st.U, dg_weights(st.mesh.y, y, -1))
+ω_at(st, x, y) = dot(dg_weights(st.mesh.x, x, 1), st.V, SCFD.line_weights(st.mesh.y, y)) -
+                 dot(SCFD.line_weights(st.mesh.x, x), st.U, dg_weights(st.mesh.y, y, 1))
 
 # The derivative of a line's polynomials at its nodes, element by element: block diagonal.
 function derivative_matrix(l)
     D = zeros(l.N, l.N)
     for e in 1:l.K
-        D[ICFD.element(e, l.n), ICFD.element(e, l.n)] .= view(l.Dj, :, :, e)
+        D[SCFD.element(e, l.n), SCFD.element(e, l.n)] .= view(l.Dj, :, :, e)
     end
     return D
 end
 
 # ψ on the grid of points xs × ys.
-ψ_grid(st, xs, ys) = reduce(hcat, (ICFD.line_weights(st.mesh.x, x) for x in xs))' * st.U *
+ψ_grid(st, xs, ys) = reduce(hcat, (SCFD.line_weights(st.mesh.x, x) for x in xs))' * st.U *
                      reduce(hcat, (dg_weights(st.mesh.y, y, -1) for y in ys))
 
 # The pressure, of degree p − 1 on the Gauss nodes, at (x, y).
 function pressure_weights(l, x)
     es, ξ = holding(l, x)
     p, w = l.n - 1, zeros(l.Np)
-    g, _ = ICFD.gauss_nodes_weights(p)
+    g, _ = SCFD.gauss_nodes_weights(p)
     for e in es
-        w[ICFD.element(e, p)] .+= vec(ICFD.interpolation_matrix(g, [ξ(e)])) ./ length(es)
+        w[SCFD.element(e, p)] .+= vec(SCFD.interpolation_matrix(g, [ξ(e)])) ./ length(es)
     end
     return w
 end

@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 
 # MAC2's buoyancy (scalars.jl, scalar_transport.jl): the order of accuracy against coupled
 # manufactured solutions, an exact flow carrying a manufactured scalar that pushes it back

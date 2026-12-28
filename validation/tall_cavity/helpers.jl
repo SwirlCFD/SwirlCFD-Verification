@@ -69,10 +69,10 @@ end
 # and û and ω̂ by the mesh's, ω at the nodes from each element's polynomials. The weights depend only
 # on the mesh, so they are computed once for it.
 const DG_PROBES = IdDict{Any, Any}()
-probe(st::ICFD.DGState) = get!(() -> dg_probe(st.mesh), DG_PROBES, st.mesh)(st)
+probe(st::SCFD.DGState) = get!(() -> dg_probe(st.mesh), DG_PROBES, st.mesh)(st)
 function dg_probe(m)
     (x1, y1), (x2, y2), (x4, y4) = POINTS[1], POINTS[2], POINTS[4]
-    a1, b1, a2, b2 = ICFD.line_weights(m.x, x1), ICFD.line_weights(m.y, y1), ICFD.line_weights(m.x, x2), ICFD.line_weights(m.y, y2)
+    a1, b1, a2, b2 = SCFD.line_weights(m.x, x1), SCFD.line_weights(m.y, y1), SCFD.line_weights(m.x, x2), SCFD.line_weights(m.y, y2)
     ∫b1, ∂a1, ∂b1 = dg_weights(m.y, y1, -1), dg_weights(m.x, x1, 1), dg_weights(m.y, y1, 1)
     p1, q1, p4, q4 = pressure_weights(m.x, x1), pressure_weights(m.y, y1), pressure_weights(m.x, x4), pressure_weights(m.y, y4)
     Dx, Dy, W, A = derivative_matrix(m.x), derivative_matrix(m.y), m.x.ω * m.y.ω', m.x.L * m.y.L

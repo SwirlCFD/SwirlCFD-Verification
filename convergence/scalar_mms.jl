@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 
 # MAC2's transported scalars (scalars.jl): the order of accuracy against manufactured scalars,
 # carried by flows whose velocity is known exactly, through every kind of side; the temporal order

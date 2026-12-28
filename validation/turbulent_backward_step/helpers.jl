@@ -1,10 +1,10 @@
 # Helpers for the turbulent backward-facing step, shared by the study (driver_seegmiller.jl) and the
 # CI check (test.jl): Driver & Seegmiller's measurements, the stretched grids, and a run's boundary
 # layer ahead of the step, reattachment, skin friction and velocity profiles.
-using IncompressibleCFD
+using SwirlCFD
 include(joinpath(@__DIR__, "..", "common.jl"))
 
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 const DATA = joinpath(@__DIR__, "data")
 
 # The stations of the measured profiles, in x/H from the step, and the reattachment Driver &
@@ -103,8 +103,8 @@ function u_line(st, pb, s)
     x = pb.upstream + s
     i = clamp(searchsortedlast(xf, x), 1, g.Nx)
     t = (x - xf[i]) / (xf[i+1] - xf[i])
-    js = [j for j in 2:g.Ny+1 if s > 0 || ICFD.cell_at(g.yaxis, j) > 1]
-    return (j = js, y = [ICFD.cell_at(g.yaxis, j) for j in js], u = [(1 - t) * st.U[i, j] + t * st.U[i+1, j] for j in js])
+    js = [j for j in 2:g.Ny+1 if s > 0 || SCFD.cell_at(g.yaxis, j) > 1]
+    return (j = js, y = [SCFD.cell_at(g.yaxis, j) for j in js], u = [(1 - t) * st.U[i, j] + t * st.U[i+1, j] for j in js])
 end
 
 # U_ref, the velocity at the channel's centreline y = 5 at x/H = −4, as the experiment's.
@@ -116,8 +116,8 @@ reference_velocity(st, pb) = (l = u_line(st, pb, -4.0); interp1(l.y, l.u, 5.0))
 function momentum_thickness(st, pb)
     g, U = st.grid, reference_velocity(st, pb)
     l = u_line(st, pb, -4.0)
-    θ = sum(ICFD.width(g.yaxis, j) * (u / U) * (1 - u / U) for (j, y, u) in zip(l.j, l.y, l.u) if y < 5)
-    return (; θ, Reθ = U * θ / ICFD.viscosity(pb))
+    θ = sum(SCFD.width(g.yaxis, j) * (u / U) * (1 - u / U) for (j, y, u) in zip(l.j, l.y, l.u) if y < 5)
+    return (; θ, Reθ = U * θ / SCFD.viscosity(pb))
 end
 
 # The skin friction C_f = τ_w/(U_ref²/2) along the lower walls at x/H from the step: the channel's
@@ -149,7 +149,7 @@ end
 function shear_stress_line(st, pb, s)
     g, U = st.grid, reference_velocity(st, pb)
     l = u_line(st, pb, s)
-    νt = ICFD.eddy_viscosity(st, pb)                    # at the cell centres, Nx × Ny
+    νt = SCFD.eddy_viscosity(st, pb)                    # at the cell centres, Nx × Ny
     xc = cell_centres(g).x
     i = clamp(searchsortedlast(xc, pb.upstream + s), 1, g.Nx - 1)
     t = (pb.upstream + s - xc[i]) / (xc[i+1] - xc[i])

@@ -1,10 +1,10 @@
 # Helpers for the turbulent channel, shared by the studies (channel.jl with wall functions, low_re.jl
 # with the models that resolve the viscous sublayer) and the CI check (test.jl): the DNS profiles, Dean's
 # correlation, the log law, and a run's profiles and bulk velocity.
-using IncompressibleCFD
+using SwirlCFD
 include(joinpath(@__DIR__, "..", "common.jl"))
 
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 const DATA = joinpath(@__DIR__, "data")
 
 # Lee & Moser's (2015) runs: their Re_τ, their bulk velocity U_b⁺ = U_b/u_τ (1/u_τ, as U_b = 1 in
@@ -45,7 +45,7 @@ log_law(yp; κ = 0.41, E = 9.8) = log(E * yp) / κ
 # heights; k is nothing for a model without it (Spalart–Allmaras).
 function profile(st)
     g = st.grid
-    y = [ICFD.cell_at(g.yaxis, j) for j in 2:g.Ny+1]
+    y = [SCFD.cell_at(g.yaxis, j) for j in 2:g.Ny+1]
     u = [sum(@view st.U[2:end, j]) / g.Nx for j in 2:g.Ny+1]
     k = haskey(st.T, :k) ? [sum(@view st.T.k[2:end-1, j]) / g.Nx for j in 2:g.Ny+1] : nothing
     return (; y, u, k)
@@ -66,7 +66,7 @@ end
 # The bulk velocity, the mean of u over the channel's height 2.
 function bulk(st)
     g = st.grid
-    return sum(sum(@view st.U[2:end, j]) / g.Nx * ICFD.width(g.yaxis, j) for j in 2:g.Ny+1) / 2
+    return sum(sum(@view st.U[2:end, j]) / g.Nx * SCFD.width(g.yaxis, j) for j in 2:g.Ny+1) / 2
 end
 
 # A run on 4 × Ny cells to a steady state: the cells are 2/Ny high, so the centres of those next to

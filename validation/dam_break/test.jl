@@ -1,14 +1,14 @@
 # CI check of the dam break, run by test/runtests.jl. To run it alone, set the test environment up
 # as in the README's Tests section, then julia --project=test examples/dam_break/test.jl. The full
 # study is dam_break.jl.
-using Test, IncompressibleCFD
+using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 
 @testset "the problem and the helpers" begin
     pb = DamBreak()
     c = pb.scalars.c
     fluids = c.volume_tracking.fluids
-    @test IncompressibleCFD.domain(pb) == (5.0, 2.5) && IncompressibleCFD.forcing(pb, 0.3, 0.2, 0.0) == (0.0, -1.0)
+    @test SwirlCFD.domain(pb) == (5.0, 2.5) && SwirlCFD.forcing(pb, 0.3, 0.2, 0.0) == (0.0, -1.0)
     @test fluids.densities == (1.0, 1.204 / 998.2)
     @test fluids.viscosities[1] ≈ 1.002e-3 / (998.2 * sqrt(9.81 * 0.05715) * 0.05715)        # Re ≈ 42 600
     @test c.volume_tracking.tension ≈ 0.0728 / (998.2 * 9.81 * 0.05715^2)
@@ -26,7 +26,7 @@ end
 @testset "the collapse on 80 × 40 cells" begin
     r = run_dam(40)
     volume(C) = sum(@view C[2:end-1, 2:end-1])
-    C0 = IncompressibleCFD.initial_state(MAC2(80, 40), DamBreak()).C.c
+    C0 = SwirlCFD.initial_state(MAC2(80, 40), DamBreak()).C.c
     @test volume(C0) == 2 * 16^2 - 2.0^-17
     @test abs(volume(r.s.state.C.c) - volume(C0)) < 1e-12 * volume(C0)
     c = compare(r)
@@ -42,7 +42,7 @@ end
 @testset "the collapse as a level set on 80 × 40 cells" begin
     r = run_dam(40; level_set = true)
     volume(C) = sum(@view C[2:end-1, 2:end-1])
-    ψ0 = IncompressibleCFD.initial_state(MAC2(80, 40), DamBreak(level_set = true)).C.ψ
+    ψ0 = SwirlCFD.initial_state(MAC2(80, 40), DamBreak(level_set = true)).C.ψ
     @test abs(volume(r.s.state.C.ψ) - volume(ψ0)) < 1e-12 * volume(ψ0)
     c = compare(r)
     @test maximum(abs, c.H .- COLUMN.H) < 0.025

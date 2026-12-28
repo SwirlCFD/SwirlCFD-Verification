@@ -27,7 +27,7 @@ function nusselt(st::Fields)
     g = st.grid
     return (lid = sum(wall_gradient(st, :T, :north)) * g.dx, floor = -sum(wall_gradient(st, :T, :south)) * g.dx)
 end
-nusselt(st::ICFD.DGState) = (lid = side_integral(st.mesh.x, wall_gradient(st, :T, :north)),
+nusselt(st::SCFD.DGState) = (lid = side_integral(st.mesh.x, wall_gradient(st, :T, :north)),
                              floor = -side_integral(st.mesh.x, wall_gradient(st, :T, :south)))
 
 const RES = (100.0, 400.0, 1000.0)

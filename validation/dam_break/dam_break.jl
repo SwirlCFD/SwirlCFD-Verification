@@ -4,7 +4,7 @@
 # set, and prints the surge front at Martin & Moyce's times with the times at which it reached their
 # positions, and the residual column's height at their times; plots both against theirs in
 # results/dam_break.png.
-using IncompressibleCFD, Plots, Printf
+using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "results")

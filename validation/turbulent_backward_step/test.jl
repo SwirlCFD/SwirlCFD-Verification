@@ -31,7 +31,7 @@ include(joinpath(@__DIR__, "helpers.jl"))
     @test length(f1.y) - 1 == 2(length(f0.y) - 1)
     @test minimum(diff(f1.y)) ≈ minimum(diff(f0.y)) / 2 rtol = 0.01
     @test minimum(diff(f1.x)) ≈ minimum(diff(f0.x)) / 2 rtol = 0.02
-    g = ICFD.grid(step_discretization(pb), pb)
+    g = SCFD.grid(step_discretization(pb), pb)
     @test cell_faces(g).x ≈ f0.x && cell_faces(g).y ≈ f0.y
     @test clustered(8.0, 20, 0.1)[2] ≈ 0.1 rtol = 1e-9
     @test step_faces(pb; level = 1, ylevel = 0) == (x = f1.x, y = f0.y)
@@ -41,7 +41,7 @@ include(joinpath(@__DIR__, "helpers.jl"))
     @test sum(widths(10.0, 0.1, 1.1, 1.0)) ≈ 10
 
     # The scores of a made-up flow: a uniform u = 1 has U_ref = 1 and no boundary layer
-    st = ICFD.initial_state(step_discretization(pb), pb)
+    st = SCFD.initial_state(step_discretization(pb), pb)
     st.U .= 1.0
     @test reference_velocity(st, pb) ≈ 1
     @test momentum_thickness(st, pb).θ ≈ 0 atol = 1e-12
@@ -57,7 +57,7 @@ end
     st = s.state
     @test s.residual <= 1e-5 && s.divmax < 1e-10
     @test momentum_thickness(st, pb).Reθ ≈ 5000 rtol = 0.03                  # observed 4931
-    @test reference_velocity(st, pb) / ICFD.viscosity(pb) ≈ 36_000 rtol = 0.005 # observed 36,010
+    @test reference_velocity(st, pb) / SCFD.viscosity(pb) ≈ 36_000 rtol = 0.005 # observed 36,010
     xr = reattachment(st, pb)
     @test 4.6 < xr < 5.2
     # the skin friction at every node of the floor ahead of the step and of the wall behind it, the

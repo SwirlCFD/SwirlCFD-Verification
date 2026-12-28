@@ -7,7 +7,7 @@
 # each run's last third, and extends them linearly in Re to σ = 0: the critical Reynolds number and
 # the frequency there, against the literature's. It plots the oscillation's maxima at the first
 # probe in results/cavity_hopf.png.
-using IncompressibleCFD, Plots, Printf
+using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "..", "common.jl"))
 include(joinpath(@__DIR__, "helpers.jl"))
 

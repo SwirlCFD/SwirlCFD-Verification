@@ -5,7 +5,7 @@
 # at the end, with its order, against that at the start, the change in fluid 1's volume and the
 # extreme fractions; plots the interfaces in results/interface_advection.png, the level set's in the
 # second row.
-using IncompressibleCFD, Plots, Printf
+using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "results")

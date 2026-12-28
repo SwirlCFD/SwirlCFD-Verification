@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 import Printf: @printf
 
 # Stability margins of the DGSEM's default steps (dg_safety, src/dgsem/dgsem.jl) on the cavity: the
@@ -12,7 +12,7 @@ const CASES = [(Euler(), 100.0, 8, 3), (AB2(), 100.0, 8, 3), (RK3(), 100.0, 8, 3
 
 function margin(d, ts, Re; ladder = (1.0, 1.2, 1.4, 1.7, 2.0, 2.5, 3.0))
     pb = LidDrivenCavity(Re = Re)
-    dt0 = IncompressibleCFD.stable_dt(d, pb, ts)
+    dt0 = SwirlCFD.stable_dt(d, pb, ts)
     T = Re >= 1000 ? 30.0 : 20.0
     best = 0.0
     for m in ladder

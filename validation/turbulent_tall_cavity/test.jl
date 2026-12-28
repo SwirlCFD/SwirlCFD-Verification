@@ -38,12 +38,12 @@ include(joinpath(@__DIR__, "helpers.jl"))
     # computed_profile on known fields: θ = 1/2 − x and v = x(1 − x)y read back exactly at the cells'
     # centres (v is linear in y), and nusselt's −∂θ/∂x = 1.
     pb, d = tall_cavity(:lo), cells(4)
-    st = ICFD.initial_state(d, pb)
+    st = SCFD.initial_state(d, pb)
     g = st.grid
     for j in 1:g.Ny+2, i in 1:g.Nx+2
-        x, y = ICFD.cell_at(g.xaxis, i), ICFD.cell_at(g.yaxis, j)
+        x, y = SCFD.cell_at(g.xaxis, i), SCFD.cell_at(g.yaxis, j)
         st.C.T[i, j] = 0.5 - x
-        j <= g.Ny + 1 && (st.V[i, j] = x * (1 - x) * ICFD.face_at(g.yaxis, j))
+        j <= g.Ny + 1 && (st.V[i, j] = x * (1 - x) * SCFD.face_at(g.yaxis, j))
     end
     y = 0.3 * ASPECT
     c = computed_profile(st, y)
@@ -52,7 +52,7 @@ include(joinpath(@__DIR__, "helpers.jl"))
     @test c.v[2:end-1] ≈ c.x[2:end-1] .* (1 .- c.x[2:end-1]) .* y
     @test nusselt(st).mean ≈ 1 && all(≈(1), nusselt(st).local_)
     x1 = c.x[2]                                     # v₁ = x₁(1 − x₁)y at most: y = H at the top cell
-    @test first_yplus(st, pb) ≈ sqrt(x1 * x1 * (1 - x1) * ICFD.cell_at(g.yaxis, g.Ny + 1) / ICFD.viscosity(pb))
+    @test first_yplus(st, pb) ≈ sqrt(x1 * x1 * (1 - x1) * SCFD.cell_at(g.yaxis, g.Ny + 1) / SCFD.viscosity(pb))
     # scores against a "measurement" equal to the computed profile, sampled between the cells
     xm = range(0.99, 0.01, length = 30)
     r = scores(c, (xv = xm, v = [interpolate(c.x, c.v, x) for x in xm], xθ = xm, θ = 0.5 .- xm))
@@ -89,7 +89,7 @@ end
         @test maximum(c.v) ≈ vpeak rtol = 0.02
         @test minimum(c.v) ≈ -vpeak rtol = 0.02
         @test argmax(c.v) < length(c.x) / 2 < argmin(c.v)                  # up the hot plate, down the cold
-        νt = ICFD.eddy_viscosity(st, pb) ./ ICFD.viscosity(pb)
+        νt = SCFD.eddy_viscosity(st, pb) ./ SCFD.viscosity(pb)
         @test maximum(νt) ≈ ratio rtol = 0.02
         @test minimum(νt) >= 0
         @test first_yplus(st, pb) < 1.5                  # the first cells near the sublayer: 1.04 and 1.11

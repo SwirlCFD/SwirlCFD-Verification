@@ -2,7 +2,7 @@
 # environment up as in the README's Tests section, then
 # julia --project=test examples/lid_driven_cavity/test.jl. The full studies are ghia_re100.jl and
 # botella_re1000.jl.
-using Test, IncompressibleCFD
+using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 
 # The reference tables and the scoring helpers against known answers, so that a fault in either
@@ -22,9 +22,9 @@ include(joinpath(@__DIR__, "helpers.jl"))
     end
     # A DGSEM solution is scored by its polynomials, exact here for fields of degree p.
     d = DGSEM(3, 4)
-    st = IncompressibleCFD.initial_state(d, LidDrivenCavity())
+    st = SwirlCFD.initial_state(d, LidDrivenCavity())
     for I in CartesianIndices(st.U)
-        x, y = IncompressibleCFD.nodexy(st.mesh, Tuple(I)...)
+        x, y = SwirlCFD.nodexy(st.mesh, Tuple(I)...)
         st.U[I], st.V[I] = y^2 - y, x^3
     end
     s = (discretization = d, state = st)

@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 
 # MAC2's turbulence models with a buoyant scalar (mac/scalar_transport.jl, mac/turbulence.jl,
 # mac/komega.jl): the order of accuracy in space against manufactured_turbulence with `buoyancy`,
@@ -8,7 +8,7 @@ using IncompressibleCFD
 # low-Reynolds-number models. As for the models without buoyancy (kepsilon_mms.jl,
 # komega_sa_mms.jl), the runs go from the exact state to t = 0.5. About three minutes, most of it
 # N = 128.
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 show_orders(name, e, o) = println(rpad(name, 12), " error ", round.(e, sigdigits = 4), "  order ", round.(o, digits = 2))
 
 function buoyant_turbulence_mms(; ns = (16, 32, 64, 128))
@@ -16,7 +16,7 @@ function buoyant_turbulence_mms(; ns = (16, 32, 64, 128))
     for (name, model) in (("the k-ε model", KEpsilon()), ("Launder–Sharma", LaunderSharmaKEpsilon()), ("Chien", ChienKEpsilon()),
                           ("Wilcox's k-ω", KOmega()), ("SST", KOmegaSST()), ("Spalart–Allmaras", SpalartAllmaras()))
         pb = manufactured_turbulence(; model, buoyancy = b)
-        names = ICFD.field_names(ICFD.viscosity_model(pb))
+        names = SCFD.field_names(SCFD.viscosity_model(pb))
         println("\nMAC2, the buoyant manufactured solution for $name (RK3-CN at its default step, t = 0.5), N = $ns")
         r = mms_convergence(n -> MAC2(n), ns; pb, tend = 0.5)
         show_orders("velocity", r.eu, r.order_u)

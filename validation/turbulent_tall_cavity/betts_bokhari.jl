@@ -4,7 +4,7 @@
 # rest to a steady state, prints how its profiles of v and θ compare with the measurements, which it
 # downloads into data/ on its first run, and plots them in results/turbulent_tall_cavity_lo.png and
 # _hi.png.
-using IncompressibleCFD, Plots, Printf
+using SwirlCFD, Plots, Printf
 import Downloads
 include(joinpath(@__DIR__, "helpers.jl"))
 
@@ -45,7 +45,7 @@ function study(Nx, cases = (:lo, :hi))
             st = s.state
             prof = [computed_profile(st, h * ASPECT) for h in HEIGHTS]
             sc = [scores(c, m.profiles[h]) for (c, h) in zip(prof, HEIGHTS)]
-            ys = [ICFD.cell_at(st.grid.yaxis, j) for j in 2:st.grid.Ny+1] ./ ASPECT
+            ys = [SCFD.cell_at(st.grid.yaxis, j) for j in 2:st.grid.Ny+1] ./ ASPECT
             runs[(case, name)] = (; prof, sc, nu = nusselt(st), ys)
             @printf("%-18s %7d %10.1e %6.0fs %6.2f   %s %s %8.3f %8.3f\n", name, s.iters, s.residual, secs, nusselt(st).mean,
                     fmt(sc[5].up), fmt(sc[5].down), maximum(r.dv for r in sc), maximum(r.dθ for r in sc))

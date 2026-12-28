@@ -2,7 +2,7 @@
 # set the test environment up as in the README's Tests section, then
 # julia --project=test examples/rayleigh_benard/test.jl. The full studies are onset.jl and
 # ouertatani.jl.
-using Test, IncompressibleCFD
+using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 
 # The onset on 16 and 32 cells across the layer (a few seconds): the critical mode decays below the

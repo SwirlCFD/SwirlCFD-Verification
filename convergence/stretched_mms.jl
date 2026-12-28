@@ -1,4 +1,4 @@
-using IncompressibleCFD
+using SwirlCFD
 include(joinpath(@__DIR__, "..", "examples", "lid_driven_cavity", "helpers.jl"))   # reference, centreline_errors
 
 # MAC2 on stretched grids (mac/grid.jl): the order of accuracy against manufactured solutions on
@@ -8,7 +8,7 @@ include(joinpath(@__DIR__, "..", "examples", "lid_driven_cavity", "helpers.jl"))
 # each scheme; and what clustering buys, in Stokes' second problem and in the lid-driven cavity at
 # Re = 1000. Then the DGSEM on elements spaced alike (dgsem/line.jl). With the argument `dgsem` only
 # the DGSEM's, with `mac2` only MAC2's.
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 show_orders(name, e, o) = println(rpad(name, 64), " error ", round.(e, sigdigits = 3), "  order ", round.(o, digits = 2))
 
 # Cells clustered toward both sides of each direction (β = 1.5); toward the west and the north
@@ -20,8 +20,8 @@ const SPACINGS = (("both sides", (x = ClusteredSpacing(1.5), y = ClusteredSpacin
 
 # From 2ν where the fluid is at rest down to 0.2ν, with the relaxation time the problem's own
 # (studies/viscosity_mms.jl).
-carreau(pb) = (ν = ICFD.viscosity(pb); Carreau(zero_shear = 2ν, infinite_shear = 0.2ν,
-                                             time = minimum(ICFD.domain(pb)) / ICFD.velocity_scale(pb), index = 0.5))
+carreau(pb) = (ν = SCFD.viscosity(pb); Carreau(zero_shear = 2ν, infinite_shear = 0.2ν,
+                                             time = minimum(SCFD.domain(pb)) / SCFD.velocity_scale(pb), index = 0.5))
 
 # From the exact solution at t = 0 to tend, with the steps of studies/viscosity_mms.jl: the default
 # for the flows whose exact solutions are steady, tend/500 for those that change in time.

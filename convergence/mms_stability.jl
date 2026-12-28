@@ -1,6 +1,6 @@
-using IncompressibleCFD, LinearAlgebra
+using SwirlCFD, LinearAlgebra
 import Printf: @printf, @sprintf
-const ICFD = IncompressibleCFD
+const SCFD = SwirlCFD
 
 # Linear stability of the steady manufactured flow (src/problems.jl) on MAC2, which bounds the Re at
 # which steady manufactured-solution runs mean anything: above the critical Re a run can settle on
@@ -12,11 +12,11 @@ const ICFD = IncompressibleCFD
 # by bisection.
 function stability_matrices(Nx, Ny, Lx, Ly; generic = false)
     pb = ManufacturedSolution(Re = 1.0, Lx = Lx, Ly = Ly, generic = generic)
-    st = ICFD.initial_state(MAC2(Nx, Ny), pb)
+    st = SCFD.initial_state(MAC2(Nx, Ny), pb)
     g, U, V = st.grid, st.U, st.V
-    bcs = ICFD.boundary_conditions(pb)
-    ICFD.apply_bc!(U, V, g, bcs, 0.0)
-    ICFD.project!(U, V, zeros(Nx, Ny), ICFD.FFTSolver(g), g, 1.0, bcs, 0.0)
+    bcs = SCFD.boundary_conditions(pb)
+    SCFD.apply_bc!(U, V, g, bcs, 0.0)
+    SCFD.project!(U, V, zeros(Nx, Ny), SCFD.FFTSolver(g), g, 1.0, bcs, 0.0)
     iu = [CartesianIndex(i, j) for j in 2:Ny+1 for i in 2:Nx]       # interior faces
     iv = [CartesianIndex(i, j) for j in 2:Ny for i in 2:Nx+1]
     unknowns = [[(U, I) for I in iu]; [(V, I) for I in iv]]
@@ -30,16 +30,16 @@ function stability_matrices(Nx, Ny, Lx, Ly; generic = false)
         F = map((1e-3, -1e-3)) do ε
             U .= U0; V .= V0
             A[I] += ε
-            ICFD.apply_bc!(U, V, g, bcs, 0.0)
-            ICFD.convection!(Cu, Cv, U, V, g, Central())
+            SCFD.apply_bc!(U, V, g, bcs, 0.0)
+            SCFD.convection!(Cu, Cv, U, V, g, Central())
             -pack(Cu, Cv)
         end
         Jc[:, k] = (F[1] - F[2]) / 2e-3
         U .= 0; V .= 0; A[I] = 1.0
-        ICFD.apply_bc!(U, V, g, bcs, 0.0)
-        ICFD.laplacian!(Lu, Lv, U, V, g)
+        SCFD.apply_bc!(U, V, g, bcs, 0.0)
+        SCFD.laplacian!(Lu, Lv, U, V, g)
         Jl[:, k] = pack(Lu, Lv)
-        ICFD.divergence!(D, U, V, g)
+        SCFD.divergence!(D, U, V, g)
         Dm[:, k] = vec(D)
     end
     Q = nullspace(Dm)

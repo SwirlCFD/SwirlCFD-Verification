@@ -7,7 +7,7 @@
 # writes each run's profiles to results/les_channel_<model>.csv and its time series to
 # results/les_channel_<model>_series.csv (les_channel_fine_<model>... with `fine`), and plots U⁺
 # and k⁺ in results/les_channel.png (les_channel_fine.png).
-using IncompressibleCFD, Plots, Printf
+using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "results")
@@ -26,7 +26,7 @@ function run_channel(name, level = :coarse)
     pb, d = channel(MODELS[name]), grid(cells...)
     s = Statistics(cells[2])
     t0 = time()
-    r = simulate(pb, d, RK3CN(); tend = T_END, dt, callback = gatherer(s, ICFD.viscosity(pb), T_STATS, EVERY))
+    r = simulate(pb, d, RK3CN(); tend = T_END, dt, callback = gatherer(s, SCFD.viscosity(pb), T_STATS, EVERY))
     wall = time() - t0
     p = profiles(s, heights(r.state.grid))
     taus = [τ for (t, _, τ) in s.series if t >= T_STATS]

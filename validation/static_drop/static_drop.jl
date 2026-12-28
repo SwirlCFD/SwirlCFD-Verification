@@ -6,7 +6,7 @@
 # Then the drop as a volume fraction, its fluids of the same density and of densities 1 and 0.1,
 # from the fractions of the circle to t = 2, and as a conservative level set from its profile: the
 # Laplace pressure against σ/R and the largest velocity at the end and over the run.
-using IncompressibleCFD, Printf, Plots, LinearAlgebra
+using SwirlCFD, Printf, Plots, LinearAlgebra
 BLAS.set_num_threads(1)
 include(joinpath(@__DIR__, "helpers.jl"))
 const OUT = joinpath(@__DIR__, "..", "..", "results")
@@ -24,7 +24,7 @@ function study(Nmax)
         R, Δp = drop_radius(st), laplace_pressure(st)
         e = abs(Δp - 1 / R) * R
         μ = chemical_potential(st, pb, :φ)
-        φ0 = [pb.scalars.φ.initial(IncompressibleCFD.centre(st.grid, i, j)...) for i in 2:N+1, j in 2:N+1]
+        φ0 = [pb.scalars.φ.initial(SwirlCFD.centre(st.grid, i, j)...) for i in 2:N+1, j in 2:N+1]
         @printf("%5d  %.4f  %6d  %5.1f   %.6f  %.6f  %.3e         %s   %.1e     %.1e     %.1e   %.1e   (%.0f s)\n",
                 N, pb.scalars.φ.cahn_hilliard.width, s.iters, s.t, Δp, 1 / R, e,
                 prev === nothing ? "    " : @sprintf("%.2f", log2(prev / e)), max_velocity(st), peak, maximum(μ) - minimum(μ),
@@ -37,7 +37,7 @@ function study(Nmax)
     plt = plot(layout = (1, 3), size = (1200, 360), legend = :bottomleft)
     for (N, st, pb) in runs
         g = st.grid
-        x = [IncompressibleCFD.centre(g, i, 2)[1] for i in 2:N+1]
+        x = [SwirlCFD.centre(g, i, 2)[1] for i in 2:N+1]
         j = N ÷ 2
         plot!(plt[1], x, interior(st.C.φ)[:, j], label = "N = $N", title = "φ along y = 1/2", xlabel = "x")
         plot!(plt[2], x, chemical_potential(st, pb, :φ)[:, j], label = "N = $N", title = "μ along y = 1/2", xlabel = "x")

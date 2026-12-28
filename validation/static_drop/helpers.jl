@@ -1,6 +1,6 @@
 # Helpers of the static drop example: the runs, with a phase field, a volume fraction and a level
 # set, the drop's radius, its Laplace pressure, and the largest velocity.
-using IncompressibleCFD
+using SwirlCFD
 
 interior(A) = view(A, 2:size(A, 1)-1, 2:size(A, 2)-1)
 
@@ -13,8 +13,8 @@ phases(st) = (φ = interior(st.C.φ); (φ[(size(φ, 1) + 1) ÷ 2, (size(φ, 2) +
 function drop_radius(st)
     g, (φin, φout) = st.grid, phases(st)
     φ = interior(st.C.φ)
-    area = sum((φ[i, j] - φout) / (φin - φout) * IncompressibleCFD.width(g.xaxis, i + 1) *
-               IncompressibleCFD.width(g.yaxis, j + 1) for i in axes(φ, 1), j in axes(φ, 2))
+    area = sum((φ[i, j] - φout) / (φin - φout) * SwirlCFD.width(g.xaxis, i + 1) *
+               SwirlCFD.width(g.yaxis, j + 1) for i in axes(φ, 1), j in axes(φ, 2))
     return sqrt(area / π)
 end
 
