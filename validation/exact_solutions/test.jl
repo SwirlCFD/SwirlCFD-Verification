@@ -24,13 +24,12 @@ end
 end
 
 # The free-slip walls of the vortex on [0, π]² are mirror planes of the periodic vortex on
-# [0, 2π]²: with central convection the box on n x n cells is the periodic box's quarter on 2n x 2n.
-# (A limiter falls back to upwind next to every wall, which the periodic box has no reason to.)
+# [0, 2π]²: the box on n x n cells is the periodic box's quarter on 2n x 2n, with a limiter too.
 @testset "free-slip walls are mirror planes of the periodic Taylor–Green vortex" begin
     n = 8
-    for ts in (RK3CN(), AB2())
-        a = simulate(TaylorGreenVortex(), MAC2(n), ts; tend = 0.5, dt = 5e-3)
-        b = simulate(TaylorGreenVortex(periodic = true), MAC2(2n), ts; tend = 0.5, dt = 5e-3)
+    for (ts, scheme) in ((RK3CN(), Central()), (AB2(), Central()), (RK3CN(), VanLeer()), (AB2(), Koren()))
+        a = simulate(TaylorGreenVortex(), MAC2(n; scheme), ts; tend = 0.5, dt = 5e-3)
+        b = simulate(TaylorGreenVortex(periodic = true), MAC2(2n; scheme), ts; tend = 0.5, dt = 5e-3)
         (U, V), (Ub, Vb) = ICFD.velocity(a.state), ICFD.velocity(b.state)
         P, Pb = ICFD.pressure(a.state), ICFD.pressure(b.state)
         @test maximum(abs, U[1:n+1, 2:n+1] .- Ub[1:n+1, 2:n+1]) < 1e-12
@@ -49,6 +48,13 @@ const BOUNDS = Dict("Taylor–Green, free-slip walls" => (u = 1.95, p = 1.9),   
                     "Poiseuille, inflow and outflow" => (u = 1.8, p = 0.95, away = 1.85),   # 1.84, 1.93; 1.09, 1.05; 1.91, 1.98
                     "Kovasznay, Re = 40" => (u = 1.85, p = 0.6, away = 1.5),     # 1.92, 1.91; 0.68, 0.88; 1.58, 1.83
                     "Stokes' second problem" => (u = 1.95,))                     # 2.04, 2.01
+
+# With an inflow on every side the limiter's pressure away from the corners comes closer than central
+# convection's (4.88e-3 at n = 32), where going upwind next to the inflow left it at 5.87e-2.
+@testset "a limiter keeps its accuracy next to an inflow" begin
+    r = convergence(flow("Kovasznay, Re = 40"), (16, 32); scheme = VanLeer())
+    @test r.ea[2] < 2e-3 && r.order_u[1] > 1.55                      # observed 1.35e-3, 1.63
+end
 
 @testset "MAC2 converges at second order to each exact solution" begin
     @test Set(keys(BOUNDS)) == Set(f.name for f in FLOWS)

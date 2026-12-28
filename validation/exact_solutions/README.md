@@ -100,22 +100,21 @@ are all of this kind, reaches 1.90.
 ### Convection with a limiter
 
 The TVD limiters (`VanLeer`, `Koren`, `Minmod`, `Superbee`, `MC`) read two values upwind of each
-face. Next to a closed side, the farther value lies beyond the side, so they fall back to upwind
-there. This happens next to every wall and inflow, a free-slip wall included, so a limited
-free-slip box no longer repeats the periodic vortex.
+face. Next to a closed side the farther value lies beyond the side, where MAC2 continues the normal
+velocity from the side's own: continuity gives its slope there from the velocity along the side.
+Beyond a free-slip wall that is the mirror image, and beyond an inflow the flow that its data
+describes. With van Leer's limiter:
 
-- **Next to a wall** the normal velocity vanishes, and the fallback costs less. With van Leer, the
-  free-slip Taylor–Green vortex converges at 1.97, 2.54 and 2.90 in velocity. That is faster than
-  second order, because the limiter acts less on finer grids. Its pressure converges at 1.87, 1.60
-  and 1.75, against 1.74, 1.92 and 1.97 in the periodic box, which has no walls.
-- **Next to an inflow**, the fallback carries the flow in. The convection is first order in the
-  first row of cells, and so is the pressure there. With van Leer, Kovasznay's pressure converges
-  at 0.74, 0.89 and 0.96, at 0.75, 0.90 and 0.97 away from the corners, while its velocity reaches
-  1.74, 1.86 and 1.88.
-- **Poiseuille's results barely change** (in the third digit): its velocity does not vary along
+- **The free-slip Taylor–Green vortex** still repeats a quarter of the periodic one on twice as many
+  cells each way, to rounding. Its velocity converges at 2.13, 2.74 and 3.11 from n = 16 to 128,
+  faster than second order because the limiter acts less on finer grids, and its pressure at 1.92,
+  1.97 and 1.99.
+- **Kovasznay's flow**, with an inflow on every side, converges at 1.63, 1.79 and 1.86 in velocity,
+  its error at n = 128 (3.93e-4) that of central convection. Its pressure away from the corners
+  converges at 1.27, 1.42 and 1.78, and its errors, 3.26e-3, 1.35e-3, 5.05e-4 and 1.47e-4, lie
+  below central convection's. At the corners it is first order, as with central convection.
+- **Poiseuille's results** are central convection's to two digits: its velocity does not vary along
   the flow, so there is little to limit.
-
-Use central convection where an inflow should keep the pressure at second order.
 
 ### The DGSEM
 

@@ -20,8 +20,8 @@ function table(f, r; what = "cells")
 end
 
 # MAC2's errors against each exact solution on four grids, with central convection and RK3CN; then
-# the periodic Taylor–Green vortex with AB2, and with van Leer's limiter, which falls back to upwind
-# next to walls and inflows, both Taylor–Green boxes and the flows through an inflow.
+# the periodic Taylor–Green vortex with AB2, and with van Leer's limiter both Taylor–Green boxes and
+# the flows through an inflow.
 function study(; ns = (16, 32, 64, 128))
     results = map(FLOWS) do f
         @info "Solving" f.name
