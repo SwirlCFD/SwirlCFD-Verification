@@ -32,3 +32,18 @@ end
     c = run_cavity(1000, 32; tend = 2.0)
     @test maximum(abs(b.state.U[i, j] - c.state.U[i, j]) for i in 2:g.Nx, j in 2:g.Ny+1) < 1e-5
 end
+
+@testset "the flow's least stable oscillation" begin
+    m = oscillating_mode(MAC2(24), 1000, nothing)
+    @test m.residual < 1e-6
+    @test m.σ ≈ -0.14551 atol = 2e-5                                             # as observed
+    @test m.ω ≈ 0.77839 atol = 2e-5
+    # the secant method on a known growth rate, each mode started from the one before
+    seen = []
+    c = critical_reynolds(8000, 8150) do Re, state
+        push!(seen, state)
+        (Re = Re, σ = 3e-5 * (Re - 8228) - 1e-9 * (Re - 8228)^2, ω = 2.75 - 2e-5 * (Re - 8228), state = Re)
+    end
+    @test abs(c.Re - 8228) < 0.1 && abs(c.ω - 2.75) < 1e-5
+    @test seen[1] === nothing && seen[2] == 8000 && seen[3] == 8150
+end

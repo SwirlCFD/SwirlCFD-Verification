@@ -1,6 +1,6 @@
-# Helpers of the cavity's first Hopf bifurcation, shared by cavity_hopf.jl and the CI check test.jl:
-# a run continued from another's state, the probes, and the rate and frequency of a damped or growing
-# oscillation in a probe's signal. They use examples/common.jl's bilinear and origin.
+# Helpers of the cavity's first Hopf bifurcation, shared by the two studies and the CI check test.jl:
+# a run continued from another's state, the probes, the rate and frequency of a damped or growing
+# oscillation in a probe's signal, and the same from the flow's eigenvalues. They use examples/common.jl's bilinear and origin.
 using SwirlCFD
 const SCFD = SwirlCFD
 
@@ -65,4 +65,32 @@ function oscillation(t, u; ta = t[1], tb = t[end])
     tm, lm = sum(tk) / m, sum(log, yk) / m
     σ = sum((tk .- tm) .* (log.(yk) .- lm)) / sum((tk .- tm) .^ 2)
     return (σ = σ, ω = 2π / T, t = tk, d = yk)
+end
+
+# The steady flow at Re on the discretization d, from the state given, and the growth rate σ and angular
+# frequency ω of the least stable of its modes that oscillate, looked for among the nev least stable.
+# At high Re the modes lie close together, and it takes a longer interval than the default to part them.
+function oscillating_mode(d, Re, state; nev = 2, interval = 1.0, krylov = 200)
+    pb = LidDrivenCavity(Re = Re)
+    s = steady_state(pb, d; from = state, krylov = 1000)
+    s.residual <= 1e-9 || error("the steady flow at Re = $Re did not converge")
+    m = leading_modes(pb, d, s.state; nev, interval, krylov)
+    k = findfirst(λ -> imag(λ) > 1e-6, m.values)
+    k === nothing && error("none of the $nev least stable modes at Re = $Re oscillates")
+    return (Re = Re, σ = real(m.values[k]), ω = imag(m.values[k]), residual = m.residuals[k], state = s.state)
+end
+
+# The Reynolds number at which the growth rate σ vanishes, to tol, and ω there, by the secant method from
+# the two Reynolds numbers given: mode(Re, state) returns what oscillating_mode does, started from the
+# state of the mode before.
+function critical_reynolds(mode, Re1, Re2; from = nothing, tol = 0.1, maxit = 8)
+    a = mode(Re1, from)
+    b = mode(Re2, a.state)
+    for _ in 1:maxit
+        s = a.σ / (a.σ - b.σ)
+        Re, ω = a.Re + s * (b.Re - a.Re), a.ω + s * (b.ω - a.ω)
+        abs(Re - b.Re) <= tol && return (Re = Re, ω = ω)
+        a, b = b, mode(Re, b.state)
+    end
+    error("no critical Reynolds number within $maxit steps")
 end
