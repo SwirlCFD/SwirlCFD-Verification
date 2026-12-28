@@ -87,8 +87,7 @@ Five models resolve the viscous sublayer: the low-Reynolds-number k-ε models
 walls with `ClusteredSpacing(2.5)` along y, which puts the first centres at
 y⁺_1 ≈ 0.067 Re_τ/Ny. Each model runs at the DNS's own Re_τ on Ny = 64, 128 and 256 cells, with
 RK3CN until the residuals fall below 1e-8. The channel is 4 long and the step dt = 0.05: the flow
-is uniform along x, so the length only sets the step that convection along it allows (the default
-step would follow the smallest cells).
+is uniform along x, so the length only sets the step that convection along it allows.
 
 The bulk velocity on the three grids:
 
@@ -194,15 +193,15 @@ y/δ = 0.996, and over all the DNS's points the peaks of k⁺ are 0.2% higher at
 
 ```bash
 julia --project=examples -e 'using Pkg; Pkg.instantiate()'           # once
-julia --project=examples examples/turbulent_channel/channel.jl       # wall functions (about 2 minutes)
+julia --project=examples examples/turbulent_channel/channel.jl       # wall functions (about a minute)
 julia --project=examples examples/turbulent_channel/low_re.jl        # the models that resolve the sublayer (about 10 minutes)
 ```
 
 channel.jl prints the wall functions' table and writes `results/turbulent_channel.png`: the profiles
-at y⁺_p = 50 against the DNS and the log law. Re_τ = 5200 at y⁺_p = 30 takes over a minute of the
-total: the channel takes about 200 time units δ/u_τ to settle, and the default step shrinks with
-the cells, so 172 cells across need 185,000 steps. k and ε take up to 6 substeps per step, as
-their diffusion is explicit.
+at y⁺_p = 50 against the DNS and the log law. Re_τ = 5200 at y⁺_p = 30 takes over half of the total:
+the channel takes about 200 time units δ/u_τ to settle, 11,500 to 16,600 steps. The default step
+follows the cells' widths along the channel, whatever their number across, but the diffusion of k
+and ε is explicit, so on 172 cells across they take up to 64 substeps per step.
 
 low_re.jl prints the tables of the models that resolve the sublayer and writes
 `results/turbulent_channel_low_re.png`: the profiles of U⁺ and k⁺ on 256 cells against the DNS.

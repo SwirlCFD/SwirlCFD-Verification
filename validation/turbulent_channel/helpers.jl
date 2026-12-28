@@ -75,8 +75,7 @@ channel_run(Re_τ, Ny; tol = 1e-8) = simulate(TurbulentChannel(Re_τ = Re_τ), M
 
 # A run with a model that resolves the viscous sublayer on 4 × Ny cells clustered at the walls, ClusteredSpacing(2.5),
 # whose first centres lie at y⁺ = 0.0674 Re_τ/Ny, to a steady state. The flow is uniform along the
-# channel, so its length, 4, only sets the time step that convection along it allows: dt = 0.05 (the
-# default step would follow the smallest cells).
+# channel, so its length, 4, only sets the time step that convection along it allows: dt = 0.05.
 low_re_run(model, Re_τ, Ny; tol = 1e-8) =
     simulate(TurbulentChannel(; Re_τ, L = 4.0, model), MAC2(4, Ny; y = ClusteredSpacing(2.5)), RK3CN(); dt = 0.05, tol,
              maxit = 400_000)

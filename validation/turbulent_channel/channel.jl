@@ -2,7 +2,7 @@
 # Re_τ ≈ 1000, 2000 and 5200 and Dean's (1978) correlation (README.md). For each Re_τ it runs 4 × Ny
 # cells, the centres of those next to the walls near y⁺ = 100, 50 and 30 (wall functions need
 # y⁺ ≳ 30), prints the bulk velocity and the profile's largest deviation from the DNS, and plots the
-# profiles of the runs at y⁺ = 50 with the DNS and the log law. About 2 minutes.
+# profiles of the runs at y⁺ = 50 with the DNS and the log law. About a minute.
 #   julia --project=examples examples/turbulent_channel/channel.jl
 using Printf, Plots
 include(joinpath(@__DIR__, "helpers.jl"))
