@@ -51,13 +51,13 @@ end
 
 @testset "the step on the coarse grid" begin
     # level 0, 134 × 30 cells: the boundary layer ahead of the step as the experiment's, and the
-    # reattachment short of the measured one, as k-ε's is (observed 4.88 against 6.26)
+    # reattachment short of the measured one, as k-ε's is (observed 4.87 against 6.26)
     pb = TurbulentBackwardStep()
     s = simulate(pb, step_discretization(pb), RK3(); dt = step_dt(0), tol = 1e-5, maxit = 40_000)
     st = s.state
     @test s.residual <= 1e-5 && s.divmax < 1e-10
-    @test momentum_thickness(st, pb).Reθ ≈ 5000 rtol = 0.03                  # observed 4931
-    @test reference_velocity(st, pb) / SCFD.viscosity(pb) ≈ 36_000 rtol = 0.005 # observed 36,010
+    @test momentum_thickness(st, pb).Reθ ≈ 5000 rtol = 0.03                  # observed 4948
+    @test reference_velocity(st, pb) / SCFD.viscosity(pb) ≈ 36_000 rtol = 0.005 # observed 36,016
     xr = reattachment(st, pb)
     @test 4.6 < xr < 5.2
     # the skin friction at every node of the floor ahead of the step and of the wall behind it, the
@@ -67,7 +67,7 @@ end
     @test all(>(0), c.cf[c.x .< 0]) && c.cf[findfirst(>(0), c.x)] < 0
     @test interp1(c.x, c.cf, -4.0) ≈ measured_cf().cf[1] rtol = 0.1                # observed 3.02e-3
     dev = profile_deviations(st, pb)
-    @test dev[-4.0].dev < 0.05 && dev[10.0].dev < 0.1                             # observed 0.042, 0.060
+    @test dev[-4.0].dev < 0.05 && dev[10.0].dev < 0.1                             # observed 0.043, 0.060
     # the Reynolds shear stress across the shear layer peaks above the measured on these cells
     # (observed 10% to 18% above at x/H = 1 to 10)
     p = stress_peaks(st, pb)
