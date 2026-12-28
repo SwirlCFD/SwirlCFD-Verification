@@ -77,7 +77,8 @@ its own:
 
 At N = 128 the u error is 7.5 times smaller than MAC2's at N = 256, and the extrema are within
 about 1e-4 of the reference: u_min = −0.38845 at y = 0.1717, against −0.38857 at y = 0.1717. MAC4
-at N = 128 reaches the steady state in 70 s, against 371 s for MAC2 at N = 256.
+at N = 128 reached the steady state in 70 s, against 371 s for MAC2 at N = 256; its steps have since
+become about twice as fast.
 
 The DGSEM is scored by its polynomials at the reference points, the walls included. On 8 × 8
 elements, raising the degree p:
