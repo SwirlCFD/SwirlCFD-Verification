@@ -76,6 +76,11 @@ Ra = 1.43 × 10⁶, where they are +0.611 and −0.608:
 | SST | 16861 | 5.46 | ±0.734 | 0.262 | 0.061 |
 | Spalart–Allmaras | 16947 | 4.91 | ±0.863 | 0.330 | 0.089 |
 
+These runs took the limiters' ratios of differences along the indices. With ratios that follow the
+cells' widths, as they are taken now, Launder & Sharma's model and SST, run again at the lower
+Rayleigh number, end after 24075 and 14565 steps at the same Nusselt numbers to three digits, their
+profiles within 4.1e-5 and 2.8e-4 of those above.
+
 Each model errs alike at both Rayleigh numbers. In the core, from y/H = 0.3 to 0.7, the boundary
 layers along the plates carry the flow, and the measured peaks of v change little with height. At
 mid-height Launder & Sharma's model puts them a third too low, Chien's 16% and 22% too low, k-ω 12%
