@@ -191,9 +191,11 @@ y/δ = 0.996, and over all the DNS's points the peaks of k⁺ are 0.2% higher at
 
 ## The DGSEM
 
-[dgsem.jl](dgsem.jl) runs Spalart–Allmaras on the `DGSEM` too: 1 × K elements of degree 5, clustered
-at the walls as MAC2's cells are, with RK3CN until the flow settles. y⁺_1 is the first node off the
-wall.
+[dgsem.jl](dgsem.jl) runs the models that resolve the sublayer on the `DGSEM` too: 1 × K
+elements of degree 5, clustered at the walls as MAC2's cells are, with RK3CN until the flow settles.
+y⁺_1 is the first node off the wall, the same for every model.
+
+Spalart–Allmaras:
 
 | Re_τ | K | y⁺_1 | U_b⁺ | against the DNS | U_c⁺ | DNS | max \|ΔU⁺\|/U⁺ |
 |---|---|---|---|---|---|---|---|
@@ -205,13 +207,55 @@ wall.
 | 543.50 | 12 | 2.18 | 18.409 | +0.05% | 20.729 | 21.000 | 5.49% |
 | 587.19 | 12 | 2.36 | 18.597 | −0.30% | 20.910 | 21.263 | 8.77% |
 
+The two-equation models on the same elements, with MAC2's U_b⁺ on 256 cells (all from
+[dgsem.jl](dgsem.jl) with the arguments `komega` and `kepsilon`):
+
+| Model | Re_τ | K | U_b⁺ | against the DNS | MAC2 | U_c⁺ | max \|ΔU⁺\|/U⁺ | peak of k⁺ | at y⁺ |
+|---|---|---|---|---|---|---|---|---|---|
+| k-ω | 178.12 | 12 | 15.157 | −3.33% | 15.146 | 17.730 | 7.19% | 2.285 | 29.0 |
+| | 392.24 | 6 | 17.137 | −2.32% | 17.540 | 19.467 | 63.55% | 2.682 | 36.0 |
+| | | 8 | 17.622 | +0.44% | | 19.988 | 4.57% | 2.644 | 39.4 |
+| | | 12 | 17.570 | +0.15% | | 19.927 | 4.43% | 2.646 | 40.7 |
+| | | 16 | 17.511 | −0.19% | | 19.866 | 4.88% | 2.646 | 40.2 |
+| | 543.50 | 12 | 18.654 | +1.38% | 18.504 | 20.954 | 3.24% | 2.755 | 45.1 |
+| | 587.19 | 12 | 18.869 | +1.15% | 18.732 | 21.157 | 3.54% | 2.778 | 47.6 |
+| SST | 178.12 | 12 | 15.192 | −3.11% | 15.167 | 17.670 | 7.30% | 2.283 | 28.9 |
+| | 392.24 | 6 | 17.384 | −0.92% | 17.344 | 19.593 | 49.05% | 2.692 | 36.0 |
+| | | 8 | 17.343 | −1.15% | | 19.550 | 6.08% | 2.630 | 39.6 |
+| | | 12 | 17.379 | −0.94% | | 19.581 | 5.36% | 2.630 | 38.1 |
+| | | 16 | 17.324 | −1.26% | | 19.524 | 5.77% | 2.630 | 39.4 |
+| | 543.50 | 12 | 18.412 | +0.07% | 18.229 | 20.545 | 4.16% | 2.735 | 45.2 |
+| | 587.19 | 12 | 18.573 | −0.43% | 18.442 | 20.691 | 4.77% | 2.758 | 47.3 |
+| Chien | 178.12 | 12 | 16.344 | +4.24% | 16.338 | 19.125 | 5.82% | 3.919 | 21.1 |
+| | 392.24 | 6 | 18.238 | +3.95% | 18.290 | 20.661 | 43.47% | 4.472 | 20.4 |
+| | | 8 | 18.337 | +4.52% | | 20.775 | 6.58% | 4.373 | 22.7 |
+| | | 12 | 18.311 | +4.37% | | 20.744 | 6.43% | 4.386 | 22.4 |
+| | | 16 | 18.302 | +4.32% | | 20.735 | 6.37% | 4.381 | 22.6 |
+| | 543.50 | 12 | 19.097 | +3.79% | 19.047 | 21.468 | 5.68% | 4.495 | 23.1 |
+| | 587.19 | 12 | 19.284 | +3.38% | 19.224 | 21.646 | 5.26% | 4.511 | 23.3 |
+| Launder–Sharma | 178.12 | 12 | 16.873 | +7.62% | 16.842 | 19.812 | 8.62% | 2.840 | 21.6 |
+| | 392.24 | 6 | 16.238 | −7.45% | 18.707 | 18.704 | 29.48% | 3.190 | 19.4 |
+| | | 8 | 16.873 | −3.83% | | 19.334 | 9.07% | 3.122 | 22.7 |
+| | | 12 | 19.229 | +9.60% | | 21.800 | 11.14% | 3.088 | 23.8 |
+| | | 16 | 18.709 | +6.64% | | 21.253 | 8.00% | 3.096 | 23.5 |
+| | 543.50 | 12 | 20.820 | +13.16% | 19.447 | 23.331 | 15.09% | 3.157 | 25.5 |
+| | 587.19 | 12 | 21.261 | +13.97% | 19.619 | 23.762 | 16.11% | 3.172 | 26.4 |
+
 - **It gives MAC2's flow on far fewer unknowns.** On 12 elements, 72 nodes across the channel, U_b⁺
-  lies within 0.17% of MAC2's on 256 cells at every Re_τ, and from 8 elements to 16 it changes by
-  0.05% at Re_τ = 392. The walls' stress balances the body force to 1e-6.
+  lies within 0.17% of MAC2's on 256 cells with Spalart–Allmaras at every Re_τ, within 0.31% with
+  Chien's model, 0.81% with k-ω and 1.0% with SST. With the k-ω models, MAC2 itself is still moving
+  there: it converges at first order, and at Re_τ = 392 changes by 0.4% from 256 cells to 512.
+- **Launder and Sharma's model needs more elements**, as it needs more cells on MAC2. At Re_τ = 178
+  12 elements are enough (0.18% from MAC2's), and at Re_τ = 392 it takes 16 (18.709 against 18.707):
+  there U_b⁺ is 13% low on 6 elements and 2.8% high on 12. At Re_τ = 543 and 587 the runs on 12 are
+  7% and 8% above MAC2's: too coarse to judge the model by.
+- **The walls' stress** balances the body force to 1e-6 with Spalart–Allmaras and Chien's model. With
+  the k-ω models it is off by up to 1.1e-4 on 12 elements and 5.8e-4 on 6, and with Launder and
+  Sharma's by 3.6e-3 on 12 at Re_τ = 392.
 - **Six elements are too few at Re_τ = 392.** The DGSEM holds no slip weakly, and with the first node
-  at y⁺ = 4.5 the fluid at the wall slips at −0.42 u_τ. U⁺ is nearly zero there, so the relative
-  deviation is large: 51% at the DNS's point at y⁺ = 0.47, 7.2% at most beyond y⁺ = 5. U_b⁺ is still
-  within 1% of the finer runs'. On 12 elements the slip is 0.011 u_τ.
+  at y⁺ = 4.5 Spalart–Allmaras's fluid at the wall slips at −0.42 u_τ. U⁺ is nearly zero there, so
+  the relative deviation is large: 51% at the DNS's point at y⁺ = 0.47, 7.2% at most beyond y⁺ = 5.
+  U_b⁺ is still within 1% of the finer runs'. On 12 elements the slip is 0.011 u_τ.
 
 ## Running it
 
