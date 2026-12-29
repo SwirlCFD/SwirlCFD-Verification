@@ -34,3 +34,16 @@ end
     @test setdiff(studies, scripts) == [joinpath("convergence", "time_schemes.jl")]
     @test all(in(first.(splitext.(readdir(RESULTS)))), matching("")) broken = isempty(filter(endswith(".txt"), readdir(RESULTS)))
 end
+
+# The READMEs' links to files and figures here; the figures a script writes to output/ are not kept.
+@testset "the READMEs' links" begin
+    readmes = [joinpath(dir, "README.md") for (dir, _, files) in walkdir(ROOT) if "README.md" in files &&
+               first(splitpath(relpath(dir, ROOT))) in (".", "validation", "convergence")]
+    links = [(file, first(split(m[1], '#'))) for file in readmes
+             for m in eachmatch(r"\]\((?!https?:|#)([^)\s]+)\)", read(file, String))]
+    @test length(readmes) >= 26 && length(links) >= 50
+    for (file, link) in links
+        path = relpath(normpath(joinpath(dirname(file), link)), ROOT)
+        @test ispath(joinpath(ROOT, path)) && first(splitpath(path)) != "output"
+    end
+end
