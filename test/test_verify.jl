@@ -27,7 +27,7 @@ end
 @testset "cases.toml" begin
     scripts = [case["script"] for case in values(CASES)]
     @test all(isfile(joinpath(ROOT, s)) for s in scripts)
-    @test all(issubset(keys(case), ("script", "args", "runs", "then", "rtol", "atol")) for case in values(CASES))
+    @test all(issubset(keys(case), ("script", "args", "runs", "then", "rtol", "atol", "ignore")) for case in values(CASES))
     # every study is in it, but for the one that measures times
     studies = [relpath(joinpath(dir, f), ROOT) for top in ("validation", "convergence") for (dir, _, files) in walkdir(joinpath(ROOT, top))
                for f in files if endswith(f, ".jl") && !(f in ("helpers.jl", "test.jl", "common.jl", "dgsem.jl", "runs.jl"))]
@@ -46,4 +46,15 @@ end
         path = relpath(normpath(joinpath(dirname(file), link)), ROOT)
         @test ispath(joinpath(ROOT, path)) && first(splitpath(path)) != "output"
     end
+end
+
+# What a case ignores is not compared; the rest still is.
+@testset "what is ignored" begin
+    old, new, worse = (joinpath(mktempdir(), "t.txt") for _ in 1:3)
+    write(old, "U 15.08  -3.8%\n")
+    write(new, "U 15.10  +0.2%\n")
+    write(worse, "U 19.10  +0.2%\n")
+    ignore = r"[-+]?\d+\.\d+%"
+    @test !isempty(differences(old, new; rtol = 0.15)) && isempty(differences(old, new; rtol = 0.15, ignore))
+    @test length(differences(old, worse; rtol = 0.15, ignore)) == 1
 end
