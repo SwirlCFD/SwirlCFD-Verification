@@ -868,7 +868,7 @@ julia --project=. convergence/viscosity_mms.jl      # variable viscosity, MAC2 a
 julia --project=. convergence/density_mms.jl        # variable density, MAC2 and the DGSEM (argument mac2 or dgsem for one): orders in space through every kind of side (pressure too), carried by the flow, and in time
 julia --project=. convergence/kepsilon_mms.jl       # the k-ε models: orders in space (velocity, pressure, k and ε; the low-Reynolds-number models uniform and clustered) and in time
 julia --project=. convergence/komega_sa_mms.jl      # the k-ω models and Spalart–Allmaras: orders in space (velocity, pressure and the fields; about 5 minutes)
-julia --project=. convergence/dgsem_turbulence_mms.jl   # Spalart–Allmaras on the DGSEM: orders in space at p = 2, 3 and 4
+julia --project=. convergence/dgsem_turbulence_mms.jl   # Spalart–Allmaras on the DGSEM (with the argument komega the k-ω models, with kepsilon the k-ε ones): orders in space at p = 2, 3 and 4
 julia --project=. convergence/phase_field_mms.jl           # phase fields: orders in space (velocity, pressure and φ, between walls and periodic; about a minute)
 julia --project=. convergence/two_fluids_mms.jl            # two fluids: orders in space (velocity, pressure and φ, densities 10:1, between walls and periodic; about a minute)
 julia --project=. convergence/vof_curvature.jl             # volumes of fluid: the height functions' curvature on circles of radius 2 to 40 cells, from three columns and from five (a few seconds)
