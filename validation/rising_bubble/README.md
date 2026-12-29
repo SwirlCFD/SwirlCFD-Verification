@@ -20,11 +20,11 @@ With `vof = true` a volume fraction c of the fluid around tells the fluids apart
 bubble c = 0 and the interface sharp, in the same runs without ε or M: the density follows c
 smoothed over the 3 × 3 cells around each cell, the viscosity is harmonic in c, and every
 projection is settled (`VolumeOfFluid`,
-[src/mac/volume_of_fluid.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/src/mac/volume_of_fluid.jl)). With `level_set = true` a
+[src/mac/volume_of_fluid.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/src/mac/volume_of_fluid.jl)). With `level_set = true` a
 conservative level set ψ of the fluid around does (`ConservativeLevelSet`, Olsson & Kreiss 2005):
 ψ = ½(1 + tanh(d/(2ε))) of the signed distance d from the interface with ε = h, carried in flux form
 and reinitialized after each half-step, the density linear in ψ and the viscosity harmonic, every
-projection settled too ([src/mac/level_set.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/src/mac/level_set.jl)).
+projection settled too ([src/mac/level_set.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/src/mac/level_set.jl)).
 
 The benchmark's quantities, as Hysing et al. define them:
 
@@ -139,7 +139,7 @@ groups'. Up to t = 2 its centre of mass is within 0.0031 of TP2D's, and its circ
 0.020 and 0.017 above TP2D's on 128 and 256 cells, above the groups' and Aland & Voigt's. Settling
 every projection is what this costs: on 128 × 256 cells the run takes 101 s, against 8 s with the
 pressure extrapolated (which leaves the bubble rising too fast,
-[src/mac/volume_of_fluid.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/src/mac/volume_of_fluid.jl)), and on 256 × 512 cells about 28
+[src/mac/volume_of_fluid.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/src/mac/volume_of_fluid.jl)), and on 256 × 512 cells about 28
 minutes.
 
 With a level set the bubble converges more slowly, the profile thinning with the grid: its first

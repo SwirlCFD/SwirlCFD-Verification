@@ -50,7 +50,7 @@ With `method = LevelSet()` the same runs carry a conservative level set (Olsson 
 `ConservativeLevelSet`): ψ = ½(1 + tanh(d/(2ε))) of the signed distance d from the interface, with
 ε = Δ, moved in flux form by the scalars' van Leer fluxes and Shu & Osher's three-stage Runge–Kutta
 scheme, and after each half-step reinitialized over half the largest distance the fluids moved
-([src/mac/level_set.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/src/mac/level_set.jl)). The interface is ψ's 0.5-contour, by
+([src/mac/level_set.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/src/mac/level_set.jl)). The interface is ψ's 0.5-contour, by
 marching squares over the cell centres interpolated linearly in the inverted profile
 ε ln(ψ/(1 − ψ)), and the error the largest distance of its segments' ends and midpoints from the
 exact interface.

@@ -1,6 +1,6 @@
 # Orders of accuracy and stability
 
-Against the manufactured solution in [src/problems.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/src/problems.jl) (no-slip on every wall,
+Against the manufactured solution in [src/problems.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/src/problems.jl) (no-slip on every wall,
 exact velocity and pressure known), MAC2 with central convection converges at second order in
 velocity and pressure:
 
@@ -67,7 +67,7 @@ out as 52.3342 and 52.3439 at N = 16 and 32, against 51.62 and 52.16 with MAC2.
 ## Spectral elements (DGSEM)
 
 On the unit square `DGSEM(K, p)` has K × K elements, the
-velocity of degree p and the pressure of degree p − 1 ([Adding a discretization](https://github.com/SwirlCFD/SwirlCFD/blob/master/docs/pages/adding_a_discretization.md)
+velocity of degree p and the pressure of degree p − 1 ([Adding a discretization](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/docs/pages/adding_a_discretization.md)
 describes how it is built). Against the generic manufactured solution (steady, Re = 10) its
 velocity converges at order p + 1 or a little faster, and its pressure at p + 1 (errors at K = 32,
 orders from K = 16):
@@ -148,7 +148,7 @@ Each kind of side is verified on its own by a manufactured flow
 that is periodic in the other direction, so that no corner interferes. Its stream function is
 ψ = U0 y + A cos t X(x) Y(y), with factors chosen for the sides: zero on a wall, without first
 and second derivatives at an outflow. The forcing makes it exact
-([test/test_boundary_conditions.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/test/test_boundary_conditions.jl)). With central convection
+([test/test_boundary_conditions.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/test/test_boundary_conditions.jl)). With central convection
 and RK3-CN, from n = 16 to 64:
 
 | Sides | velocity orders | pressure orders |
@@ -611,7 +611,7 @@ velocities up to 0.88 and 3.1).
 
 ## Volumes of fluid (MAC2)
 
-[test/test_volume_of_fluid.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/test/test_volume_of_fluid.jl). The
+[test/test_volume_of_fluid.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/test/test_volume_of_fluid.jl). The
 geometry is exact: a cell's PLIC area and its inverse, the intercept, agree to 1e-15 at 20 000
 random normals and fractions, and the segments' ends lie on the line and on the cell's sides. The
 mixed Youngs-centred normal is exact for lines within 26° of an axis, which cross no column's top or
@@ -632,7 +632,7 @@ every time scheme. Runs without a volume fraction repeat the earlier arithmetic 
 
 ## Conservative level sets (MAC2)
 
-[test/test_level_set.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/test/test_level_set.jl). Across a flat
+[test/test_level_set.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/test/test_level_set.jl). Across a flat
 interface the profile inverted is linear and the 0.5-contour exact, to 1e-16; around a circle of
 radius 0.15 the contour is within 1.05e-3, 3.13e-4 and 9.05e-5 on 32², 64² and 128² cells. The
 curvature converges at second order on circles of radius 10, 20 and 40 cells, each at 10 random
@@ -651,7 +651,7 @@ bit for bit.
 
 ## Immersed bodies (MAC2)
 
-[test/test_bodies.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/test/test_bodies.jl). Around a cylinder of
+[test/test_bodies.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/test/test_bodies.jl). Around a cylinder of
 radius R turning at ω in a fluid that turns rigidly at A far from it, u_θ = Ar + B/r with
 B = (ω − A)R² and p = A²r²/2 + 2AB ln r − B²/(2r²) is a steady solution of the Navier–Stokes
 equations at any viscosity, neither part of u_θ having a viscous term, and the torque of the fluid
@@ -807,7 +807,7 @@ nothing.
 
 ## 3D (MAC2)
 
-[test/test_3d.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/test/test_3d.jl). Five 2D flows extruded along z, the cavity, the
+[test/test_3d.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/test/test_3d.jl). Five 2D flows extruded along z, the cavity, the
 Taylor–Green vortex periodic and between free-slip walls, and Couette and Poiseuille flows on
 clustered cells, repeat MAC2 in 2D with each of the four time schemes, to within 1e-12 of the
 velocity scale, with w zero. The Arnold–Beltrami–Childress flow in a periodic box (Re = 100) and the
