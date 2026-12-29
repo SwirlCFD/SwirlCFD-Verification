@@ -132,17 +132,25 @@ end
     end
 end
 
-# Spalart–Allmaras on the DGSEM, on 6 elements of degree 4.
-@testset "Re_τ = 178, 1 × 6 elements at p = 4: the DGSEM's Spalart–Allmaras against Moser, Kim & Mansour's DNS" begin
+# The same models on the DGSEM, on 6 elements of degree 4 (up to a minute each).
+@testset "Re_τ = 178, 1 × 6 elements at p = 4: the DGSEM against Moser, Kim & Mansour's DNS" begin
     case = LOW_RE_DNS[1]
-    s = dgsem_run(case.Re_τ, 6, 4; tol = 1e-3)
-    st, pb = s.state, TurbulentChannel(Re_τ = case.Re_τ, L = 0.2, model = SpalartAllmaras())
-    @test s.divmax < 1e-10
-    for side in (:south, :north)
-        @test all(τ -> isapprox(τ, 1, atol = 2e-3), wall_shear_stress(st, pb, side))
+    # observed: U_b⁺ 15.833, 15.275, 15.224 and 16.342 (+0.98%, −2.58%, −2.90% and +4.23%; MAC2's +0.90% on
+    # 64 cells and −2.92%, −2.90% and +4.08% on 128), the peak of k⁺ 2.317, 2.298 and 3.902
+    for (model, Ub_range, k_range) in ((SpalartAllmaras(), (1.0, 1.02), nothing), (KOmega(), (0.965, 0.985), (2.27, 2.37)),
+                                       (KOmegaSST(), (0.96, 0.98), (2.25, 2.35)), (ChienKEpsilon(), (1.03, 1.055), (3.85, 3.95)))
+        s = dgsem_run(case.Re_τ, 6, 4; model, tol = 1e-3)
+        st, pb = s.state, TurbulentChannel(; case.Re_τ, L = 0.2, model)
+        @test s.divmax < 1e-10
+        for side in (:south, :north)
+            @test all(τ -> isapprox(τ, 1, atol = 2e-3), wall_shear_stress(st, pb, side))
+        end
+        @test dgsem_velocity(st, 0.3) ≈ dgsem_velocity(st, 1.7) rtol = 1e-6     # symmetric about the centreline
+        @test Ub_range[1] < dgsem_bulk(st) / case.Ub < Ub_range[2]
+        if model isa SpalartAllmaras
+            @test dgsem_velocity(st, 1.0) ≈ 18.301 rtol = 0.01                  # observed 18.415 (+0.62%)
+        else
+            @test k_range[1] < first(dgsem_k_peak(st)) < k_range[2]
+        end
     end
-    @test dgsem_velocity(st, 0.3) ≈ dgsem_velocity(st, 1.7) rtol = 1e-6         # symmetric about the centreline
-    # observed: U_b⁺ 15.833 (+0.98%, MAC2's +0.90% on 64 cells) and U_c⁺ 18.415 (+0.62%)
-    @test 1.0 < dgsem_bulk(st) / case.Ub < 1.02
-    @test dgsem_velocity(st, 1.0) ≈ 18.301 rtol = 0.01
 end

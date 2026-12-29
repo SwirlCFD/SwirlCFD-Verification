@@ -219,7 +219,7 @@ wall.
 julia --project=. -e 'using Pkg; Pkg.instantiate()'             # once
 julia --project=. validation/turbulent_channel/channel.jl       # wall functions (about a minute)
 julia --project=. validation/turbulent_channel/low_re.jl        # the models that resolve the sublayer (about 10 minutes)
-julia --project=. validation/turbulent_channel/dgsem.jl         # Spalart–Allmaras on the DGSEM
+julia --project=. validation/turbulent_channel/dgsem.jl         # Spalart–Allmaras on the DGSEM; k-ω and SST with the argument komega, the k-ε models with kepsilon
 ```
 
 channel.jl prints the wall functions' table and writes `output/turbulent_channel.png`: the profiles
@@ -265,6 +265,7 @@ dgsem.jl prints the DGSEM's table.
   2.290), k grows from the first cell to the second faster than y², and ω holds its sublayer value
   6ν/(βy²) in the cells next to both walls. Spalart–Allmaras's ν̃ grows from the first cell to the
   second as y, within 1%. The fields are positive;
-- Re_τ = 178 with Spalart–Allmaras on the DGSEM, 6 elements of degree 4. The flow is divergence-free,
-  τ_w = 1 on both walls to 2e-3, and the profile is symmetric. U_b⁺ is up to 2% above the DNS's
-  (+0.98% observed) and U_c⁺ within 1% of it (+0.62%).
+- Re_τ = 178 on the DGSEM, 6 elements of degree 4, with Spalart–Allmaras, k-ω, SST and Chien's model.
+  The flows are divergence-free, τ_w = 1 on both walls to 2e-3, and the profiles are symmetric. U_b⁺ is
+  0.98% above the DNS's, 2.58% and 2.90% below and 4.23% above it (observed, each held to about 1%),
+  and the peaks of k⁺ are within 0.05 of 2.32, 2.30 and 3.90.

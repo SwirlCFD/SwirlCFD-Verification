@@ -207,6 +207,14 @@ script = "validation/turbulent_channel/low_re.jl"
 [turbulent_channel_dgsem]
 script = "validation/turbulent_channel/dgsem.jl"
 
+[turbulent_channel_dgsem_komega]
+script = "validation/turbulent_channel/dgsem.jl"
+args = ["komega"]
+
+[turbulent_channel_dgsem_kepsilon]
+script = "validation/turbulent_channel/dgsem.jl"
+args = ["kepsilon"]
+
 [turbulent_tall_cavity_lo]
 script = "validation/turbulent_tall_cavity/betts_bokhari.jl"
 args = ["32", "lo"]
@@ -241,6 +249,14 @@ script = "convergence/dgsem_stability.jl"
 
 [dgsem_turbulence_mms]
 script = "convergence/dgsem_turbulence_mms.jl"
+
+[dgsem_turbulence_mms_komega]
+script = "convergence/dgsem_turbulence_mms.jl"
+args = ["komega"]
+
+[dgsem_turbulence_mms_kepsilon]
+script = "convergence/dgsem_turbulence_mms.jl"
+args = ["kepsilon"]
 
 [kepsilon_mms]
 script = "convergence/kepsilon_mms.jl"
