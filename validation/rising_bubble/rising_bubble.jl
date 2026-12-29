@@ -8,6 +8,7 @@
 using SwirlCFD, Plots, Printf
 import Downloads
 include(joinpath(@__DIR__, "helpers.jl"))
+include(joinpath(@__DIR__, "..", "runs.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "output")
 
@@ -23,10 +24,18 @@ function download_data(dir = DATA)
     end
 end
 
+# A run's series, its steps and the time it took; `interface` is phase, vof or levelset.
+bubble(case, interface, N) = stored("rising_bubble", case, interface, N) do
+    t = @elapsed r = run_bubble(case, N; vof = interface == :vof, level_set = interface == :levelset)
+    (; r.series, r.s.iters, t)
+end
+
 row(name, b, second) = @printf("  %-14s %7.4f %6.3f   %7.4f %6.3f   %s   %7.4f\n", name, b.c_min, b.t_c, b.v1, b.t_v1,
                                second ? @sprintf("%7.4f %6.3f", b.v2, b.t_v2) : " "^14, b.yc)
 
 function study(Nmax = 256)
+    Ns = [N for N in (64, 128, 256, 512) if N <= Nmax]
+    only_named_runs(bubble, [(case, i, N) for case in (1, 2) for i in (:phase, :vof, :levelset) for N in Ns])
     download_data()
     mkpath(OUT)
     for case in (1, 2)
@@ -45,19 +54,16 @@ function study(Nmax = 256)
         for (k, (q, label)) in enumerate(((:yc, "centre of mass"), (:vc, "rise velocity"), (:circ, "circularity")))
             plot!(p[k], tp.t, getproperty(tp, q); label = "TP2D", color = :black, lw = 2, ylabel = label)
         end
-        for (vof, level_set, prefix, ls) in ((false, false, "", :solid), (true, false, "VOF, ", :dash), (false, true, "LS, ", :dot))
-            N = 64
-            while N <= Nmax
-                t0 = time()
-                r = run_bubble(case, N; vof, level_set)
+        for (interface, prefix, ls) in ((:phase, "", :solid), (:vof, "VOF, ", :dash), (:levelset, "LS, ", :dot))
+            for N in Ns
+                r = bubble(case, interface, N)
                 name = "$(prefix)N = $N"
                 row(name, benchmark(r.series; second_peak = second), second)
                 push!(early, (name, early_benchmark(r.series)))
-                @printf("  %-14s %d steps, %.0f s\n", "", r.s.iters, time() - t0)
+                @printf("  %-14s %d steps, %.0f s\n", "", r.iters, r.t)
                 for (k, q) in enumerate((:yc, :vc, :circ))
                     plot!(p[k], r.series.t, getproperty(r.series, q); label = name, ls)
                 end
-                N *= 2
             end
         end
         if second

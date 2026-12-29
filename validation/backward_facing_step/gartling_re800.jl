@@ -1,5 +1,6 @@
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
+include(joinpath(@__DIR__, "..", "runs.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "output")
 
@@ -8,7 +9,10 @@ const OUT = joinpath(@__DIR__, "..", "..", "output")
 # tol = 1e-6 takes some 600 time units. The reattachment point is then within about 1e-4 of the
 # steady state's (its distance is about 80 times the residual), far closer than the discretization
 # error. The steady state does not depend on the time step.
-solve(N; L = 30.0) = simulate(BackwardFacingStep(L = L), MAC2(round(Int, L * N), N), RK3CN(); tol = 1e-6)
+solve(N, L = 30.0) = stored("backward_facing_step", N, round(Int, L)) do
+    s = simulate(BackwardFacingStep(L = L), MAC2(round(Int, L * N), N), RK3CN(); tol = 1e-6)
+    (; s.state, s.iters, s.t, s.residual, s.divmax)
+end
 
 # A value with d decimals, or a dash where a reference gives none.
 fmt(x, d, w = 9) = lpad(isnan(x) ? "–" : Printf.format(Printf.Format("%.$(d)f"), x), w)
@@ -111,7 +115,7 @@ end
 function outlet(N = 32, Ls = [15.0, 20.0, 30.0, 40.0])
     sols = map(Ls) do L
         @info "Solving Re = 800" N L
-        solve(N; L)
+        solve(N, L)
     end
     res = analyse.(sols)
     ref = last(sols).state.U
@@ -210,6 +214,7 @@ if !isempty(ARGS) && ARGS[1] == "dgsem"
 elseif !isempty(ARGS) && ARGS[1] == "erturk"
     erturk()
 else
+    only_named_runs((N, L) -> solve(N, Float64(L)), [[(N, 30) for N in (16, 32, 64, 128)]; [(32, L) for L in (15, 20, 40)]])
     gartling(isempty(ARGS) ? 128 : parse(Int, ARGS[1]))
     outlet()
 end

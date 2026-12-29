@@ -9,11 +9,19 @@
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "..", "common.jl"))
 include(joinpath(@__DIR__, "helpers.jl"))
+include(joinpath(@__DIR__, "..", "runs.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "output")
 const GRIDS = Dict(625 => (256, 512, 1024), 1250 => (512, 1024, 2048), 2500 => (512, 1024, 2048), 5000 => (512, 1024, 2048))
 
+# The series and the maxima of a run, without the final state.
+dipole(Re, n) = stored("dipole_wall", Re, n) do
+    r = run_dipole(Re, n)
+    (; r.t, r.E, r.Ω, r.first, r.second)
+end
+
 function study(nmax = 2048)
+    only_named_runs(dipole, [(Re, n) for (Re, ns) in GRIDS for n in ns])
     p = plot(layout = (2, 2), size = (1000, 700), xlabel = "t", ylabel = "Ω", legend = :topright)
     for (k, Re) in enumerate((625, 1250, 2500, 5000))
         ref = REFERENCE[Re]
@@ -21,7 +29,7 @@ function study(nmax = 2048)
         println("\nRe = $Re: the enstrophy's maxima (Ω = ½∫ω²)")
         @printf("  %-10s %8s %9s   %8s %9s\n", "N", "t1", "Ω1", "t2", "Ω2")
         rs = map(ns) do n
-            r = run_dipole(Re, n)
+            r = dipole(Re, n)
             @printf("  %-10d %8.4f %9.2f   %8.4f %9.2f\n", n, r.first.t, r.first.f, r.second.t, r.second.f)
             plot!(p[k], r.t, r.Ω, label = "$(n)²", title = "Re = $Re")
             r

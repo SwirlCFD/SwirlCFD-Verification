@@ -6,17 +6,25 @@
 # in output/cylinder_channel.png.
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
+include(joinpath(@__DIR__, "..", "runs.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 pct(a, b) = 100 * (a / b - 1)
 
+# A run of a case with n cells across the cylinder, without the final state.
+cylinder(case, n) = stored("cylinder_channel", case, n) do
+    r = run_cylinder(case, n; tfrom = case == 2 ? 10.0 : 0.0)
+    case == 1 ? (; r.cd, r.cl, r.dp) : (; r.series)
+end
+
 function study(nmax = 80)
     ns = [n for n in (20, 40, 80, 160) if n <= nmax]
+    only_named_runs(cylinder, [(case, n) for case in 1:3 for n in ns])
     println("Case 1 (Re = 20), to the steady state: C_D, C_L and Δp, their differences from the reference")
     @printf("  %-12s %9s %8s   %9s %8s   %8s %8s\n", "D/h", "C_D", "", "C_L", "", "Δp", "")
     for n in ns
-        r = run_cylinder(1, n)
+        r = cylinder(1, n)
         @printf("  %-12s %9.5f %+7.2f%%   %9.6f %+7.1f%%   %8.5f %+7.2f%%\n", "$n $(cells(n))", r.cd, pct(r.cd, CASE1.cd),
                 r.cl, pct(r.cl, CASE1.cl), r.dp, pct(r.dp, CASE1.dp))
     end
@@ -25,7 +33,7 @@ function study(nmax = 80)
     println("\nCase 2 (Re = 100), to t = 12: the last cycle's extremes of C_D and C_L and the Strouhal number")
     @printf("  %-12s %8s %8s   %8s %8s   %8s\n", "D/h", "C_D min", "max", "C_L min", "max", "St")
     for n in ns
-        r = run_cylinder(2, n; tfrom = 10.0)
+        r = cylinder(2, n)
         c = last_cycle(r.series.t, r.series.cd, r.series.cl)
         @printf("  %-12s %8.4f %8.4f   %8.4f %8.4f   %8.5f\n", "$n $(cells(n))", c.cd_min, c.cd_max, c.cl_min, c.cl_max, c.St)
     end
@@ -34,7 +42,7 @@ function study(nmax = 80)
     println("\nCase 3 (the inflow 1.5 sin(πt/8) over [0, 8]): the maxima of C_D and C_L, when they occur, and Δp at t = 8")
     @printf("  %-12s %8s %8s   %8s %8s   %8s\n", "D/h", "C_D max", "t", "C_L max", "t", "Δp(8)")
     runs = map(ns) do n
-        r = run_cylinder(3, n)
+        r = cylinder(3, n)
         m = maxima(r.series.t, r.series.cd, r.series.cl)
         @printf("  %-12s %8.4f %8.4f   %8.4f %8.4f   %8.4f\n", "$n $(cells(n))", m.cd_max, m.t_cd, m.cl_max, m.t_cl, r.series.dp[end])
         (n, r.series)

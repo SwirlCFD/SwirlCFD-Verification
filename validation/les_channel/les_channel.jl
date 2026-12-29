@@ -9,6 +9,7 @@
 # and k⁺ in output/les_channel.png (les_channel_fine.png).
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
+include(joinpath(@__DIR__, "..", "runs.jl"))
 
 const OUT = joinpath(@__DIR__, "..", "..", "output")
 
@@ -21,7 +22,7 @@ const T_END, T_STATS, EVERY = 200.0, 50.0, 10
 
 pct(a, b) = 100 * (a / b - 1)
 
-function run_channel(name, level = :coarse)
+run_channel(name, level = :coarse) = stored("les_channel", level, name) do
     (; cells, dt) = GRIDS[level]
     pb, d = channel(MODELS[name]), grid(cells...)
     s = Statistics(cells[2])
@@ -48,6 +49,7 @@ end
 
 function study(level = :coarse, names = keys(MODELS))
     (; cells, tag) = GRIDS[level]
+    only_named_runs((level, name) -> run_channel(name, level), [(level, name) for name in names])
     ref = dns_profiles()
     mkpath(OUT)
     results = map(name -> run_channel(name, level), names)
