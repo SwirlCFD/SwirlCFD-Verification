@@ -1,0 +1,22 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+N = 16: 26676 steps to t = 674 in 31 s, residual 1.0e-06, max divergence 3.6e-15
+N = 32: 46615 steps to t = 589 in 275 s, residual 1.0e-06, max divergence 8.0e-15
+N = 64: 89594 steps to t = 566 in 2113 s, residual 1.0e-06, max divergence 1.4e-14
+
+With an inlet channel of length 10: separation and reattachment from the step
+                                     x1       x2       x3
+N = 16 (640 × 16)                5.0433   3.4384   8.8301
+N = 32 (1280 × 32)               5.7512   4.3234  10.1276
+N = 64 (2560 × 64)               5.8858   4.5488  10.2877
+observed order                     2.39     1.97     3.02
+extrapolated (second order)      5.9307   4.6240  10.3410
+extrapolated (observed order)    5.9174   4.6259  10.3102
+Erturk (2008)                     5.917    4.738   10.277
+
+With an inlet channel: eddy centres, ψ, (x, y) and ω there
+                              lower eddy                            upper eddy
+                                      ψ      x      y       ω           ψ      x      y       ω
+N = 16                         -0.03205  3.009 -0.236 -2.2405     0.51681  6.680  0.306  1.6672
+N = 32                         -0.03307  3.236 -0.213 -2.2461     0.50849  7.169  0.314  1.2241
+N = 64                         -0.03329  3.272 -0.209 -2.2560     0.50686  7.239  0.316  1.1551
+Erturk (2008)                  -0.03374  3.340 -0.210 -2.2621     0.50651  7.300  0.320  1.0919

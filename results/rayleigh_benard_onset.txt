@@ -1,0 +1,16 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+Growth rates (free-fall units) of the critical mode, one wavelength 2π/3.117 long
+              Ra = 1600    Ra = 1700    Ra = 1800
+N = 16        -0.015051     0.005046     0.023464
+N = 32        -0.020009     0.000183     0.018688
+N = 64        -0.021288    -0.001073     0.017453
+N = 128       -0.021610    -0.001390     0.017142
+
+The critical Rayleigh number
+                                     Ra_c      error
+N = 16 (32 × 16)                 1674.042    -33.720   (0 s)
+N = 32 (64 × 32)                 1699.055     -8.707   (2 s)
+N = 64 (128 × 64)                1705.567     -2.195   (20 s)
+N = 128 (256 × 128)              1707.212     -0.550   (203 s)
+extrapolated (second order)      1707.760     -0.002   (observed order 1.99)
+linear theory                    1707.762

@@ -1,0 +1,16 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+Critical Re of the steady manufactured flow (MAC2, central convection)
+default  1 x 1  16 x 16  stable up to Re = 400
+default  1 x 1  32 x 32  stable up to Re = 400
+generic  1 x 1  16 x 16  stable up to Re = 400
+generic  1 x 1  32 x 32  stable up to Re = 400
+default  2 x 1  24 x 12  Re_c = 41.71
+default  2 x 1  32 x 16  Re_c = 40.93
+default  2 x 1  48 x 24  Re_c = 40.35
+generic  2 x 1  24 x 12  Re_c = 17.52
+generic  2 x 1  32 x 16  Re_c = 17.25
+generic  2 x 1  48 x 24  Re_c = 17.05
+default  1 x 2  12 x 24  Re_c = 41.71
+default  1 x 2  16 x 32  Re_c = 40.93
+generic  1 x 2  12 x 24  Re_c = 18.93
+generic  1 x 2  16 x 32  Re_c = 18.79

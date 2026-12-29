@@ -1,0 +1,8 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+Re_τ = 178.12 on 64 x 48 x 64 cells, statistics over t = 50.0 to 200.0 δ/u_τ
+  model             U_b⁺               U_c⁺               τ_w  max|ΔU⁺|  max|Δk⁺|  k⁺ max   at y⁺ wall time
+  none           15.5023   -1.13%   18.0196   -1.54%   0.9995     1.57%     2.94%   4.027    15.6   2938.9 s
+  dynamic        16.8182   +7.27%   19.3528   +5.75%   0.9991     9.50%    18.74%   4.845    15.6  15740.8 s
+  DNS            15.6787            18.3010                 1                       4.105    15.3
+
+Profiles and time series: output/les_channel_fine_<model>.csv and _series.csv; plot: output/les_channel_fine.png

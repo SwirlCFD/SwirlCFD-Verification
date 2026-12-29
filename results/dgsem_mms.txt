@@ -1,0 +1,96 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+1. Operators on the generic manufactured velocity, K = (2, 4, 8, 16)
+  p = 2
+    convection     L∞ 1.72e+02 7.68e+01 2.27e+01 6.05e+00   order  1.16  1.76  1.91
+    laplacian      L∞ 2.77e+02 2.08e+02 1.28e+02 6.98e+01   order  0.41  0.70  0.87
+    viscous_solve  L∞ 1.26e+00 3.68e-01 6.07e-02 8.25e-03   order  1.77  2.60  2.88
+  p = 3
+    convection     L∞ 9.70e+01 2.10e+01 2.87e+00 4.24e-01   order  2.21  2.87  2.76
+    laplacian      L∞ 3.11e+02 7.50e+01 1.51e+01 3.09e+00   order  2.05  2.31  2.29
+    viscous_solve  L∞ 6.22e-01 4.77e-02 2.75e-03 1.47e-04   order  3.70  4.12  4.23
+  p = 4
+    convection     L∞ 4.10e+01 4.86e+00 3.62e-01 2.32e-02   order  3.08  3.75  3.96
+    laplacian      L∞ 7.60e+01 1.22e+01 2.08e+00 2.72e-01   order  2.64  2.55  2.93
+    viscous_solve  L∞ 9.19e-02 3.75e-03 1.42e-04 4.96e-06   order  4.61  4.72  4.84
+  p = 5
+    convection     L∞ 1.59e+01 7.77e-01 3.03e-02 1.07e-03   order  4.36  4.68  4.83
+    laplacian      L∞ 3.29e+01 2.26e+00 1.19e-01 6.30e-03   order  3.87  4.25  4.23
+    viscous_solve  L∞ 2.06e-02 3.96e-04 5.64e-06 7.66e-08   order  5.70  6.13  6.20
+
+2. Steady manufactured flow (default, Re = 100), RK3CN, by h: K = (2, 4, 8, 16)
+  p = 2
+    velocity       L∞ 2.06e+00 5.18e-01 8.35e-02 1.03e-02   order  1.99  2.63  3.01
+    pressure       L∞ 9.79e-01 5.76e-01 7.33e-02 1.20e-02   order  0.77  2.97  2.61
+  p = 3
+    velocity       L∞ 7.91e-01 1.47e-01 9.60e-03 3.52e-04   order  2.43  3.93  4.77
+    pressure       L∞ 2.88e+00 1.40e-01 1.28e-02 3.18e-04   order  4.36  3.45  5.33
+  p = 4
+    velocity       L∞ 4.76e-01 3.67e-02 5.60e-04 1.24e-05   order  3.70  6.03  5.49
+    pressure       L∞ 3.36e-01 1.40e-02 3.82e-04 8.75e-06   order  4.59  5.19  5.45
+  by p, K = 4: p = 1:8
+    velocity       L∞ 3.06e+00 5.18e-01 1.47e-01 3.67e-02 4.23e-03 5.20e-04 4.46e-05 3.82e-06
+    pressure       L∞ 5.25e+00 5.76e-01 1.40e-01 1.40e-02 4.66e-03 1.54e-04 1.19e-05 1.12e-06
+
+2. Steady manufactured flow (generic, Re = 10), RK3CN, by h: K = (4, 8, 16, 32)
+  p = 2
+    velocity       L∞ 9.29e-01 1.27e-01 1.27e-02 1.31e-03   order  2.87  3.32  3.28
+    pressure       L∞ 4.22e+00 4.62e-01 5.42e-02 6.73e-03   order  3.19  3.09  3.01
+  p = 3
+    velocity       L∞ 1.93e-01 1.03e-02 3.62e-04 1.66e-05   order  4.22  4.83  4.45
+    pressure       L∞ 7.99e-01 3.71e-02 2.42e-03 1.53e-04   order  4.43  3.94  3.98
+  p = 4
+    velocity       L∞ 2.93e-02 5.46e-04 1.22e-05 2.81e-07   order  5.74  5.49  5.43
+    pressure       L∞ 6.61e-02 2.21e-03 6.79e-05 2.15e-06   order  4.90  5.03  4.98
+  by p, K = 4: p = 1:8
+    velocity       L∞ 3.16e+00 9.29e-01 1.93e-01 2.93e-02 3.76e-03 3.99e-04 3.76e-05 2.98e-06
+    pressure       L∞ 2.66e+01 4.22e+00 7.99e-01 6.61e-02 7.53e-03 8.62e-04 9.64e-05 6.92e-06
+
+3. Temporal orders (transient manufactured flow, T = 0.5, steps T/n from the default down)
+  K = 4, p = 3, Euler  n = (494, 988, 1976)  L∞ 7.24e-04 3.52e-04 1.70e-04   order  1.04  1.06
+                                 pressure  L∞ 3.11e-03 1.53e-03 7.39e-04   order  1.02  1.05
+  K = 4, p = 3, AB2    n = (987, 1974, 3948)  L∞ 1.59e-06 3.98e-07 9.92e-08   order  2.00  2.00
+                                 pressure  L∞ 1.82e-06 4.54e-07 1.13e-07   order  2.00  2.01
+  K = 4, p = 3, RK3    n = (141, 282, 564)  L∞ 8.02e-07 9.86e-08 1.20e-08   order  3.02  3.03
+                                 pressure  L∞ 3.06e-05 7.65e-06 1.91e-06   order  2.00  2.00
+  K = 4, p = 3, RK3CN  n = (51, 102, 204)  L∞ 3.98e-05 6.79e-06 1.32e-06   order  2.55  2.36
+                                 pressure  L∞ 2.93e-04 7.53e-05 1.90e-05   order  1.96  1.98
+  K = 8, p = 3, RK3CN  n = (101, 202, 404)  L∞ 7.96e-07 1.97e-07 4.95e-08   order  2.01  1.99
+                                 pressure  L∞ 8.71e-05 2.18e-05 5.44e-06   order  2.00  2.00
+
+4. Steady generic manufactured flow (Re = 10) on rectangles, RK3CN, by h: K = (4, 8, 16)
+  p = 2, 2 x 1, square elements
+    velocity       L∞ 9.82e-01 8.63e-02 1.02e-02   order  3.51  3.09
+    pressure       L∞ 2.84e+00 2.82e-01 1.77e-02   order  3.34  3.99
+  p = 2, 2 x 1, 2:1 elements
+    velocity       L∞ 1.14e+00 9.71e-02 1.02e-02   order  3.55  3.25
+    pressure       L∞ 3.19e+00 3.36e-01 4.41e-02   order  3.25  2.93
+  p = 2, 1 x 2, square elements
+    velocity       L∞ 8.94e-01 8.56e-02 1.01e-02   order  3.38  3.09
+    pressure       L∞ 2.60e+00 2.87e-01 1.72e-02   order  3.18  4.06
+  p = 2, 1 x 2, 2:1 elements
+    velocity       L∞ 8.62e-01 9.38e-02 1.01e-02   order  3.20  3.22
+    pressure       L∞ 2.74e+00 3.63e-01 4.26e-02   order  2.92  3.09
+  p = 3, 2 x 1, square elements
+    velocity       L∞ 1.47e-01 6.63e-03 2.42e-04   order  4.47  4.78
+    pressure       L∞ 7.11e-01 6.94e-03 3.67e-04   order  6.68  4.24
+  p = 3, 2 x 1, 2:1 elements
+    velocity       L∞ 1.57e-01 7.97e-03 4.34e-04   order  4.30  4.20
+    pressure       L∞ 7.21e-01 2.39e-02 1.48e-03   order  4.91  4.01
+  p = 3, 1 x 2, square elements
+    velocity       L∞ 1.45e-01 6.39e-03 2.36e-04   order  4.50  4.76
+    pressure       L∞ 6.74e-01 7.65e-03 4.02e-04   order  6.46  4.25
+  p = 3, 1 x 2, 2:1 elements
+    velocity       L∞ 1.52e-01 8.32e-03 5.18e-04   order  4.19  4.01
+    pressure       L∞ 8.63e-01 2.07e-02 1.56e-03   order  5.38  3.73
+  p = 4, 2 x 1, square elements
+    velocity       L∞ 1.15e-02 2.63e-04 8.20e-06   order  5.44  5.00
+    pressure       L∞ 2.51e-02 3.83e-04 1.20e-05   order  6.03  5.00
+  p = 4, 2 x 1, 2:1 elements
+    velocity       L∞ 5.21e-02 8.98e-04 1.03e-05   order  5.86  6.44
+    pressure       L∞ 5.42e-02 1.34e-03 4.87e-05   order  5.34  4.79
+  p = 4, 1 x 2, square elements
+    velocity       L∞ 1.16e-02 2.57e-04 7.99e-06   order  5.50  5.01
+    pressure       L∞ 2.56e-02 4.11e-04 1.24e-05   order  5.96  5.05
+  p = 4, 1 x 2, 2:1 elements
+    velocity       L∞ 4.23e-02 9.77e-04 1.29e-05   order  5.44  6.24
+    pressure       L∞ 4.25e-02 1.45e-03 4.80e-05   order  4.87  4.92

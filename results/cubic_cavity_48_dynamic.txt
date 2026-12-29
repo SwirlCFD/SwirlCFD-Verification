@@ -1,0 +1,10 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+dynamic model on 48³ cells: 51429 steps in 7182 s, divmax 1.5e-14
+  average over t/h in          ⟨K⟩   vs DNS       ⟨κ⟩   vs DNS      κ/K
+  [200, 600] (3428)       0.052901   -4.73%  0.004701   +3.80%   0.0889
+  [300, 600] (2571)       0.053024   -4.51%  0.004522   -0.16%   0.0853
+  [400, 600] (1714)       0.053342   -3.94%  0.004107   -9.32%   0.0770
+  DNS                     0.055527           0.004529            0.0816
+  DSM                     0.056296           0.004960            0.0881
+  DMM                     0.056194           0.004864            0.0866
+Time series: output/cubic_cavity_dynamic_48.csv; plot: output/cubic_cavity_dynamic_48.png

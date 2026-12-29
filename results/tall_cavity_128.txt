@@ -1,0 +1,18 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+128 × 1024 cells: 165538 steps of 0.00725 to t = 1200, max divergence 1.4e-14 (7626 s)
+
+Over t = 1000 to 1200
+             mean  amplitude   period   reference  amplitude   source
+u1       0.055334   0.046273   3.4180    0.056356   0.054828   Xin & Le Quéré
+θ1       0.265611   0.036293   3.4180    0.265480   0.042740   Xin & Le Quéré
+ψ1      -0.074172   0.005947   3.4179   -0.072490   0.007864   workshop
+ω1        -2.4230     0.8937   3.4180     -2.2845     1.2325   workshop
+ε12      0.000000   0.000000   3.6578           –          –   
+ΔP14    -0.001880   0.017459   3.4180    0.001850   0.020380   Xin & Le Quéré
+nu        4.58580    0.00612   3.4180     4.57946    0.00710   Xin & Le Quéré
+û         0.23945    0.00003   3.4159     0.23970    0.00004   workshop
+ω̂          3.0238     0.0028   3.4180      2.9998     0.0035   workshop
+
+θ₁'s period 3.4180 (Xin & Le Quéré 3.4115); its amplitude changes at the rate 1.50e-05 per unit time
+ε₁₂, zero while the flow keeps its centro-symmetry: at most 1.0e-12 over the run, 4.0e-13 over the window,
+where its amplitude changes at the rate -1.23e-03 per unit time

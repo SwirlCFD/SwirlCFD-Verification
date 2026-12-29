@@ -1,0 +1,11 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+
+MAC2, the manufactured phase field between walls (RK3-CN at its default step, t = 0.5), N = (16, 32, 64, 128)
+velocity     error (0.1124, 0.02807, 0.00715, 0.001786)  order [2.0, 1.97, 2.0]
+pressure     error (1.309, 0.3226, 0.0798, 0.01991)  order [2.02, 2.02, 2.0]
+φ            error (0.007026, 0.00174, 0.0004168, 0.0001028)  order [2.01, 2.06, 2.02]
+
+MAC2, the manufactured phase field across periodic sides (RK3-CN at its default step, t = 0.5), N = (16, 32, 64, 128)
+velocity     error (0.0008858, 0.0002317, 5.821e-5, 1.454e-5)  order [1.93, 1.99, 2.0]
+pressure     error (0.0232, 0.005977, 0.001517, 0.0003797)  order [1.96, 1.98, 2.0]
+φ            error (0.009843, 0.002831, 0.000717, 0.0001794)  order [1.8, 1.98, 2.0]

@@ -1,0 +1,23 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+Case 1 (Re = 20), to the steady state: C_D, C_L and Δp, their differences from the reference
+  D/h                C_D                  C_L                  Δp         
+  20 (440, 82)   5.65701   +1.39%    0.012798   +20.5%    0.11826   +0.63%
+  40 (880, 164)   5.60600   +0.47%    0.010792    +1.6%    0.11816   +0.54%
+  80 (1760, 328)   5.58597   +0.12%    0.010731    +1.1%    0.11779   +0.23%
+  reference      5.57954             0.010619             0.11752
+
+Case 2 (Re = 100), to t = 12: the last cycle's extremes of C_D and C_L and the Strouhal number
+  D/h           C_D min      max    C_L min      max         St
+  20 (440, 82)   3.1254   3.1554    -0.6770   0.6458    0.30311
+  40 (880, 164)   3.1688   3.2253    -0.9342   0.9004    0.30210
+  80 (1760, 328)   3.1662   3.2270    -0.9975   0.9629    0.30185
+  level 6        3.1569   3.2200    -1.0206   0.9859    0.30188
+
+Case 3 (the inflow 1.5 sin(πt/8) over [0, 8]): the maxima of C_D and C_L, when they occur, and Δp at t = 8
+  D/h           C_D max        t    C_L max        t      Δp(8)
+  20 (440, 82)   2.9727   3.9271     0.2630   6.2345    -0.1089
+  40 (880, 164)   2.9695   3.9337     0.4244   5.7107    -0.1128
+  80 (1760, 328)   2.9569   3.9356     0.4624   5.6981    -0.1122
+  level 6        2.9438   3.9366     0.4775   5.6928    -0.1115
+
+Plot: output/cylinder_channel.png

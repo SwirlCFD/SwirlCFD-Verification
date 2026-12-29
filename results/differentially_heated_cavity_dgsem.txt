@@ -1,0 +1,77 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+Ra = 1e3, DGSEM(4, 4): 245 steps to t = 14, residual 9.8e-08, max divergence 1.1e-15 (10 s)
+Ra = 1e3, DGSEM(4, 6): 452 steps to t = 14, residual 1.0e-07, max divergence 3.4e-15 (0 s)
+Ra = 1e3, DGSEM(4, 8): 707 steps to t = 14, residual 9.9e-08, max divergence 8.7e-15 (0 s)
+
+Ra = 1e3, DGSEM on 4 × 4 elements, in κ/L units
+               p = 4     p = 6     p = 8    de Vahl Davis
+ψ_mid         1.1746    1.1746    1.1746           1.1740
+ψ_max         1.1747    1.1746    1.1746                –
+  at x        0.5000    0.5000    0.5000                –
+  at y        0.5000    0.5000    0.5000                –
+u_max         3.6493    3.6494    3.6494           3.6490
+  at y        0.8131    0.8132    0.8132           0.8130
+v_max          3.698     3.697     3.697            3.697
+  at x        0.1783    0.1783    0.1783           0.1780
+Nu            1.1178    1.1178    1.1178           1.1180
+Nu_max        1.5063    1.5063    1.5063           1.5050
+  at y        0.0892    0.0884    0.0884           0.0920
+The hot wall's heat less the cold wall's: 1.0e-14, 1.1e-14, 1.1e-14
+
+Ra = 1e4, DGSEM(4, 4): 583 steps to t = 34, residual 9.5e-08, max divergence 1.6e-15 (0 s)
+Ra = 1e4, DGSEM(4, 6): 1075 steps to t = 34, residual 1.0e-07, max divergence 3.1e-15 (0 s)
+Ra = 1e4, DGSEM(4, 8): 1682 steps to t = 34, residual 9.9e-08, max divergence 7.7e-15 (1 s)
+
+Ra = 1e4, DGSEM on 4 × 4 elements, in κ/L units
+               p = 4     p = 6     p = 8    de Vahl Davis  Hortmann et al.
+ψ_mid         5.0747    5.0737    5.0737           5.0710                –
+ψ_max         5.0754    5.0737    5.0737                –                –
+  at x        0.5000    0.5000    0.5000                –                –
+  at y        0.5000    0.5000    0.5000                –                –
+u_max        16.1919   16.1837   16.1833          16.1780          16.1802
+  at y        0.8232    0.8232    0.8232           0.8230           0.8265
+v_max         19.550    19.621    19.628           19.617           19.630
+  at x        0.1194    0.1187    0.1189           0.1190           0.1193
+Nu            2.2440    2.2448    2.2448           2.2430           2.2448
+Nu_max        3.5384    3.5309    3.5310           3.5280           3.5309
+  at y        0.1469    0.1442    0.1442           0.1430           0.1469
+The hot wall's heat less the cold wall's: 8.9e-15, 1.2e-14, 6.2e-15
+
+Ra = 1e5, DGSEM(8, 4): 2681 steps to t = 79, residual 9.9e-08, max divergence 4.7e-15 (1 s)
+Ra = 1e5, DGSEM(8, 6): 4952 steps to t = 79, residual 1.0e-07, max divergence 1.7e-14 (6 s)
+Ra = 1e5, DGSEM(8, 8): 7746 steps to t = 79, residual 1.0e-07, max divergence 2.6e-14 (20 s)
+
+Ra = 1e5, DGSEM on 8 × 8 elements, in κ/L units
+               p = 4     p = 6     p = 8    de Vahl Davis  Hortmann et al.
+ψ_mid         9.1195    9.1156    9.1156           9.1110                –
+ψ_max         9.6206    9.6168    9.6168           9.6120                –
+  at x        0.2847    0.2845    0.2845           0.2850                –
+  at y        0.6014    0.6015    0.6015           0.6010                –
+u_max        34.7605   34.7407   34.7407          34.7300          34.7399
+  at y        0.8547    0.8546    0.8546           0.8550           0.8558
+v_max         68.546    68.622    68.635           68.590           68.640
+  at x        0.0664    0.0659    0.0659           0.0660           0.0657
+Nu            4.5206    4.5216    4.5216           4.5190           4.5216
+Nu_max        7.7435    7.7198    7.7201           7.7170           7.7201
+  at y        0.0815    0.0824    0.0821           0.0810           0.0820
+The hot wall's heat less the cold wall's: 2.0e-14, 1.3e-14, 2.2e-14
+
+Ra = 1e6, DGSEM(16, 4): 11386 steps to t = 167, residual 1.0e-07, max divergence 1.2e-14 (34 s)
+Ra = 1e6, DGSEM(16, 6): 21033 steps to t = 167, residual 1.0e-07, max divergence 2.6e-14 (187 s)
+Ra = 1e6, DGSEM(16, 8): 32900 steps to t = 167, residual 1.0e-07, max divergence 6.7e-14 (505 s)
+
+Ra = 1e6, DGSEM on 16 × 16 elements, in κ/L units
+               p = 4     p = 6     p = 8    de Vahl Davis  Hortmann et al.         Le Quéré
+ψ_mid        16.3914   16.3864   16.3864          16.3200                –          16.3860
+ψ_max        16.8158   16.8112   16.8112          16.7500                –          16.8110
+  at x        0.1506    0.1504    0.1504           0.1510                –           0.1500
+  at y        0.5465    0.5467    0.5467           0.5470                –           0.5470
+u_max        64.8445   64.8342   64.8343          64.6300          64.8367                –
+  at y        0.8499    0.8499    0.8499           0.8500           0.8505                –
+v_max        220.781   220.561   220.565          219.360          220.461                –
+  at x        0.0379    0.0378    0.0378           0.0379           0.0390                –
+Nu            8.8249    8.8252    8.8252           8.8000           8.8251           8.8250
+Nu_max       17.6016   17.5342   17.5359          17.9250          17.5360                –
+  at y        0.0397    0.0393    0.0392           0.0378           0.0392                –
+The hot wall's heat less the cold wall's: 3.9e-14, 2.8e-14, 2.8e-14
+

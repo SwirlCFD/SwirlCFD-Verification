@@ -1,0 +1,13 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+
+Centreline Linf deviation from Ghia et al. (1982), Re = 100
+case            Linf(u)    Linf(v)
+MAC2 N=16       0.0188     0.0139
+MAC2 N=32       0.00204    0.00842
+MAC2 N=64       0.00382    0.00856
+MAC2 N=128      0.00493    0.00908
+MAC4 N=64       0.00506    0.00925
+DGSEM K=4 p=4   0.0268     0.00493
+DGSEM K=8 p=4   0.00457    0.00884
+DGSEM K=4 p=6   0.0047     0.00893
+DGSEM K=8 p=6   0.00502    0.00924

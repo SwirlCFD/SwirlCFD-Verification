@@ -1,0 +1,17 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+The steady flow at Re = 8000 on 128 × 128 cells, from rest to t = 1500 (454 s)
+
+The oscillation over each run's last third, σ and ω the means of the three probes'
+  N          Re          σ        ω   the probes' σ                    steps
+  256      8000  -0.006933   2.7562   -0.006929 -0.006943 -0.006929    118242 (1708 s)
+  256      8150  -0.002377   2.7529   -0.002380 -0.002364 -0.002387    118242 (1753 s)
+  512      8000  -0.002248   2.8092   -0.002248 -0.002242 -0.002254    236483 (11164 s)
+  512      8060  -0.000394   2.8081   -0.000395 -0.000393 -0.000396    236483 (8136 s)
+
+The bifurcation, where σ, linear in Re through the two runs', vanishes:
+  N = 256   Re_c =  8228.3  ω_c = 2.7512
+  N = 512   Re_c =  8072.8  ω_c = 2.8078
+  extrapolated  Re_c =  8020.9  ω_c = 2.8267
+  King et al. (2026): Re_c ≈ 8015, ω_c = 2.83; Auteri, Parolini & Quartapelle (2002): Re_c in [8017.6, 8018.8]
+
+Plot: output/cavity_hopf.png

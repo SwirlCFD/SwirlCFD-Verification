@@ -1,0 +1,10 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+wale model on 32³ cells: 34286 steps in 1865 s, divmax 1.2e-14
+  average over t/h in          ⟨K⟩   vs DNS       ⟨κ⟩   vs DNS      κ/K
+  [200, 600] (2286)       0.050829   -8.46%  0.003606  -20.38%   0.0709
+  [300, 600] (1714)       0.050911   -8.31%  0.003768  -16.81%   0.0740
+  [400, 600] (1143)       0.051703   -6.89%  0.003285  -27.47%   0.0635
+  DNS                     0.055527           0.004529            0.0816
+  DSM                     0.056296           0.004960            0.0881
+  DMM                     0.056194           0.004864            0.0866
+Time series: output/cubic_cavity_wale_32.csv; plot: output/cubic_cavity_wale_32.png

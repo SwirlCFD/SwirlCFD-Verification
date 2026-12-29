@@ -1,0 +1,49 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+Ra = 1e4, DGSEM(8, 4): 5234 steps to t = 54, residual 1.0e-07, max divergence 4.8e-15 (16 s)
+Ra = 1e4, DGSEM(8, 6): 9670 steps to t = 54, residual 1.0e-07, max divergence 1.5e-14 (18 s)
+Ra = 1e4, DGSEM(8, 8): 15125 steps to t = 54, residual 1.0e-07, max divergence 2.8e-14 (53 s)
+
+Ra = 1e4, DGSEM on 8 × 8 elements, in free-fall units
+                  p = 4     p = 6     p = 8  Ouertatani
+Nu, floor        2.1581    2.1581    2.1581      2.1581
+Nu, ceiling      2.1581    2.1581    2.1581      2.1580
+u_max           0.25144   0.25144   0.25144     0.25228
+  at y           0.8036    0.8036    0.8036      0.8023
+v_max           0.26343   0.26344   0.26344     0.26369
+  at x           0.8247    0.8247    0.8247      0.8263
+Nu_max            3.023     3.023     3.023       3.023
+  at x           0.7170    0.7170    0.7170      0.7183
+The floor's heat less the ceiling's: 2.0e-14, -1.2e-14, 2.2e-14
+
+Ra = 1e5, DGSEM(8, 4): 15694 steps to t = 161, residual 1.0e-07, max divergence 7.9e-15 (13 s)
+Ra = 1e5, DGSEM(8, 6): 29003 steps to t = 162, residual 1.0e-07, max divergence 2.7e-14 (54 s)
+Ra = 1e5, DGSEM(8, 8): 45365 steps to t = 162, residual 1.0e-07, max divergence 4.1e-14 (159 s)
+
+Ra = 1e5, DGSEM on 8 × 8 elements, in free-fall units
+                  p = 4     p = 6     p = 8  Ouertatani
+Nu, floor        3.9125    3.9105    3.9105      3.9103
+Nu, ceiling      3.9125    3.9105    3.9105      3.9103
+u_max           0.34453   0.34436   0.34436     0.34434
+  at y           0.8637    0.8636    0.8636      0.8636
+v_max           0.37602   0.37567   0.37566     0.37569
+  at x           0.8987    0.8973    0.8972      0.8973
+Nu_max            6.069     6.064     6.064       6.065
+  at x           0.6981    0.6977    0.6977      0.6993
+The floor's heat less the ceiling's: 2.0e-14, -1.7e-14, 2.0e-14
+
+Ra = 1e6, DGSEM(8, 4): 46134 steps to t = 475, residual 1.0e-07, max divergence 6.2e-15 (37 s)
+Ra = 1e6, DGSEM(8, 6): 96927 steps to t = 540, residual 1.0e-07, max divergence 1.9e-14 (179 s)
+Ra = 1e6, DGSEM(8, 8): 148003 steps to t = 527, residual 1.0e-07, max divergence 4.1e-14 (517 s)
+
+Ra = 1e6, DGSEM on 8 × 8 elements, in free-fall units
+                  p = 4     p = 6     p = 8  Ouertatani
+Nu, floor        6.0748    6.3250    6.3134      6.3092
+Nu, ceiling      6.0748    6.3250    6.3134      6.3092
+u_max           0.35523   0.37083   0.36989     0.37088
+  at y           0.8903    0.9026    0.9027      0.9036
+v_max           0.38176   0.40502   0.40534     0.40600
+  at x           0.9309    0.9373    0.9366      0.9359
+Nu_max           11.010    11.737    11.696      11.690
+  at x           0.6151    0.6491    0.6475      0.6448
+The floor's heat less the ceiling's: 1.6e-14, -8.9e-15, 1.8e-14
+

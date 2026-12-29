@@ -1,0 +1,30 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+static drop: R = 0.25, σ = 1, ν = 0.1, ε = 2h, M = 0.01, RK3CN to a residual of 1e-10
+    N       ε   steps      t   Δp        σ/R       |Δp - σ/R|/(σ/R)  order   max|u| end  max|u| run  μ spread   Δ∫φ
+   32  0.0625    1877    4.6   4.216798  4.105598  2.708e-02                7.0e-13     2.6e-03     3.6e-10   7.8e-16   (3 s)
+   64  0.0312    2497    2.1   4.137045  4.113554  5.710e-03         2.25   3.7e-13     2.5e-03     1.9e-10   1.1e-15   (3 s)
+  128  0.0156    3605    1.1   4.061764  4.066093  1.065e-03         2.42   1.8e-13     3.4e-03     9.7e-11   1.3e-14   (19 s)
+
+static drop as a volume fraction, densities 1: R = 0.25, σ = 1, ν = 0.1, RK3CN at its default step to t = 2
+    N   steps   Δp        |Δp - σ/R|/(σ/R)  order   max|u| end  max|u| run
+   32     824   4.031239  7.810e-03                2.2e-15     7.8e-04   (2 s)
+   64    2328   4.007573  1.893e-03         2.04   4.4e-15     1.7e-04   (2 s)
+  128    6585   4.001870  4.674e-04         2.02   5.1e-15     4.2e-05   (22 s)
+
+static drop as a volume fraction, densities 1 and 0.1: R = 0.25, σ = 1, ν = 0.1, RK3CN at its default step to t = 2
+    N   steps   Δp        |Δp - σ/R|/(σ/R)  order   max|u| end  max|u| run
+   32    1110   4.031263  7.816e-03                4.9e-15     1.4e-03   (3 s)
+   64    3139   4.007577  1.894e-03         2.04   1.9e-14     3.0e-04   (6 s)
+  128    8878   4.001870  4.675e-04         2.02   1.3e-14     7.1e-05   (73 s)
+
+static drop as a level set, densities 1: R = 0.25, σ = 1, ν = 0.1, RK3CN at its default step to t = 2
+    N   steps   Δp        |Δp - σ/R|/(σ/R)  order   max|u| end  max|u| run
+   32     824   3.994943  1.264e-03                7.6e-05     9.8e-04   (2 s)
+   64    2328   3.999504  1.241e-04         3.35   1.6e-06     2.7e-04   (3 s)
+  128    6585   3.999872  3.202e-05         1.95   3.0e-07     6.9e-05   (32 s)
+
+static drop as a level set, densities 1 and 0.1: R = 0.25, σ = 1, ν = 0.1, RK3CN at its default step to t = 2
+    N   steps   Δp        |Δp - σ/R|/(σ/R)  order   max|u| end  max|u| run
+   32    1110   3.994773  1.307e-03                6.0e-04     2.0e-03   (3 s)
+   64    3139   3.999506  1.234e-04         3.40   1.3e-06     5.0e-04   (7 s)
+  128    8878   3.999875  3.115e-05         1.99   6.1e-07     1.2e-04   (87 s)

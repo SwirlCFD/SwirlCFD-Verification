@@ -1,0 +1,62 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+N = 16: 12407 steps to t = 672, residual 1.0e-06, max divergence 3.4e-15
+N = 32: 22007 steps to t = 596, residual 1.0e-06, max divergence 7.1e-15
+N = 64: 42266 steps to t = 572, residual 1.0e-06, max divergence 1.4e-14
+N = 128: 83673 steps to t = 566, residual 1.0e-06, max divergence 2.8e-14
+
+Mass: largest deviation of the flux through a column of faces from the inflow's, 1/2 + dy²
+N = 16   2.2e-16
+N = 32   2.2e-16
+N = 64   2.2e-16
+N = 128  3.3e-16
+
+Separation and reattachment: x1 where the lower eddy reattaches, x2 and x3 where the upper
+eddy separates and reattaches
+                                     x1       x2       x3
+N = 16 (480 × 16)                5.2087   3.5916   8.9867
+N = 32 (960 × 32)                5.9287   4.4949  10.3338
+N = 64 (1920 × 64)               6.0650   4.7232  10.4877
+N = 128 (3840 × 128)             6.0930   4.7996  10.4999
+observed order                     2.29     1.58     3.66
+extrapolated (second order)      6.1023   4.8251  10.5039
+Gartling (1990)                   6.100    4.850   10.480
+Gresho et al. (1993)              6.100    4.860   10.490
+Keskar & Lyn (1999)               6.095    4.855   10.480
+Grigoriev & Dargush (1999)        6.090    4.850   10.470
+Erturk (2008), inlet channel      5.917    4.738   10.277
+
+Eddy centres: ψ, (x, y) and ω there
+                              lower eddy                            upper eddy
+                                      ψ      x      y       ω           ψ      x      y       ω
+N = 16                         -0.03324  3.187 -0.233 -2.2639     0.51790  6.879  0.302  1.7374
+N = 32                         -0.03403  3.360 -0.209 -2.2526     0.50883  7.365  0.311  1.2480
+N = 64                         -0.03417  3.388 -0.205 -2.2590     0.50708  7.431  0.314  1.1716
+N = 128                        -0.03420  3.394 -0.205 -2.2614     0.50667  7.446  0.315  1.1548
+Gartling (1990)                -0.03420  3.350 -0.200 -2.2830     0.50640  7.400  0.300  1.3220
+Gresho et al. (1993)           -0.03420      –      –       –     0.50650      –      –       –
+Keskar & Lyn (1999)            -0.03419      –      – -2.2822     0.50639      –      –  1.3212
+Grigoriev & Dargush (1999)     -0.03437  3.410 -0.206       –     0.50653  7.440  0.315       –
+Erturk (2008), inlet channel   -0.03374  3.340 -0.210 -2.2621     0.50651  7.300  0.320  1.0919
+
+Profiles: largest deviation from Erturk (2008) at his 21 points, and from the next finer grid
+                u vs Erturk   v vs Erturk    u vs 2N     v vs 2N
+x = 3, N = 16        0.0985       0.03218     0.1146     0.03130
+x = 3, N = 32        0.0244       0.00158     0.0122     0.00341
+x = 3, N = 64        0.0339       0.00272     0.0025     0.00072
+x = 3, N = 128       0.0359       0.00337          –           –
+x = 7, N = 16        0.1488       0.05442     0.1267     0.05292
+x = 7, N = 32        0.0270       0.00161     0.0125     0.01100
+x = 7, N = 64        0.0148       0.00950     0.0024     0.00282
+x = 7, N = 128       0.0142       0.01230          –           –
+x = 15, N = 16       0.0484       0.00287     0.0344     0.00177
+x = 15, N = 32       0.0141       0.00110     0.0098     0.00076
+x = 15, N = 64       0.0052       0.00036     0.0024     0.00020
+x = 15, N = 128      0.0035       0.00017          –           –
+
+The outflow's position, N = 32: the points, and the largest difference in u from the longest
+channel's on the faces with x ≤ 10 and with x ≤ L
+                 x1       x2       x3    ψ lower   ψ upper    x ≤ 10     x ≤ L
+L = 15       5.9287   4.4949  10.3338  -0.034030   0.50883   3.2e-06   6.1e-04
+L = 20       5.9287   4.4949  10.3338  -0.034030   0.50883   6.8e-11   4.3e-05
+L = 30       5.9287   4.4949  10.3338  -0.034030   0.50883   3.9e-13   6.9e-06
+L = 40       5.9287   4.4949  10.3338  -0.034030   0.50883   0.0e+00   0.0e+00

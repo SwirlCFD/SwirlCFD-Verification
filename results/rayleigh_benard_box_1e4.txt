@@ -1,0 +1,16 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+Ra = 1e4, N = 64: 2664 steps to t = 54, residual 1.0e-07, max divergence 3.6e-15 (6 s)
+Ra = 1e4, N = 128: 5310 steps to t = 54, residual 1.0e-07, max divergence 7.1e-15 (21 s)
+Ra = 1e4, N = 256: 10614 steps to t = 54, residual 1.0e-07, max divergence 1.4e-14 (199 s)
+
+Ra = 1e4, in free-fall units
+                 N = 64   N = 128   N = 256   extrap.  order  Ouertatani
+Nu, floor        2.1610    2.1588    2.1583    2.1581   2.00      2.1581
+Nu, ceiling      2.1610    2.1588    2.1583    2.1581   2.00      2.1580
+u_max           0.25157   0.25147   0.25145   0.25145   2.10     0.25228
+  at y           0.8036    0.8036    0.8036    0.8036      –      0.8023
+v_max           0.26360   0.26348   0.26345   0.26344   1.86     0.26369
+  at x           0.8247    0.8247    0.8247    0.8247      –      0.8263
+Nu_max            3.032     3.025     3.023     3.023   1.99       3.023
+  at x           0.7176    0.7172    0.7170    0.7170   1.98      0.7183
+
