@@ -1,0 +1,16 @@
+# SwirlCFD 0.10.0-alpha (01c8fbd), Julia 1.13.6, 2026-12-29
+
+DGSEM(K, 2), the manufactured solution for Spalart–Allmaras (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (1.531, 0.3133, 0.05856)  order [2.29, 2.42]
+pressure     error (7.286, 0.8298, 0.1237)  order [3.13, 2.75]
+ν̃            error (0.01903, 0.001499, 0.0002102)  order [3.67, 2.83]
+
+DGSEM(K, 3), the manufactured solution for Spalart–Allmaras (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.5603, 0.07195, 0.002611)  order [2.96, 4.78]
+pressure     error (2.291, 0.1469, 0.002831)  order [3.96, 5.7]
+ν̃            error (0.002963, 0.0003419, 1.799e-5)  order [3.12, 4.25]
+
+DGSEM(K, 4), the manufactured solution for Spalart–Allmaras (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.1304, 0.002956, 7.886e-5)  order [5.46, 5.23]
+pressure     error (0.1694, 0.004218, 7.07e-5)  order [5.33, 5.9]
+ν̃            error (0.0003159, 1.717e-5, 2.341e-7)  order [4.2, 6.2]
