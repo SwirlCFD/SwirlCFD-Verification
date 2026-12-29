@@ -1,0 +1,196 @@
+name: Verify
+
+# The full studies of cases.toml, each in a job of its own and the long ones split into runs that
+# compute side by side, as a job may take at most six hours:
+#
+#   gh workflow run Verify.yml -f swirlcfd=v0.9.0 -f cases='dipole|cavity'
+#
+# The last job prints the tables of the studies that were split, compares every table with results/,
+# and keeps them all, with the figures, as the artifact "tables".
+on:
+  workflow_dispatch:
+    inputs:
+      swirlcfd:
+        description: The branch, tag or commit of SwirlCFD to verify
+        type: string
+        default: master
+      cases:
+        description: The studies whose name matches this regular expression; all of them if empty
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  JULIA_NUM_THREADS: '4'
+  CASES: ${{ inputs.cases }}
+
+jobs:
+  plan:
+    name: Plan and install
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      first: ${{ steps.plan.outputs.first }}
+      then: ${{ steps.plan.outputs.then }}
+      swirlcfd: ${{ steps.commit.outputs.sha }}
+      julia: ${{ steps.julia.outputs.julia-version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: Yuvraj2710/SwirlCFD
+          ref: ${{ inputs.swirlcfd }}
+          path: SwirlCFD
+      # every job runs this commit, whatever happens to the branch meanwhile
+      - id: commit
+        run: echo "sha=$(git -C SwirlCFD rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: julia-actions/setup-julia@v3
+        id: julia
+        with:
+          version: '1'
+      - id: plan
+        run: julia verify.jl plan "$CASES" | tee -a "$GITHUB_OUTPUT"
+      - name: Install the environment
+        run: julia --project=. -e 'using Pkg; Pkg.develop(path = "SwirlCFD"); Pkg.instantiate()'
+      # the packages and the versions they were resolved to, for the jobs below
+      - uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.julia
+            Manifest.toml
+          key: verify-${{ github.run_id }}
+
+  first:
+    name: ${{ matrix.job.name }} ${{ matrix.job.runs }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.first) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: Yuvraj2710/SwirlCFD
+          ref: ${{ needs.plan.outputs.swirlcfd }}
+          path: SwirlCFD
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ needs.plan.outputs.julia }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.julia
+            Manifest.toml
+          key: verify-${{ github.run_id }}
+      - name: Install the environment
+        run: julia --project=. -e 'using Pkg; Pkg.develop(path = "SwirlCFD"); Pkg.instantiate()'
+      - name: Run
+        env:
+          NAME: ${{ matrix.job.name }}
+          RUNS: ${{ matrix.job.runs }}
+        run: julia verify.jl run "$NAME" "$RUNS"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: first-${{ strategy.job-index }}
+          path: output/
+          if-no-files-found: ignore
+
+  # The runs that start from the end of one of the first
+  then:
+    name: ${{ matrix.job.name }} ${{ matrix.job.runs }}
+    needs: [plan, first]
+    if: ${{ !cancelled() && needs.plan.outputs.then != '' && needs.plan.outputs.then != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.then) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: Yuvraj2710/SwirlCFD
+          ref: ${{ needs.plan.outputs.swirlcfd }}
+          path: SwirlCFD
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ needs.plan.outputs.julia }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.julia
+            Manifest.toml
+          key: verify-${{ github.run_id }}
+      - name: Install the environment
+        run: julia --project=. -e 'using Pkg; Pkg.develop(path = "SwirlCFD"); Pkg.instantiate()'
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: first-*
+          path: output/
+          merge-multiple: true
+      - name: Run
+        env:
+          NAME: ${{ matrix.job.name }}
+          RUNS: ${{ matrix.job.runs }}
+        run: julia verify.jl run "$NAME" "$RUNS"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: then-${{ strategy.job-index }}
+          path: output/runs/
+          if-no-files-found: ignore
+
+  compare:
+    name: Tables and comparison
+    needs: [plan, first, then]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: Yuvraj2710/SwirlCFD
+          ref: ${{ needs.plan.outputs.swirlcfd }}
+          path: SwirlCFD
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ needs.plan.outputs.julia }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.julia
+            Manifest.toml
+          key: verify-${{ github.run_id }}
+      - name: Install the environment
+        run: julia --project=. -e 'using Pkg; Pkg.develop(path = "SwirlCFD"); Pkg.instantiate()'
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: first-*
+          path: output/
+          merge-multiple: true
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: then-*
+          path: output/runs/
+          merge-multiple: true
+      - name: Print the tables of the studies that were split
+        run: julia verify.jl tables "$CASES"
+      - name: Compare with the recorded tables
+        if: always()
+        shell: bash
+        run: julia verify.jl compare "$CASES" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: tables
+          path: |
+            output/
+            !output/runs/
