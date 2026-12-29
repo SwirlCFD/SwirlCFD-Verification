@@ -291,6 +291,10 @@ script = "convergence/temporal_order.jl"
 [three_d_mms]
 script = "convergence/three_d_mms.jl"
 
+[three_d_mms_dgsem]
+script = "convergence/three_d_mms.jl"
+args = ["dgsem"]
+
 [turning_cylinder]
 script = "convergence/turning_cylinder.jl"
 
