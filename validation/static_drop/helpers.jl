@@ -1,6 +1,7 @@
 # Helpers of the static drop example: the runs, with a phase field, a volume fraction and a level
 # set, the drop's radius, its Laplace pressure, and the largest velocity.
 using SwirlCFD
+include(joinpath(@__DIR__, "..", "dgsem.jl"))
 
 interior(A) = view(A, 2:size(A, 1)-1, 2:size(A, 2)-1)
 
@@ -46,3 +47,19 @@ function run_vof_drop(N; fluids = nothing, tend = 2.0, level_set = false)
     s = simulate(pb, MAC2(N), RK3CN(); tend, callback = (st, t, it) -> (peak[] = max(peak[], max_velocity(st))))
     return pb, s, peak[]
 end
+
+# The drop on the DGSEM, K × K elements of degree 4 with the interface 2ε wide, as run_drop's, its fluids
+# of density 1 or, with `fluids`, of their own; with its equilibrium radius and its Laplace pressure, from
+# the polynomials. It runs to tend: at rest the residual levels off at 5e-10 on 8 × 8 elements, rounding.
+function run_dgsem_drop(K, ε; mobility = 1e-2, tend = 10.0, fluids = nothing)
+    pb = StaticDrop(; width = ε, mobility, fluids)
+    peak = Ref(0.0)
+    s = simulate(pb, DGSEM(K, 4), RK3CN(); tend, callback = (st, t, it) -> (peak[] = max(peak[], max_velocity(st))))
+    return pb, s, peak[]
+end
+function dgsem_drop_radius(st)
+    φ, x, y = st.C.φ, st.mesh.x, st.mesh.y
+    φin, φout = SwirlCFD.point_value(st, φ, 0.5, 0.5), φ[1, 1]
+    return sqrt(x.ω' * (φ .- φout) * y.ω / (φin - φout) / π)
+end
+dgsem_laplace_pressure(st) = pressure_at(st, 0.5, 0.5) - pressure_at(st, 0.0, 0.0)

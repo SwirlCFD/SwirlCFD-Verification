@@ -1,5 +1,6 @@
 # Helpers of the rising bubble example, shared by rising_bubble.jl and the CI check test.jl.
 using SwirlCFD
+include(joinpath(@__DIR__, "..", "dgsem.jl"))
 
 # The benchmark's time series from the FEATFLOW site, which rising_bubble.jl downloads into data/
 # on its first run (the site states no licence, so the repository does not store them): for each
@@ -106,6 +107,19 @@ function bubble_quantities(st::Fields, N)
     return (yc = yc / w, vc = vc / w, circ = 2sqrt(π * A) / P)
 end
 
+# The same on the DGSEM: the integrals by its elements' quadrature, and the contour of its polynomials
+# taken at the centres of n × 2n cells.
+function dgsem_quantities(st, n)
+    φ, x, y = st.C.φ, st.mesh.x, st.mesh.y
+    b = (1 .- clamp.(φ, -1, 1)) ./ 2
+    w = x.ω' * b * y.ω
+    at(l, m) = reduce(hcat, (SCFD.line_weights(l, (i - 0.5) / n) for i in 1:m))
+    Φ = zeros(n + 2, 2n + 2)
+    Φ[2:end-1, 2:end-1] .= at(x, n)' * φ * at(y, 2n)
+    P, A = contour(Φ, n)
+    return (yc = x.ω' * b * (y.ω .* y.x) / w, vc = x.ω' * (b .* st.V) * y.ω / w, circ = 2sqrt(π * A) / P)
+end
+
 # The same with a volume fraction c, the fluid around c = 1 and the bubble c = 0: weighted by 1 - c,
 # the circularity of the bubble's volume and the length of the interface's segments. The segments
 # give a circle's perimeter within 0.3% on 32 × 64 cells, unless the circle runs nearly along cells'
@@ -127,18 +141,19 @@ end
 
 # The bubble of `case` on N × 2N cells by RK3-CN at its default step from rest to tend, its
 # quantities recorded every 0.01: with a phase field, the interface 2ε wide for ε = 2h and the
-# mobility M, with vof = true a volume fraction, or with level_set = true a conservative level set.
-function run_bubble(case, N; mobility = 1e-5, tend = 3.0, vof = false, level_set = false)
+# mobility M, with vof = true a volume fraction, or with level_set = true a conservative level set. With
+# d a DGSEM, the phase field on its elements, its interface that of N cells.
+function run_bubble(case, N; mobility = 1e-5, tend = 3.0, vof = false, level_set = false, d = MAC2(N, 2N))
     pb = vof || level_set ? RisingBubble(; case, vof, level_set) : RisingBubble(; case, width = 2 / N, mobility)
     t, circ, yc, vc = Float64[], Float64[], Float64[], Float64[]
     next = Ref(0.0)
     function record(st, τ, it)
         τ >= next[] - 1e-9 || return nothing
-        q = vof ? vof_quantities(st, pb, N) : level_set ? vof_quantities(st, pb, N, :ψ) : bubble_quantities(st, N)
+        q = d isa DGSEM ? dgsem_quantities(st, 2N) : vof ? vof_quantities(st, pb, N) : level_set ? vof_quantities(st, pb, N, :ψ) : bubble_quantities(st, N)
         push!(t, τ); push!(circ, q.circ); push!(yc, q.yc); push!(vc, q.vc)
         next[] += 0.01
         return nothing
     end
-    s = simulate(pb, MAC2(N, 2N), RK3CN(); tend, callback = record)
+    s = simulate(pb, d, RK3CN(); tend, callback = record)
     return (; s, series = (; t, circ, yc, vc))
 end

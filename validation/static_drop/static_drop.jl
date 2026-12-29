@@ -5,7 +5,9 @@
 # run, μ's spread and the change in ∫ φ; plots φ, μ and p along y = 1/2 in output/static_drop.png.
 # Then the drop as a volume fraction, its fluids of the same density and of densities 1 and 0.1,
 # from the fractions of the circle to t = 2, and as a conservative level set from its profile: the
-# Laplace pressure against σ/R and the largest velocity at the end and over the run.
+# Laplace pressure against σ/R and the largest velocity at the end and over the run. With the argument
+# dgsem, the phase field on the DGSEM instead, K × K elements of degree 4 for K = 8, 16 and 32, its fluids
+# of density 1 and of densities 1 and 0.1.
 using SwirlCFD, Printf, Plots, LinearAlgebra
 BLAS.set_num_threads(1)
 include(joinpath(@__DIR__, "helpers.jl"))
@@ -69,7 +71,32 @@ function vof_study(Nmax; level_set = false)
     end
 end
 
-Nmax = isempty(ARGS) ? 128 : parse(Int, ARGS[1])
-study(Nmax)
-vof_study(Nmax)
-vof_study(Nmax; level_set = true)
+function dgsem_study()
+    for (label, fluids) in (("densities 1", nothing),
+                            ("densities 1 and 0.1", TwoFluids(densities = (1.0, 0.1), viscosities = (0.1, 0.01))))
+        println("\nstatic drop on the DGSEM(K, 4), $label: R = 0.25, σ = 1, ν = 0.1, M = 0.01, RK3CN at its default step to t = 10")
+        println("    K       ε   steps   Δp        σ/R       |Δp - σ/R|/(σ/R)  order   max|u| end  max|u| run  μ spread   Δ∫φ")
+        prev = nothing
+        for (K, ε) in ((8, 1 / 16), (16, 1 / 32), (32, 1 / 64))
+            pb, s, peak = run_dgsem_drop(K, ε; fluids)
+            st = s.state
+            m, R, Δp = st.mesh, dgsem_drop_radius(st), dgsem_laplace_pressure(st)
+            e, μ = abs(Δp * R - 1), chemical_potential(st, pb, :φ)
+            φ0 = SwirlCFD.initial_state(DGSEM(K, 4), pb).C.φ
+            @printf("%5d  %.4f  %6d   %.6f  %.6f  %.3e         %s   %.1e     %.1e     %.1e   %.1e\n", K, ε, s.iters, Δp, 1 / R, e,
+                    prev === nothing ? "    " : @sprintf("%.2f", log2(prev / e)), max_velocity(st), peak, maximum(μ) - minimum(μ),
+                    abs(m.x.ω' * (st.C.φ .- φ0) * m.y.ω))
+            flush(stdout)
+            prev = e
+        end
+    end
+end
+
+if "dgsem" in ARGS
+    dgsem_study()
+else
+    Nmax = isempty(ARGS) ? 128 : parse(Int, ARGS[1])
+    study(Nmax)
+    vof_study(Nmax)
+    vof_study(Nmax; level_set = true)
+end

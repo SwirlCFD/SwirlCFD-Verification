@@ -58,6 +58,7 @@ M = 1e-4.
 julia --project=. -e 'using Pkg; Pkg.instantiate()'          # once
 julia --project=. validation/capillary_wave/capillary_wave.jl       # N = 32 to 128 (about 2 minutes)
 julia --project=. validation/capillary_wave/capillary_wave.jl 256   # N = 32 to 256 (about 20 minutes)
+julia --project=. validation/capillary_wave/capillary_wave.jl dgsem # on the DGSEM
 ```
 
 capillary_wave.jl prints the table above and plots the amplitudes against Prosperetti's in
@@ -70,4 +71,6 @@ capillary_wave.jl prints the table above and plots the amplitudes against Prospe
 - Prosperetti's amplitude, a₀ at the start, and within 0.02% of the table of Basilisk's test near
   the first trough and at τ = 25 (ω₀ to ten digits);
 - the wave on 32 × 96 and 64 × 192 cells, from rest to τ = 25 (a few seconds and about 15 seconds):
-  the amplitude within 0.35 a₀ and 0.2 a₀ of Prosperetti's (observed 0.324 and 0.172).
+  the amplitude within 0.35 a₀ and 0.2 a₀ of Prosperetti's (observed 0.324 and 0.172);
+- the wave on the DGSEM, 8 × 24 elements of degree 4 with the interface of 32 cells (about 15
+  seconds): the amplitude within 0.35 a₀ of Prosperetti's (observed 0.314).

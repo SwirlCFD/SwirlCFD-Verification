@@ -30,6 +30,10 @@ args = ["erturk"]
 script = "validation/capillary_wave/capillary_wave.jl"
 args = ["256"]
 
+[capillary_wave_dgsem]
+script = "validation/capillary_wave/capillary_wave.jl"
+args = ["dgsem"]
+
 [cavity_hopf]
 script = "validation/cavity_hopf/cavity_hopf.jl"
 runs = ["128-8000 256-8000 256-8150 512-8000"]
@@ -173,8 +177,18 @@ runs = ["1-phase-256 2-phase-256", "1-vof-256 2-vof-256", "1-levelset-256 2-leve
         "1-phase-64 1-vof-64 1-levelset-64 2-phase-64 2-vof-64 2-levelset-64 1-phase-128 1-vof-128 1-levelset-128 2-phase-128 2-vof-128 2-levelset-128"]
 rtol = 0.05                       # rounding matters as the second bubble breaks up near t = 3
 
+[rising_bubble_dgsem]
+script = "validation/rising_bubble/rising_bubble.jl"
+args = ["dgsem"]
+runs = ["1-256", "2-256", "1-64 2-64 1-128 2-128"]
+rtol = 0.05
+
 [static_drop]
 script = "validation/static_drop/static_drop.jl"
+
+[static_drop_dgsem]
+script = "validation/static_drop/static_drop.jl"
+args = ["dgsem"]
 
 [tall_cavity_64]
 script = "validation/tall_cavity/christon.jl"
@@ -273,6 +287,10 @@ script = "convergence/mms_stability.jl"
 [phase_field_mms]
 script = "convergence/phase_field_mms.jl"
 
+[phase_field_mms_dgsem]
+script = "convergence/phase_field_mms.jl"
+args = ["dgsem"]
+
 [rk3_stability]
 script = "convergence/rk3_stability.jl"
 
@@ -300,6 +318,10 @@ script = "convergence/turning_cylinder.jl"
 
 [two_fluids_mms]
 script = "convergence/two_fluids_mms.jl"
+
+[two_fluids_mms_dgsem]
+script = "convergence/two_fluids_mms.jl"
+args = ["dgsem"]
 
 [viscosity_mms]
 script = "convergence/viscosity_mms.jl"

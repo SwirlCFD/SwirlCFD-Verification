@@ -58,3 +58,16 @@ end
     @test e1 / e2 > 8
     @test p1 < 2.1e-3 && p2 < 5.1e-4 && u2 < 2e-6
 end
+
+# The drop on the DGSEM, 8 × 8 elements of degree 4 with ε = 1/16 as on MAC2's 32 cells, densities 1
+# and 0.1, from the profile to t = 10 (about a minute): at rest to rounding (observed max|u|
+# 1.2e-12), μ uniform (observed spread 2.7e-11) and Δp within 3.5% of σ/R (observed 3.25%).
+@testset "the drop on the DGSEM" begin
+    fluids = TwoFluids(densities = (1.0, 0.1), viscosities = (0.1, 0.01))
+    pb, s, peak = run_dgsem_drop(8, 1 / 16; fluids)
+    st = s.state
+    μ = chemical_potential(st, pb, :φ)
+    @test max_velocity(st) < 1e-10
+    @test maximum(μ) - minimum(μ) < 1e-9
+    @test abs(dgsem_laplace_pressure(st) * dgsem_drop_radius(st) - 1) < 0.035
+end

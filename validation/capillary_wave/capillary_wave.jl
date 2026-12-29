@@ -3,7 +3,9 @@
 # across x, from rest to τ = ω0 t = 25, on N × 3N cells for N = 32 to the first argument (128 by
 # default), the interface 2ε wide for ε = 2h and the mobility M = 1e-4. Prints the
 # largest error of the amplitude against Prosperetti's solution, relative to a0, with its order,
-# and plots the amplitudes in output/capillary_wave.png.
+# and plots the amplitudes in output/capillary_wave.png. With the argument dgsem, the same interfaces on
+# the DGSEM, K × 3K elements of degree 4 for K = 3N/8, to N = 128: 4ε/3 wide, as elements 2ε wide are too
+# coarse at N = 64 and 128.
 using SwirlCFD, Printf, Plots, LinearAlgebra
 BLAS.set_num_threads(1)
 include(joinpath(@__DIR__, "helpers.jl"))
@@ -32,4 +34,16 @@ function study(Nmax)
     savefig(plt, joinpath(OUT, "capillary_wave.png"))
 end
 
-study(isempty(ARGS) ? 128 : parse(Int, ARGS[1]))
+function dgsem_study()
+    println("capillary wave on the DGSEM(K, 3K, 4): λ = 1, a0 = 0.01, σ = 1, ν = 1/√3000, M = 1e-4, RK3CN to τ = 25")
+    println("    K        ε   steps   max|a - a_P|/a0  order")
+    prev = nothing
+    for N in (32, 64, 128)
+        pb, s, _, _, e = run_wave(N; d = DGSEM(3N ÷ 8, 9N ÷ 8, 4))
+        @printf("%5d  %.5f  %6d   %.3e         %s\n", 3N ÷ 8, 2 / N, s.iters, e, prev === nothing ? "    " : @sprintf("%.2f", log2(prev / e)))
+        flush(stdout)
+        prev = e
+    end
+end
+
+"dgsem" in ARGS ? dgsem_study() : study(isempty(ARGS) ? 128 : parse(Int, ARGS[1]))

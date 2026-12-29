@@ -102,6 +102,7 @@ and with densities 1 and 0.1 they grow to 0.038 by t = 2.
 julia --project=. -e 'using Pkg; Pkg.instantiate()'      # once
 julia --project=. validation/static_drop/static_drop.jl   # N = 32 to 128 (about 5 minutes)
 julia --project=. validation/static_drop/static_drop.jl 64
+julia --project=. validation/static_drop/static_drop.jl dgsem   # the phase field on the DGSEM
 ```
 
 static_drop.jl prints the tables above, with μ's spread and the change in ∫ φ per cell, and plots
@@ -118,4 +119,7 @@ within 0.8% and 0.2% of σ/R (observed 0.782% and 0.189%), the error falling by 
 (observed 4.13); and the drop as a level set of the same densities on the same grids, Δp within
 0.14% and 0.013% of σ/R (observed 0.131% and 0.0123%), the error falling by more than 8 (observed
 10.6), the currents below 2.1e-3 and 5.1e-4 over the run (observed 2.0e-3 and 5.0e-4) and below
-2e-6 at its end on 64 cells (observed 1.3e-6).
+2e-6 at its end on 64 cells (observed 1.3e-6); and the phase field on the DGSEM, 8 × 8 elements of
+degree 4 with the interface of 32 cells and densities 1 and 0.1, to t = 10 (about a minute), at
+rest to rounding (max|u| below 1e-10, observed 1.2e-12), μ uniform to 1e-9 (observed 2.7e-11) and
+Δp within 3.5% of σ/R (observed 3.25%).
