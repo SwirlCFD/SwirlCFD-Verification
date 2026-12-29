@@ -553,6 +553,43 @@ elements a side at p = 3 and 4, and at 2.4 to 2.8 at p = 2 ([dgsem_turbulence_mm
 | | 8 | 2.956e-3 | 5.46 | 4.218e-3 | 5.33 | 1.717e-5 | 4.20 |
 | | 16 | 7.886e-5 | 5.23 | 7.070e-5 | 5.90 | 2.341e-7 | 6.20 |
 
+With the k-ω models on the same flow, without their wall treatment (the argument `komega`; errors at
+K = 16, orders from K = 8):
+
+| Model | p | velocity | order | pressure | order | k | order | ω | order |
+|---|---|---|---|---|---|---|---|---|---|
+| k-ω | 2 | 3.763e-2 | 2.89 | 1.078e-1 | 2.84 | 1.265e-2 | 3.00 | 1.107 | 3.23 |
+| | 3 | 1.669e-3 | 4.89 | 2.274e-3 | 5.77 | 4.935e-4 | 4.09 | 3.704e-2 | 4.20 |
+| | 4 | 4.657e-5 | 5.39 | 6.838e-5 | 5.57 | 1.047e-5 | 5.67 | 1.158e-3 | 5.64 |
+| SST | 2 | 3.768e-2 | 2.89 | 1.072e-1 | 2.85 | 1.113e-2 | 3.18 | 9.165e-1 | 3.18 |
+| | 3 | 1.670e-3 | 4.90 | 2.290e-3 | 5.75 | 5.102e-4 | 4.06 | 1.527e-1 | 1.78 |
+| | 4 | 4.661e-5 | 5.39 | 7.389e-5 | 5.50 | 1.783e-4 | 2.30 | 5.648e-2 | 2.01 |
+
+Wilcox's model converges at p + 1 or faster at p = 3 and 4. With SST k and ω do not at the higher
+degrees, though the velocity and the pressure do: its blending function F1, the tanh of a fourth
+power, falls from 1 to 0.47 within a single element at K = 16, which a polynomial does not follow
+yet. With the same constants on both sides of the blend, k and ω converge at 5.8 and 5.6 at p = 4;
+the step's length and the model's limiters make no difference.
+
+The k-ε models (the argument `kepsilon`), the standard one without wall functions on the same flow and
+the low-Reynolds-number ones on the channel, with ε̃ for ε:
+
+| Model | p | velocity | order | pressure | order | k | order | ε | order |
+|---|---|---|---|---|---|---|---|---|---|
+| k-ε | 2 | 4.307e-2 | 2.66 | 1.080e-1 | 2.82 | 1.042e-2 | 2.98 | 4.218e-1 | 2.89 |
+| | 3 | 1.928e-3 | 4.82 | 2.275e-3 | 5.73 | 4.092e-4 | 4.38 | 1.819e-2 | 4.04 |
+| | 4 | 5.612e-5 | 5.26 | 6.805e-5 | 5.56 | 9.620e-6 | 5.79 | 3.417e-4 | 5.46 |
+| Launder–Sharma | 2 | 9.761e-6 | 3.95 | 5.555e-7 | 3.60 | 1.124e-4 | 3.41 | 1.600e-4 | 3.29 |
+| | 3 | 4.009e-7 | 4.64 | 2.111e-8 | 4.73 | 1.295e-6 | 4.82 | 1.719e-6 | 4.80 |
+| | 4 | 1.187e-8 | 5.88 | 7.348e-10 | 5.26 | 2.934e-8 | 5.56 | 4.297e-8 | 5.46 |
+| Chien | 2 | 6.728e-6 | 3.19 | 5.175e-7 | 3.59 | 1.111e-4 | 3.41 | 1.597e-4 | 3.23 |
+| | 3 | 5.997e-7 | 3.47 | 3.061e-8 | 2.75 | 1.251e-6 | 4.85 | 1.589e-6 | 4.78 |
+| | 4 | 3.542e-7 | 1.00 | 1.770e-8 | 1.14 | 2.772e-8 | 5.42 | 4.508e-8 | 5.19 |
+
+Chien's velocity levels off at 3.5e-7, an error of the manufactured force. His y⁺, from the nearest
+wall, has a kink at the centreline, and the force takes central differences of the stress across it,
+with a step of 1e-3. With a step a tenth as long the error at K = 16 is a tenth, 3.5e-8.
+
 With `buoyancy`, `manufactured_turbulence(; model, buoyancy = Buoyancy(...))` adds a manufactured
 scalar c that pushes the flow and diffuses with κ + ν_t/σ_t (the keywords `diffusivity = 0.01` and
 `turbulent_prandtl = 0.9`), and its sources balance the buoyancy's production of k, ν_t B, and its

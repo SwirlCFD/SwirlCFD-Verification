@@ -1,0 +1,37 @@
+# SwirlCFD 0.10.0-alpha (682f5d3), Julia 1.13.6, 2026-12-29
+
+DGSEM(K, 2), the manufactured solution for k-ω (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (1.429, 0.2793, 0.03763)  order [2.35, 2.89]
+pressure     error (6.454, 0.7731, 0.1078)  order [3.06, 2.84]
+k            error (0.463, 0.1008, 0.01265)  order [2.2, 3.0]
+ω            error (53.05, 10.42, 1.107)  order [2.35, 3.23]
+
+DGSEM(K, 3), the manufactured solution for k-ω (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.4348, 0.04956, 0.001669)  order [3.13, 4.89]
+pressure     error (1.412, 0.1242, 0.002274)  order [3.51, 5.77]
+k            error (0.1902, 0.008421, 0.0004935)  order [4.5, 4.09]
+ω            error (17.04, 0.6812, 0.03704)  order [4.64, 4.2]
+
+DGSEM(K, 4), the manufactured solution for k-ω (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.07899, 0.001949, 4.657e-5)  order [5.34, 5.39]
+pressure     error (0.1463, 0.003244, 6.838e-5)  order [5.5, 5.57]
+k            error (0.01946, 0.0005325, 1.047e-5)  order [5.19, 5.67]
+ω            error (1.852, 0.05756, 0.001158)  order [5.01, 5.64]
+
+DGSEM(K, 2), the manufactured solution for SST (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (1.436, 0.2786, 0.03768)  order [2.37, 2.89]
+pressure     error (6.438, 0.7704, 0.1072)  order [3.06, 2.85]
+k            error (0.4643, 0.1008, 0.01113)  order [2.2, 3.18]
+ω            error (50.7, 8.29, 0.9165)  order [2.61, 3.18]
+
+DGSEM(K, 3), the manufactured solution for SST (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.436, 0.04971, 0.00167)  order [3.13, 4.9]
+pressure     error (1.393, 0.1231, 0.00229)  order [3.5, 5.75]
+k            error (0.1936, 0.008535, 0.0005102)  order [4.5, 4.06]
+ω            error (12.94, 0.5256, 0.1527)  order [4.62, 1.78]
+
+DGSEM(K, 4), the manufactured solution for SST (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.07893, 0.00196, 4.661e-5)  order [5.33, 5.39]
+pressure     error (0.1475, 0.003344, 7.389e-5)  order [5.46, 5.5]
+k            error (0.01851, 0.0008755, 0.0001783)  order [4.4, 2.3]
+ω            error (1.938, 0.2277, 0.05648)  order [3.09, 2.01]

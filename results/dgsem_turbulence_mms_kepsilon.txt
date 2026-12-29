@@ -1,0 +1,55 @@
+# SwirlCFD 0.10.0-alpha (682f5d3), Julia 1.13.6, 2026-12-29
+
+DGSEM(K, 2), the manufactured solution for the standard k-ε model (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (1.456, 0.2715, 0.04307)  order [2.42, 2.66]
+pressure     error (6.725, 0.762, 0.108)  order [3.14, 2.82]
+k            error (0.8705, 0.08234, 0.01042)  order [3.4, 2.98]
+ε            error (12.8, 3.119, 0.4218)  order [2.04, 2.89]
+
+DGSEM(K, 3), the manufactured solution for the standard k-ε model (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.4462, 0.05464, 0.001928)  order [3.03, 4.82]
+pressure     error (1.471, 0.1204, 0.002275)  order [3.61, 5.73]
+k            error (0.1654, 0.008531, 0.0004092)  order [4.28, 4.38]
+ε            error (5.044, 0.2992, 0.01819)  order [4.08, 4.04]
+
+DGSEM(K, 4), the manufactured solution for the standard k-ε model (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.08702, 0.00215, 5.612e-5)  order [5.34, 5.26]
+pressure     error (0.1414, 0.003215, 6.805e-5)  order [5.46, 5.56]
+k            error (0.02419, 0.0005309, 9.62e-6)  order [5.51, 5.79]
+ε            error (0.5374, 0.01505, 0.0003417)  order [5.16, 5.46]
+
+DGSEM(K, 2), the manufactured solution for Launder & Sharma's (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.001116, 0.0001503, 9.761e-6)  order [2.89, 3.95]
+pressure     error (9.687e-5, 6.735e-6, 5.555e-7)  order [3.85, 3.6]
+k            error (0.007685, 0.001194, 0.0001124)  order [2.69, 3.41]
+ε            error (0.01129, 0.001566, 0.00016)  order [2.85, 3.29]
+
+DGSEM(K, 3), the manufactured solution for Launder & Sharma's (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.0001822, 9.985e-6, 4.009e-7)  order [4.19, 4.64]
+pressure     error (9.811e-6, 5.619e-7, 2.111e-8)  order [4.13, 4.73]
+k            error (0.0006998, 3.671e-5, 1.295e-6)  order [4.25, 4.82]
+ε            error (0.0007787, 4.786e-5, 1.719e-6)  order [4.02, 4.8]
+
+DGSEM(K, 4), the manufactured solution for Launder & Sharma's (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (3.834e-5, 7.009e-7, 1.187e-8)  order [5.77, 5.88]
+pressure     error (2.176e-6, 2.808e-8, 7.348e-10)  order [6.28, 5.26]
+k            error (5.255e-5, 1.382e-6, 2.934e-8)  order [5.25, 5.56]
+ε            error (4.819e-5, 1.888e-6, 4.297e-8)  order [4.67, 5.46]
+
+DGSEM(K, 2), the manufactured solution for Chien's (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.0004622, 6.14e-5, 6.728e-6)  order [2.91, 3.19]
+pressure     error (2.176e-5, 6.251e-6, 5.175e-7)  order [1.8, 3.59]
+k            error (0.00774, 0.001182, 0.0001111)  order [2.71, 3.41]
+ε            error (0.009766, 0.001502, 0.0001597)  order [2.7, 3.23]
+
+DGSEM(K, 3), the manufactured solution for Chien's (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.0001417, 6.636e-6, 5.997e-7)  order [4.42, 3.47]
+pressure     error (1.093e-5, 2.062e-7, 3.061e-8)  order [5.73, 2.75]
+k            error (0.0006528, 3.615e-5, 1.251e-6)  order [4.17, 4.85]
+ε            error (0.000685, 4.372e-5, 1.589e-6)  order [3.97, 4.78]
+
+DGSEM(K, 4), the manufactured solution for Chien's (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (6.331e-6, 7.079e-7, 3.542e-7)  order [3.16, 1.0]
+pressure     error (3.461e-7, 3.902e-8, 1.77e-8)  order [3.15, 1.14]
+k            error (4.342e-5, 1.183e-6, 2.772e-8)  order [5.2, 5.42]
+ε            error (4.776e-5, 1.644e-6, 4.508e-8)  order [4.86, 5.19]
