@@ -44,22 +44,22 @@ their differences from the DNS's over the last 300 and 200 h/U₀:
 
 | Model | Cells | ⟨K⟩ | against the DNS | ⟨κ⟩ | against the DNS | ⟨κ⟩/⟨K⟩ | Wall time |
 |---|---|---|---|---|---|---|---|
-| none | 32³ | 0.052398 | −5.6% (−6.4%, −6.5%) | 0.005225 | +15% (+14%, +5.7%) | 0.0997 | 6 min |
-| `WALE()` | 32³ | 0.050774 | −8.6% (−8.5%, −7.1%) | 0.003619 | −20% (−16%, −26%) | 0.0713 | 28 min |
-| `Vreman()` | 32³ | 0.051296 | −7.6% (−9.1%, −8.2%) | 0.004344 | −4.1% (−10%, −12%) | 0.0847 | 20 min |
-| `DynamicSmagorinsky()` | 32³ | 0.050241 | −9.5% (−9.7%, −8.7%) | 0.003895 | −14% (−16%, −20%) | 0.0775 | 30 min |
-| `DynamicSmagorinsky()` | 48³ | 0.052899 | −4.7% (−4.5%, −3.9%) | 0.004890 | +8.0% (+6.5%, +1.7%) | 0.0924 | 2.9 h |
+| none | 32³ | 0.052898 | −4.7% (−5.1%, −5.0%) | 0.005436 | +20% (+15%, +13%) | 0.1028 | 7 min |
+| `WALE()` | 32³ | 0.050829 | −8.5% (−8.3%, −6.9%) | 0.003606 | −20% (−17%, −27%) | 0.0709 | 31 min |
+| `Vreman()` | 32³ | 0.051258 | −7.7% (−9.2%, −8.3%) | 0.004434 | −2.1% (−7.1%, −7.9%) | 0.0865 | 10 min |
+| `DynamicSmagorinsky()` | 32³ | 0.050231 | −9.5% (−9.7%, −8.7%) | 0.003844 | −15% (−18%, −22%) | 0.0765 | 15 min |
+| `DynamicSmagorinsky()` | 48³ | 0.052901 | −4.7% (−4.5%, −3.9%) | 0.004701 | +3.8% (−0.2%, −9.3%) | 0.0889 | 2.0 h |
 | LES-DSM | | 0.056296 | +1.4% | 0.004960 | +9.5% | 0.0881 | |
 | LES-DMM | | 0.056194 | +1.2% | 0.004864 | +7.4% | 0.0866 | |
 
-- On 48³ cells with the dynamic model ⟨K⟩ comes out 3.9% to 4.7% below the DNS's and ⟨κ⟩ 1.7% to
-  8.0% above it, where Bouffanais, Deville & Leriche's simulations put ⟨κ⟩ 7.4% to 9.5% above; on
-  32³ cells ⟨K⟩ comes out 5.6% to 9.7% below, without a model and with each.
-- The models damp the fluctuations. On 32³ cells without a model ⟨κ⟩ comes out 5.7% to 15% above the
-  DNS's; with WALE and the dynamic model it comes out 14% to 26% below, and with Vreman's 4.1% to
-  12% below. They lower ⟨K⟩ by 2 to 4 points too.
-- In each run the three averages of ⟨K⟩ agree to 1.5 points and those of ⟨κ⟩ to 10: after t = 200
-  h/U₀, K's means over blocks of 50 h/U₀ differ by 6 to 10 points. The DNS's averages span 1000 h/U₀
+- On 48³ cells with the dynamic model ⟨K⟩ comes out 3.9% to 4.7% below the DNS's and ⟨κ⟩
+  from 9.3% below to 3.8% above it, where Bouffanais, Deville & Leriche's simulations put ⟨κ⟩ 7.4% to
+  9.5% above; on 32³ cells ⟨K⟩ comes out 4.7% to 9.7% below, without a model and with each.
+- The models damp the fluctuations. On 32³ cells without a model ⟨κ⟩ comes out 13% to 20% above the
+  DNS's; with WALE and the dynamic model it comes out 15% to 27% below, and with Vreman's 2.1% to
+  7.9% below. They lower ⟨K⟩ by 2 to 5 points too.
+- In each run the three averages of ⟨K⟩ agree to 1.6 points and those of ⟨κ⟩ to 13: after t = 200
+  h/U₀, K's means over blocks of 50 h/U₀ differ by 3 to 10 points. The DNS's averages span 1000 h/U₀
   and the LES's 774.
 - Before settling, K overshoots. Over t = 50 to 150 h/U₀ it came within 2% of the DNS's on 32³
   cells, in every run, and 4.6% above it on 48³ cells. With the models it fell after t = 150 h/U₀ on

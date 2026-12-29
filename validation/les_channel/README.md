@@ -31,40 +31,40 @@ y⁺ = 0.59, six of them below y⁺ = 10, and Δy⁺ = 15.4 at the centreline. O
 
 | model | U_b⁺ | | U_c⁺ | | τ_w | max \|ΔU⁺\| | max \|Δk⁺\| | k⁺ peak | at y⁺ |
 |---|---|---|---|---|---|---|---|---|---|
-| none | 15.013 | −4.3% | 17.392 | −5.0% | 1.000 | 4.9% | 19% | 4.49 | 12.4 |
-| `Smagorinsky(constant = 0.1)` | 14.698 | −6.3% | 17.442 | −4.7% | 0.640 | 37% | 47% | 3.66 | 28.7 |
-| `WALE()` | 16.901 | +7.8% | 19.421 | +6.1% | 0.998 | 10.0% | 29% | 5.30 | 15.6 |
-| `Vreman()` | 17.196 | +9.7% | 19.748 | +7.9% | 0.992 | 12.4% | 28% | 5.16 | 15.6 |
-| `DynamicSmagorinsky(average = (:x, :z))` | 17.454 | +11.3% | 20.035 | +9.5% | 0.999 | 14.1% | 35% | 5.51 | 15.6 |
+| none | 15.080 | −3.8% | 17.436 | −4.7% | 1.000 | 4.7% | 19% | 4.50 | 12.4 |
+| `Smagorinsky(constant = 0.1)` | 14.704 | −6.2% | 17.460 | −4.6% | 0.639 | 37% | 48% | 3.60 | 28.7 |
+| `WALE()` | 16.988 | +8.4% | 19.519 | +6.7% | 1.000 | 10.7% | 30% | 5.37 | 15.6 |
+| `Vreman()` | 17.127 | +9.2% | 19.690 | +7.6% | 0.996 | 11.7% | 27% | 5.15 | 15.6 |
+| `DynamicSmagorinsky(average = (:x, :z))` | 17.515 | +11.7% | 20.086 | +9.8% | 1.000 | 14.5% | 37% | 5.60 | 15.6 |
 | DNS | 15.679 | | 18.301 | | 1 | | | 4.105 | 15.3 |
 
 τ_w is the walls' mean viscous shear stress, ν dU/dy at the wall; max |ΔU⁺| is the largest
 deviation of U⁺ from the DNS's, relative to it, over the DNS's points, and max |Δk⁺| that of k⁺
 relative to the DNS's peak. Every run stays turbulent: after a dip in the first 5 δ/u_τ the walls'
 shear stress is back at its mean by t = 25, and the means of U_b over t = 50 to 100, 100 to 150
-and 150 to 200 agree to within 1.1%.
+and 150 to 200 agree to within 1.2%.
 
-- WALE, Vreman's model and the dynamic model put U_b 8% to 11% above the DNS's and the peak of
-  k⁺ 26% to 34% above it, at its height; without a model U_b is 4.3% below and the peak 9% above.
+- WALE, Vreman's model and the dynamic model put U_b 8% to 12% above the DNS's and the peak of
+  k⁺ 25% to 36% above it, at its height; without a model U_b is 3.8% below and the peak 10% above.
   With these three, as without a model, the viscous stress carries the walls' whole shear stress,
-  τ_w within 0.9% of 1.
+  τ_w within 0.4% of 1.
 - Smagorinsky's model, whose eddy viscosity does not vanish at the walls, carries 36% of their
   shear stress there (τ_w = 0.64 is the rest); it damps the turbulence next to the walls, the peak
-  of k⁺ falling to 3.66 and moving out to y⁺ = 29.
+  of k⁺ falling to 3.60 and moving out to y⁺ = 29.
 
 [les_channel.jl](les_channel.jl) `fine dynamic none` runs the dynamic model and no model on
 64 × 48 × 64 cells, the cells halved along x and z, Δx⁺ = 17.5 and Δz⁺ = 8.7, with dt = 0.004:
 
 | model | U_b⁺ | | U_c⁺ | | τ_w | max \|ΔU⁺\| | max \|Δk⁺\| | k⁺ peak | at y⁺ |
 |---|---|---|---|---|---|---|---|---|---|
-| none | 15.504 | −1.1% | 17.998 | −1.7% | 1.000 | 1.7% | 3.1% | 4.03 | 15.6 |
-| `DynamicSmagorinsky(average = (:x, :z))` | 16.843 | +7.4% | 19.381 | +5.9% | 1.001 | 9.8% | 20% | 4.88 | 15.6 |
+| none | 15.502 | −1.1% | 18.020 | −1.5% | 1.000 | 1.6% | 2.9% | 4.03 | 15.6 |
+| `DynamicSmagorinsky(average = (:x, :z))` | 16.818 | +7.3% | 19.353 | +5.7% | 0.999 | 9.5% | 19% | 4.85 | 15.6 |
 | DNS | 15.679 | | 18.301 | | 1 | | | 4.105 | 15.3 |
 
 - Halving the cells along x and z cuts the errors without a model three- to fivefold, U_b's from
-  4.3% to 1.1% below the DNS's and the peak of k⁺'s from 9% above to 1.9% below, and with the
-  dynamic model by a third to a half, U_b's from 11.3% to 7.4% above and the peak's from 34% to 19%
+  3.8% to 1.1% below the DNS's and the peak of k⁺'s from 10% above to 1.9% below, and with the
+  dynamic model by a third to a half, U_b's from 11.7% to 7.3% above and the peak's from 36% to 18%
   above. On both grids the dynamic model errs more than no model.
-- With the dynamic model U_b was still falling over t = 50 to 100, its mean there 1.3% above that
-  over t = 100 to 200, which is 7.0% above the DNS's; without a model its means over the three
-  windows of 50 δ/u_τ agree to 0.3%.
+- With the dynamic model U_b's mean over t = 50 to 100 is 0.4% above that over t = 100 to 200,
+  which is 7.1% above the DNS's; without a model its means over the three windows of 50 δ/u_τ agree
+  to 0.4%.

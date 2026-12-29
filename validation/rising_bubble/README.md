@@ -95,11 +95,11 @@ of mass 0.08% above), at times within 0.03 of TP2D's.
 | N = 128 (619 steps) | 0.5104 | 3.000 | 0.2474 | 0.751 | 0.2128 | 1.502 | 1.0906 |
 | N = 256 (1749 steps) | 0.4998 | 3.000 | 0.2493 | 0.741 | 0.2200 | 1.851 | 1.1042 |
 | VOF, N = 64 (219 steps) | 0.5197 | 2.986 | 0.2500 | 0.726 | 0.2397 | 1.959 | 1.1414 |
-| VOF, N = 128 (619 steps) | 0.5736 | 3.000 | 0.2508 | 0.722 | 0.2412 | 2.040 | 1.1426 |
-| VOF, N = 256 (1749 steps) | 0.5937 | 2.921 | 0.2506 | 0.731 | 0.2409 | 2.031 | 1.1413 |
-| LS, N = 64 (219 steps) | 0.4194 | 2.904 | 0.2352 | 0.616 | 0.1936 | 1.767 | 1.0457 |
+| VOF, N = 128 (619 steps) | 0.5631 | 2.990 | 0.2508 | 0.722 | 0.2412 | 2.040 | 1.1424 |
+| VOF, N = 256 (1749 steps) | 0.5873 | 2.991 | 0.2506 | 0.731 | 0.2409 | 2.031 | 1.1412 |
+| LS, N = 64 (219 steps) | 0.4236 | 2.904 | 0.2352 | 0.616 | 0.1936 | 1.767 | 1.0457 |
 | LS, N = 128 (619 steps) | 0.4969 | 3.000 | 0.2443 | 0.674 | 0.2326 | 1.924 | 1.1145 |
-| LS, N = 256 (1749 steps) | 0.6046 | 2.281 | 0.2497 | 0.710 | 0.2373 | 1.942 | 1.1361 |
+| LS, N = 256 (1749 steps) | 0.6080 | 2.281 | 0.2497 | 0.710 | 0.2373 | 1.942 | 1.1361 |
 
 and over t ≤ 2, as Aland & Voigt compare them, the circularity at t = 2, the peak rise velocity and
 its time, and the centre of mass's height at t = 2:
@@ -134,8 +134,9 @@ With a volume fraction the bubble keeps near TP2D's to t = 3 on every grid. Its 
 0.2500, 0.2508 and 0.2506 on 64, 128 and 256 cells, 0.7% below TP2D's on 256 cells at a time within
 0.002; the second peak appears on every grid, 0.2409 at t = 2.03 on 256 cells against TP2D's
 0.2434 at 2.07; and its centre of mass at t = 3 is 0.29% to 0.40% above TP2D's. Its least
-circularity, 0.520, 0.574 and 0.594, comes within 0.007 of TP2D's 0.587, the highest of the
-groups'. Up to t = 2 its centre of mass is within 0.0031 of TP2D's, and its circularity at t = 2 is
+circularity, 0.520, 0.563 and 0.587, nears TP2D's 0.587, the highest of the groups', but it is not
+settled: it comes near t = 3, as the bubble breaks up, where rounding matters, and on 256 cells it
+came out as 0.587, 0.594 and 0.610 in three runs. Up to t = 2 its centre of mass is within 0.0031 of TP2D's, and its circularity at t = 2 is
 0.020 and 0.017 above TP2D's on 128 and 256 cells, above the groups' and Aland & Voigt's. Settling
 every projection is what this costs: on 128 × 256 cells the run takes 101 s, against 8 s with the
 pressure extrapolated (which leaves the bubble rising too fast,
@@ -149,7 +150,7 @@ The second peak appears on every grid, 0.1936, 0.2326 and 0.2373 on 64, 128 and 
 at t = 1.94 against TP2D's 0.2434 at 2.07, and the centre of mass at t = 3, 1.1361 on 256 cells, is
 0.17% below TP2D's, within the groups' spread. At t = 2 on 256 cells its circularity, 0.6731, lies
 between Aland & Voigt's 0.6722 and the groups' 0.6744 to 0.6913, and its centre of mass, 0.9182, is
-0.0017 above TP2D's, the groups' highest. Its least circularity, 0.6046, comes at t = 2.28 and lies
+0.0017 above TP2D's, the groups' highest. Its least circularity, 0.6080, comes at t = 2.28 and lies
 above the groups'. The first peak follows the profile's width rather than the grid: with the
 profile half as wide (width = 0.5, ε = h/2) it is 0.2434 at t = 0.671 on 64 cells and 0.2495 at
 0.712 on 128, near the default's on 128 and 256 cells.
