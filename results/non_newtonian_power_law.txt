@@ -1,0 +1,57 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+Re = 100, n = 0.50, N = 64: 2219 steps to t = 45.0 in 5 s, max divergence 7.1e-15
+Re = 100, n = 0.50, N = 128: 4226 steps to t = 42.9 in 44 s, max divergence 1.4e-14
+Re = 100, n = 0.50, N = 256: 8248 steps to t = 41.9 in 353 s, max divergence 5.7e-14
+        N = 64   N = 128   N = 256   extrap.  order  Neofytou Li et al.
+ψ     -0.06347  -0.06502  -0.06557  -0.06576   1.47         –   -0.0648
+x      0.72096   0.71666   0.71551   0.71513   1.91    0.7166    0.7168
+y      0.78858   0.78260   0.78045   0.77973   1.47    0.7804    0.7826
+
+Re = 100, n = 0.75, N = 64: 1702 steps to t = 34.5 in 4 s, max divergence 7.1e-15
+Re = 100, n = 0.75, N = 128: 3406 steps to t = 34.6 in 34 s, max divergence 2.8e-14
+Re = 100, n = 0.75, N = 256: 6814 steps to t = 34.6 in 289 s, max divergence 2.8e-14
+        N = 64   N = 128   N = 256   extrap.  order  Neofytou Li et al.
+ψ     -0.08848  -0.08914  -0.08931  -0.08936   1.97         –         –
+x      0.65626   0.65543   0.65527   0.65521   2.29    0.6577    0.6576
+y      0.74868   0.74714   0.74673   0.74659   1.90    0.7478    0.7498
+
+Re = 100, n = 1.00, N = 64: 1295 steps to t = 26.3 in 2 s, max divergence 7.1e-15
+Re = 100, n = 1.00, N = 128: 2588 steps to t = 26.3 in 17 s, max divergence 1.4e-14
+Re = 100, n = 1.00, N = 256: 5175 steps to t = 26.3 in 140 s, max divergence 2.8e-14
+        N = 64   N = 128   N = 256   extrap.  order  Neofytou Li et al.
+ψ     -0.10321  -0.10345  -0.10350  -0.10352   2.05         –   -0.1023
+x      0.61601   0.61581   0.61576   0.61574   1.77    0.6123    0.6166
+y      0.73758   0.73738   0.73732   0.73730   1.81    0.7359    0.7379
+
+Re = 100, n = 1.50, N = 64: 753 steps to t = 15.3 in 2 s, max divergence 7.1e-15
+Re = 100, n = 1.50, N = 128: 1504 steps to t = 15.3 in 16 s, max divergence 1.4e-14
+Re = 100, n = 1.50, N = 256: 3007 steps to t = 15.3 in 128 s, max divergence 2.8e-14
+        N = 64   N = 128   N = 256   extrap.  order  Neofytou Li et al.
+ψ     -0.11721  -0.11722  -0.11723  -0.11723   0.89         –   -0.1152
+x      0.56111   0.56106   0.56104   0.56103   0.68    0.5647    0.5628
+y      0.72922   0.72936   0.72940   0.72941   2.07    0.7240    0.7282
+
+Re = 500, n = 0.50, N = 64: 5956 steps to t = 120.9 in 15 s, max divergence 7.1e-15
+Re = 500, n = 0.50, N = 128: 8496 steps to t = 86.2 in 88 s, max divergence 1.4e-14
+Re = 500, n = 0.50, N = 256: 23650 steps to t = 120.0 in 1002 s, max divergence 2.8e-14
+        N = 64   N = 128   N = 256   extrap.  order  Neofytou Li et al.
+ψ     -0.05567  -0.06011  -0.06243  -0.06321   0.93         –   -0.0611
+x      0.59339   0.58175   0.57710   0.57555   1.32    0.5731    0.5793
+y      0.55750   0.54935   0.54642   0.54544   1.47    0.5490    0.5497
+
+Re = 500, n = 1.00, N = 64: 3410 steps to t = 69.2 in 5 s, max divergence 7.1e-15
+Re = 500, n = 1.00, N = 128: 6730 steps to t = 68.3 in 43 s, max divergence 1.4e-14
+Re = 500, n = 1.00, N = 256: 13390 steps to t = 67.9 in 358 s, max divergence 2.8e-14
+        N = 64   N = 128   N = 256   extrap.  order  Neofytou Li et al.
+ψ     -0.11286  -0.11478  -0.11526  -0.11542   1.98         –         –
+x      0.54754   0.54630   0.54600   0.54590   2.03    0.5494    0.5467
+y      0.59495   0.59410   0.59388   0.59381   1.97    0.5935    0.5947
+
+Re = 500, n = 1.50, N = 64: 2171 steps to t = 44.1 in 5 s, max divergence 7.1e-15
+Re = 500, n = 1.50, N = 128: 4349 steps to t = 44.1 in 45 s, max divergence 1.4e-14
+Re = 500, n = 1.50, N = 256: 8702 steps to t = 44.2 in 371 s, max divergence 5.7e-14
+        N = 64   N = 128   N = 256   extrap.  order  Neofytou Li et al.
+ψ     -0.13006  -0.13043  -0.13052  -0.13055   1.97         –   -0.1284
+x      0.54871   0.54836   0.54828   0.54825   2.12    0.5495    0.5495
+y      0.63755   0.63769   0.63770   0.63771   2.94    0.6380    0.6378
+

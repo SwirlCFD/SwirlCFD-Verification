@@ -1,0 +1,29 @@
+# SwirlCFD 0.9.0 (74afb6f), Julia 1.13.6, 2026-12-29
+
+single vortex, T = 8, 8N steps
+    N   error at the start   at the end   order   volume change   c in
+   32   9.484e-04            1.451e-01            3.9e-16       [0, 1]   (0.7 s)
+   64   2.141e-04            8.686e-02    0.74   -3.9e-16       [0, 1]   (0.4 s)
+  128   7.152e-05            1.905e-02    2.19   -9.8e-16       [0, 1]   (2.9 s)
+  256   1.624e-05            6.127e-03    1.64    1.6e-15       [0, 1]   (22.9 s)
+
+Zalesak's slotted disk, one turn in round(2πN) steps
+    N   error at the start   at the end   order   volume change   c in
+   50   5.625e-03            2.284e-02            5.9e-16       [0, 1]   (0.1 s)
+  100   3.750e-03            1.000e-02    1.19   -3.9e-16       [0, 1]   (0.2 s)
+  200   2.047e-03            6.666e-03    0.59   -1.8e-15       [0, 1]   (1.1 s)
+  400   6.719e-04            4.283e-03    0.64   -1.4e-15       [0, 1]   (8.5 s)
+
+single vortex, T = 8, 8N steps, a level set
+    N   error at the start   at the end   order   volume change   ψ in
+   32   1.047e-03            2.553e-01            2.8e-15       [3.65546e-07, 0.914592]   (0.6 s)
+   64   3.132e-04            1.473e-01    0.79    3.2e-15       [4.1176e-13, 0.999317]   (0.8 s)
+  128   9.049e-05            4.573e-02    1.69    6.0e-15       [1.73935e-24, 1]   (6.1 s)
+  256   2.262e-05            1.743e-02    1.39   -1.1e-14       [1.17315e-47, 1]   (48.5 s)
+
+Zalesak's slotted disk, one turn in round(2πN) steps, a level set
+    N   error at the start   at the end   order   volume change   ψ in
+   50   7.500e-03            3.008e-02            1.3e-15       [1.27412e-18, 0.997384]   (0.1 s)
+  100   2.500e-03            2.598e-02    0.21    9.4e-15       [8.67672e-36, 0.997388]   (0.9 s)
+  200   1.250e-03            1.127e-02    1.21   -4.9e-15       [1.59954e-70, 0.999998]   (7.3 s)
+  400   6.250e-04            6.250e-03    0.85    1.4e-14       [1.68752e-140, 1]   (60.3 s)

@@ -1,0 +1,42 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+
+MAC2, the buoyant manufactured solution for the k-ε model (RK3-CN at its default step, t = 0.5), N = (16, 32, 64, 128)
+velocity     error (0.005621, 0.001379, 0.0003412, 8.486e-5)  order [2.03, 2.01, 2.01]
+pressure     error (0.002933, 0.0007511, 0.0001903, 4.784e-5)  order [1.97, 1.98, 1.99]
+k            error (0.003103, 0.0008104, 0.000206, 4.843e-5)  order [1.94, 1.98, 2.09]
+ε            error (0.003888, 0.001025, 0.0002181, 4.998e-5)  order [1.92, 2.23, 2.13]
+c            error (0.02522, 0.006421, 0.001607, 0.0004018)  order [1.97, 2.0, 2.0]
+
+MAC2, the buoyant manufactured solution for Launder–Sharma (RK3-CN at its default step, t = 0.5), N = (16, 32, 64, 128)
+velocity     error (0.006613, 0.001677, 0.0004188, 0.0001048)  order [1.98, 2.0, 2.0]
+pressure     error (0.003997, 0.001038, 0.0002653, 6.689e-5)  order [1.94, 1.97, 1.99]
+k            error (0.002137, 0.0005706, 0.0001477, 3.632e-5)  order [1.91, 1.95, 2.02]
+ε            error (0.002701, 0.0006147, 0.0001568, 4.136e-5)  order [2.14, 1.97, 1.92]
+c            error (0.02995, 0.007569, 0.001885, 0.0004712)  order [1.98, 2.01, 2.0]
+
+MAC2, the buoyant manufactured solution for Chien (RK3-CN at its default step, t = 0.5), N = (16, 32, 64, 128)
+velocity     error (0.006618, 0.001672, 0.0004177, 0.0001045)  order [1.98, 2.0, 2.0]
+pressure     error (0.004019, 0.001037, 0.0002644, 6.666e-5)  order [1.95, 1.97, 1.99]
+k            error (0.002171, 0.0005789, 0.0001504, 3.732e-5)  order [1.91, 1.94, 2.01]
+ε            error (0.00227, 0.0006089, 0.0001538, 4.051e-5)  order [1.9, 1.99, 1.92]
+c            error (0.02996, 0.007575, 0.001886, 0.0004713)  order [1.98, 2.01, 2.0]
+
+MAC2, the buoyant manufactured solution for Wilcox's k-ω (RK3-CN at its default step, t = 0.5), N = (16, 32, 64, 128)
+velocity     error (0.0053, 0.001318, 0.0003284, 8.187e-5)  order [2.01, 2.0, 2.0]
+pressure     error (0.002919, 0.000781, 0.0001979, 4.987e-5)  order [1.9, 1.98, 1.99]
+k            error (0.002949, 0.0007407, 0.000184, 4.221e-5)  order [1.99, 2.01, 2.12]
+ω            error (0.2271, 0.06155, 0.01443, 0.003034)  order [1.88, 2.09, 2.25]
+c            error (0.02511, 0.006328, 0.001581, 0.0003952)  order [1.99, 2.0, 2.0]
+
+MAC2, the buoyant manufactured solution for SST (RK3-CN at its default step, t = 0.5), N = (16, 32, 64, 128)
+velocity     error (0.005295, 0.001317, 0.0003282, 8.182e-5)  order [2.01, 2.0, 2.0]
+pressure     error (0.002921, 0.0007807, 0.000198, 4.991e-5)  order [1.9, 1.98, 1.99]
+k            error (0.002951, 0.0007425, 0.0001824, 4.071e-5)  order [1.99, 2.03, 2.16]
+ω            error (0.226, 0.06116, 0.01431, 0.003001)  order [1.89, 2.1, 2.25]
+c            error (0.02511, 0.006328, 0.001581, 0.0003951)  order [1.99, 2.0, 2.0]
+
+MAC2, the buoyant manufactured solution for Spalart–Allmaras (RK3-CN at its default step, t = 0.5), N = (16, 32, 64, 128)
+velocity     error (0.006574, 0.001637, 0.0004087, 0.0001021)  order [2.01, 2.0, 2.0]
+pressure     error (0.003909, 0.001014, 0.0002568, 6.47e-5)  order [1.95, 1.98, 1.99]
+ν̃            error (0.0002339, 5.612e-5, 1.115e-5, 2.16e-6)  order [2.06, 2.33, 2.37]
+c            error (0.02856, 0.007258, 0.001813, 0.0004532)  order [1.98, 2.0, 2.0]

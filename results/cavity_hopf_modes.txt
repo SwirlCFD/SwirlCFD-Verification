@@ -1,0 +1,15 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+The steady flow on 256 × 256 cells
+  Re = 1000.0   25 iterations,  1431 steps, residual 6.0e-07 (11 s)
+  Re = 2500.0    8 iterations,  1087 steps, residual 7.2e-05 (24 s)
+  Re = 5000.0    8 iterations,  2470 steps, residual 1.6e-06 (84 s)
+  Re = 6500.0    7 iterations,  2563 steps, residual 9.2e-06 (157 s)
+
+The least stable oscillating mode
+  Re                σ        ω   residual
+  8000.0    -0.007040   2.7576    1.7e-10 (665 s)
+  8150.0    -0.002379   2.7529    1.3e-10 (1158 s)
+  8226.6    +0.000034   2.7505    1.1e-10 (1699 s)
+  8225.5    -0.000000   2.7505    1.1e-10 (2198 s)
+
+  Re_c = 8225.5  ω_c = 2.7505

@@ -1,0 +1,17 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+level     cells     y⁺    Re_θ   C_f(-4)   Re_H       x_r    Δx_r    x/H=-4   x/H=1   x/H=4   x/H=6  x/H=10   time
+    0  134×30     70.0    4948  3.02e-03  36016     4.873  -22.2%     0.043   0.137   0.112   0.038   0.060    32 s
+    1  266×60     34.8    4997  2.99e-03  36041     5.271  -15.8%     0.040   0.095   0.076   0.057   0.059   206 s
+    2  528×120    17.4    4956  2.98e-03  36032     5.418  -13.5%     0.038   0.104   0.072   0.065   0.057  1833 s
+measured: x_r = 6.26 ± 0.10, C_f(-4) = 2.88e-03
+
+Level 2: the peak of -u'v'/U_ref² across the shear layer (at y/H)
+x/H =  1.0: 0.00616 (0.99), measured 0.00705 (0.90), -13%
+x/H =  4.0: 0.01284 (0.66), measured 0.01202 (0.40), +7%
+x/H =  6.0: 0.01075 (0.61), measured 0.00824 (0.50), +30%
+x/H = 10.0: 0.00569 (0.69), measured 0.00461 (0.60), +24%
+C_f behind the step: least -1.14e-03 at x/H = 3.16, measured -1.02e-03 at 3.80
+C_f at x/H = 10.0: 1.74e-03, measured 1.32e-03 (between the points either side)
+C_f at x/H = 20.0: 2.20e-03, measured 2.01e-03 (between the points either side)
+C_f at x/H = 30.0: 2.25e-03, measured 2.08e-03 (between the points either side)
+plot: /home/runner/work/SwirlCFD-Verification/SwirlCFD-Verification/output/turbulent_backward_step.png

@@ -1,0 +1,23 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+
+curvature of circles, Popinet's three columns: largest |κR - 1| by path, and the cells taking it
+R =  2 cells:  heights   308 (0.144)  fit   725 (0.295)  midpoints    58 (0.176)  zero   502 (1)
+R =  3 cells:  heights  1433 (0.0794)  fit   454 (0.0919)  midpoints    31 (0.0569)  zero   476 (1)
+R =  4 cells:  heights  2621 (0.0613)  fit   200 (0.0603)  midpoints    66 (0.018)  zero   307 (1)
+R =  5 cells:  heights  3734 (0.049)  fit    35 (0.0376)  midpoints    67 (0.0117)  zero   163 (1)
+R =  6 cells:  heights  4722 (0.0429)  fit     0 (0)  midpoints    17 (0.0205)  zero    58 (1)
+R =  8 cells:  heights  6397 (0.0185)  fit     0 (0)  midpoints     0 (0)  zero     0 (0)
+R = 10 cells:  heights  7999 (0.00997)  fit     0 (0)  midpoints     0 (0)  zero     0 (0)
+R = 20 cells:  heights 15998 (0.00206)  fit     0 (0)  midpoints     0 (0)  zero     0 (0)
+R = 40 cells:  heights 32000 (0.000487)  fit     0 (0)  midpoints     0 (0)  zero     0 (0)
+
+curvature of circles, columns widening to five: largest |κR - 1| by path, and the cells taking it
+R =  2 cells:  heights   308 (0.144)  fit  1285 (0.629)  midpoints     0 (0)  zero     0 (0)
+R =  3 cells:  heights  1433 (0.0794)  fit   961 (0.146)  midpoints     0 (0)  zero     0 (0)
+R =  4 cells:  heights  2621 (0.0613)  fit   573 (0.0779)  midpoints     0 (0)  zero     0 (0)
+R =  5 cells:  heights  3734 (0.049)  fit   265 (0.0423)  midpoints     0 (0)  zero     0 (0)
+R =  6 cells:  heights  4722 (0.0429)  fit    75 (0.0207)  midpoints     0 (0)  zero     0 (0)
+R =  8 cells:  heights  6397 (0.0185)  fit     0 (0)  midpoints     0 (0)  zero     0 (0)
+R = 10 cells:  heights  7999 (0.00997)  fit     0 (0)  midpoints     0 (0)  zero     0 (0)
+R = 20 cells:  heights 15998 (0.00206)  fit     0 (0)  midpoints     0 (0)  zero     0 (0)
+R = 40 cells:  heights 32000 (0.000487)  fit     0 (0)  midpoints     0 (0)  zero     0 (0)

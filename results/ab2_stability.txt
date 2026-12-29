@@ -1,0 +1,29 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+MAC2 Central     N = 32   Re = 30     limit 3.66e-03  stable up to 1.00 of it
+MAC2 Central     N = 32   Re = 100    limit 1.22e-02  stable up to 1.00 of it
+MAC2 Central     N = 32   Re = 300    limit 1.18e-02  stable up to 3.00 of it
+MAC2 Central     N = 32   Re = 1000   limit 7.87e-03  stable up to 4.00 of it
+MAC2 Central     N = 64   Re = 100    limit 3.05e-03  stable up to 1.00 of it
+MAC2 Central     N = 64   Re = 300    limit 7.41e-03  stable up to 1.20 of it
+MAC2 Central     N = 64   Re = 1000   limit 4.96e-03  stable up to 3.00 of it
+MAC2 VanLeer     N = 32   Re = 30     limit 2.62e-03  stable up to 1.20 of it
+MAC2 VanLeer     N = 32   Re = 100    limit 7.14e-03  stable up to 1.20 of it
+MAC2 VanLeer     N = 32   Re = 300    limit 6.44e-03  stable up to 2.50 of it
+MAC2 VanLeer     N = 32   Re = 1000   limit 7.34e-03  stable up to 3.00 of it
+MAC2 VanLeer     N = 32   Re = 10000  limit 7.76e-03  stable up to 4.00 of it
+MAC2 VanLeer     N = 64   Re = 100    limit 2.18e-03  stable up to 1.00 of it
+MAC2 VanLeer     N = 64   Re = 1000   limit 3.46e-03  stable up to 2.50 of it
+MAC2 Minmod      N = 32   Re = 100    limit 7.14e-03  stable up to 1.00 of it
+MAC2 Minmod      N = 32   Re = 1000   limit 7.34e-03  stable up to 3.00 of it
+MAC2 Minmod      N = 32   Re = 10000  limit 7.76e-03  stable up to 4.00 of it
+MAC2 Superbee    N = 32   Re = 100    limit 7.14e-03  stable up to 1.00 of it
+MAC2 Superbee    N = 32   Re = 1000   limit 7.34e-03  stable up to 2.50 of it
+MAC2 Blend       N = 32   Re = 100    limit 7.14e-03  stable up to 1.40 of it
+MAC2 Blend       N = 32   Re = 1000   limit 7.34e-03  stable up to 4.00 of it
+MAC2 Blend       N = 32   Re = 10000  limit 3.66e-03  stable up to 4.00 of it
+MAC2 Blend       N = 32   Re = 100    limit 7.14e-03  stable up to 1.20 of it
+MAC2 Blend       N = 32   Re = 1000   limit 7.34e-03  stable up to 4.00 of it
+MAC4             N = 32   Re = 100    limit 7.32e-03  stable up to 1.20 of it
+MAC4             N = 32   Re = 1000   limit 4.72e-03  stable up to 4.00 of it
+MAC2 in 3D       N = 16   Re = 100    limit 1.80e-02  stable up to 1.70 of it
+MAC2 in 3D       N = 16   Re = 1000   limit 8.33e-03  stable up to 4.00 of it

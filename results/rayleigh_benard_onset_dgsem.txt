@@ -1,0 +1,11 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+DGSEM: growth rates (free-fall units) of the critical mode, one wavelength 2π/3.117 long, and the critical Ra
+                              Ra = 1600    Ra = 1700    Ra = 1800       Ra_c      error
+2 × 1 elements, p = 4         -0.032873    -0.012629     0.005936   1767.104     59.342
+2 × 1 elements, p = 5         -0.021674    -0.001450     0.017087   1707.520     -0.242
+2 × 1 elements, p = 6         -0.021718    -0.001494     0.017041   1707.754     -0.008
+2 × 1 elements, p = 7         -0.021718    -0.001496     0.017038   1707.763      0.001
+2 × 1 elements, p = 8         -0.021718    -0.001496     0.017038   1707.762     -0.000
+4 × 2 elements, p = 4         -0.021729    -0.001506     0.017028   1707.816      0.054
+4 × 2 elements, p = 6         -0.021718    -0.001496     0.017038   1707.762     -0.000
+linear theory                                                       1707.762

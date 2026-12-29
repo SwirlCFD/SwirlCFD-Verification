@@ -1,0 +1,8 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+scheme  Re      K   p   stable up to (x default dt)
+Euler   100     8   3   1.7
+AB2     100     8   3   1.7
+RK3     100     8   3   1.7
+RK3     100     16  3   1.7
+RK3CN   1000    8   3   1.4
+RK3CN   1000    16  3   1.4

@@ -1,0 +1,31 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+
+mixing layer: spreading rate on n nodes over η = (-0.5, 0.3) (measured 0.115 ± 10%)
+model               n = 801      1601      3201      6401   3201 → 6401  TM 110446
+k-ε                0.098312  0.098311  0.098311  0.098311      -1.3e-07   0.098594
+k-ω                0.066827  0.066676  0.066590  0.066541      -4.9e-05           
+SST                0.099306  0.099239  0.099195  0.099179      -1.6e-05   0.100237
+Spalart–Allmaras   0.108585  0.108584  0.108585  0.108585      +1.8e-07   0.108637
+
+plane jet: spreading rate on n nodes over η = (0.0, 0.8) (measured 0.100 to 0.110)
+model               n = 801      1601      3201      6401   3201 → 6401  TM 110446
+k-ε                0.107998  0.108001  0.108001  0.108001      +1.4e-07      0.108
+k-ω                0.098053  0.098072  0.098081  0.098085      +4.3e-06           
+SST                0.110378  0.110370  0.110363  0.110361      -1.7e-06      0.112
+Spalart–Allmaras   0.143570  0.143572  0.143573  0.143573      +2.5e-07      0.143
+
+mixing layer: spreading rate against the free streams' N∞ (n = 3201)
+model                 1e-10     1e-08     1e-06     1e-05     1e-04     1e-03
+k-ε                  0.0983    0.0983    0.0983    0.0983    0.0983    0.0983
+k-ω                  0.0664    0.0666    0.0810    0.0940    0.0960    0.0962
+SST                  0.0992    0.0992    0.0992    0.0992    0.0992    0.0992
+Spalart–Allmaras     0.1086    0.1086    0.1086    0.1086    0.1088    0.1172
+
+plane jet: spreading rate against the free streams' N∞ (n = 3201)
+model                 1e-10     1e-08     1e-06     1e-05     1e-04     1e-03
+k-ε                  0.1080    0.1080    0.1080    0.1080    0.1080    0.1080
+k-ω                  0.0980    0.0981    0.1026    0.1064    0.1071    0.1072
+SST                  0.1104    0.1104    0.1104    0.1104    0.1104    0.1104
+Spalart–Allmaras     0.1436    0.1436    0.1436    0.1436    0.1437    0.1471
+
+plot: /home/runner/work/SwirlCFD-Verification/SwirlCFD-Verification/output/free_shear_flows.png

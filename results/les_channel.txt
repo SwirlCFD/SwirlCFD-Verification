@@ -1,0 +1,11 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+Re_τ = 178.12 on 32 x 48 x 32 cells, statistics over t = 50.0 to 200.0 δ/u_τ
+  model             U_b⁺               U_c⁺               τ_w  max|ΔU⁺|  max|Δk⁺|  k⁺ max   at y⁺ wall time
+  none           15.0796   -3.82%   17.4356   -4.73%   1.0001     4.69%    19.12%   4.503    12.4    553.8 s
+  smagorinsky    14.7036   -6.22%   17.4601   -4.59%   0.6394    37.32%    47.58%   3.603    28.7   1508.3 s
+  wale           16.9876   +8.35%   19.5186   +6.65%   1.0002    10.73%    30.27%   5.372    15.6   3084.7 s
+  vreman         17.1270   +9.24%   19.6899   +7.59%   0.9964    11.69%    26.50%   5.148    15.6   1552.1 s
+  dynamic        17.5146  +11.71%   20.0859   +9.75%   1.0002    14.53%    37.23%   5.602    15.6   3029.8 s
+  DNS            15.6787            18.3010                 1                       4.105    15.3
+
+Profiles and time series: output/les_channel_<model>.csv and _series.csv; plot: output/les_channel.png

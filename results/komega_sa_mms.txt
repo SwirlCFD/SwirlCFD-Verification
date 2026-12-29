@@ -1,0 +1,18 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+
+MAC2, the manufactured solution for Wilcox's k-ω (RK3-CN at its default step, t = 0.5, k₀ = 3.06, ω₀ = 306.0), N = (16, 32, 64, 128)
+velocity     error (0.1286, 0.02932, 0.007481, 0.001873)  order [2.13, 1.97, 2.0]
+pressure     error (1.523, 0.3655, 0.09078, 0.02272)  order [2.06, 2.01, 2.0]
+k            error (0.05641, 0.0118, 0.002875, 0.0006507)  order [2.26, 2.04, 2.14]
+ω            error (5.345, 1.604, 0.3874, 0.08075)  order [1.74, 2.05, 2.26]
+
+MAC2, the manufactured solution for SST (RK3-CN at its default step, t = 0.5, k₀ = 3.06, ω₀ = 306.0), N = (16, 32, 64, 128)
+velocity     error (0.1283, 0.02931, 0.007474, 0.00187)  order [2.13, 1.97, 2.0]
+pressure     error (1.527, 0.3674, 0.0913, 0.02285)  order [2.06, 2.01, 2.0]
+k            error (0.04948, 0.01165, 0.002719, 0.0005894)  order [2.09, 2.1, 2.21]
+ω            error (4.879, 1.473, 0.3497, 0.07367)  order [1.73, 2.07, 2.25]
+
+MAC2, the manufactured solution for Spalart–Allmaras (RK3-CN at its default step, t = 0.5, ν̃₀ = 0.03), N = (16, 32, 64, 128)
+velocity     error (0.2757, 0.09163, 0.02358, 0.005883)  order [1.59, 1.96, 2.0]
+pressure     error (0.7454, 0.406, 0.1144, 0.02869)  order [0.88, 1.83, 2.0]
+ν̃            error (0.04229, 0.008349, 0.001921, 0.0004638)  order [2.34, 2.12, 2.05]

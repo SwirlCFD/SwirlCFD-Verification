@@ -1,0 +1,46 @@
+# SwirlCFD 0.9.0 (777d1be), Julia 1.13.6, 2026-12-29
+
+Centreline Linf error vs Botella & Peyret (1998), Re = 1000
+N     Linf(u)    order   Linf(v)    order
+64    0.0205     -       0.0285     -
+128   0.00525    1.97    0.00833    1.77
+256   0.00124    2.08    0.0021     1.99
+
+Centreline extrema, value @ location
+N     umin @ y            vmax @ x            vmin @ x
+64    -0.37337 @ 0.1797   0.36279 @ 0.1619    -0.50445 @ 0.9072   
+128   -0.3854 @ 0.1734    0.37389 @ 0.1585    -0.52155 @ 0.9085   
+256   -0.38791 @ 0.172    0.37629 @ 0.1579    -0.52582 @ 0.9091   
+ref   -0.38857 @ 0.1717   0.37694 @ 0.1578    -0.52708 @ 0.9092   
+
+Centreline Linf error vs Botella & Peyret (1998), Re = 1000 (mac4)
+N     Linf(u)    order   Linf(v)    order
+32    0.0163     -       0.044      -
+64    0.00289    2.5     0.00284    3.95
+128   0.000166   4.12    0.000207   3.78
+
+Centreline extrema, value @ location
+N     umin @ y            vmax @ x            vmin @ x
+32    -0.37501 @ 0.1783   0.36502 @ 0.1617    -0.50373 @ 0.9013   
+64    -0.38692 @ 0.1718   0.37524 @ 0.1584    -0.52505 @ 0.9088   
+128   -0.38845 @ 0.1717   0.3768 @ 0.1579     -0.52693 @ 0.909    
+ref   -0.38857 @ 0.1717   0.37694 @ 0.1578    -0.52708 @ 0.9092   
+
+Centreline Linf error vs Botella & Peyret (1998), Re = 1000 (dgsem)
+K     Linf(u)    order   Linf(v)    order
+8     0.0886     -       0.041      -
+16    0.005      4.15    0.00489    3.07
+
+Centreline extrema, value @ location
+K     umin @ y            vmax @ x            vmin @ x
+8     -0.37739 @ 0.1866   0.36483 @ 0.1622    -0.50389 @ 0.9047   
+16    -0.38637 @ 0.1724   0.37475 @ 0.1584    -0.52274 @ 0.9087   
+ref   -0.38857 @ 0.1717   0.37694 @ 0.1578    -0.52708 @ 0.9092   
+
+DGSEM, K = 8: centreline Linf error vs Botella & Peyret (1998), Re = 1000
+p     nodes  Linf(u)    Linf(v)
+4     40     0.0886     0.041
+5     48     0.03       0.0171
+6     56     0.00325    0.00464
+7     64     0.0025     0.0022
+8     72     0.00154    0.00163
