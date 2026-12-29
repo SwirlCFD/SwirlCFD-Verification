@@ -10,7 +10,7 @@ using SwirlCFD
 const SCFD = SwirlCFD
 show_orders(name, e, o) = println(rpad(name, 56), " error ", round.(e, sigdigits = 3), "  order ", round.(o, digits = 2))
 
-# From the exact solution at t = 0 to tend, with the steps of studies/viscosity_mms.jl: the default
+# From the exact solution at t = 0 to tend, with the steps of convergence/viscosity_mms.jl: the default
 # for the flows whose exact solutions are steady, tend/500 for those that change in time.
 flows(tend) = (("walls", ManufacturedSolution(generic = true), n -> (n, n), nothing),
                ("walls, 2 × 1 domain", ManufacturedSolution(generic = true, Lx = 2.0), n -> (2n, n), nothing),

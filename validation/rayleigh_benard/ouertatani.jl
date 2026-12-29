@@ -1,7 +1,7 @@
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 fmt(x, d, w = 10) = lpad(isnan(x) ? "–" : Printf.format(Printf.Format("%.$(d)f"), x), w)
 

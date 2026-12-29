@@ -1,15 +1,15 @@
 # The cubic lid-driven cavity at Re = 12 000 by large-eddy simulation, against the direct simulation
 # of Leriche & Gavrilakis (2000) and the large-eddy simulations of Bouffanais, Deville & Leriche
-# (2007): julia --project=examples examples/cubic_cavity/cubic_cavity.jl [N] [model] runs the cavity
+# (2007): julia --project=. validation/cubic_cavity/cubic_cavity.jl [N] [model] runs the cavity
 # on N³ cells (32 by default) clustered toward the walls with ClusteredSpacing(2.0), with the model
 # (dynamic, the dynamic Smagorinsky model, by default; wale, vreman, or none), by RK3-CN with
 # dt = 0.28/N L/U₀ from rest to t = 600 h/U₀, recording K every 10 steps. It prints the time
 # averages of K and κ over the last 400, 300 and 200 h/U₀ against the references', writes K's time
-# series to results/cubic_cavity_<model>_<N>.csv and plots it in results/cubic_cavity_<model>_<N>.png.
+# series to output/cubic_cavity_<model>_<N>.csv and plots it in output/cubic_cavity_<model>_<N>.png.
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 const MODELS = (dynamic = DynamicSmagorinsky(), wale = WALE(), vreman = Vreman(), none = nothing)
 const T_END, EVERY, BLOCK, BETA = 600.0, 10, 50.0, 2.0
 
@@ -41,7 +41,7 @@ function study(N = 32, name = :dynamic)
     p = plot(first.(e.series), last.(e.series); xlabel = "t U₀/h", ylabel = "K / (U₀² h³)", label = "$name, $(N)³")
     hline!(p, [REFERENCE.DNS.K]; label = "DNS ⟨K⟩", ls = :dash, color = :black)
     savefig(p, file * ".png")
-    println("Time series: results/cubic_cavity_$(name)_$N.csv; plot: results/cubic_cavity_$(name)_$N.png")
+    println("Time series: output/cubic_cavity_$(name)_$N.csv; plot: output/cubic_cavity_$(name)_$N.png")
     return (; e, r, wall)
 end
 

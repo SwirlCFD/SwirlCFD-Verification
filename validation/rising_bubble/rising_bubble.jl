@@ -1,15 +1,15 @@
-# The rising bubbles of Hysing et al. (2009): julia --project=examples examples/rising_bubble/rising_bubble.jl [Nmax]
+# The rising bubbles of Hysing et al. (2009): julia --project=. validation/rising_bubble/rising_bubble.jl [Nmax]
 # runs both cases on N × 2N cells for N = 64, 128, ... up to Nmax (256 by default), from rest to
 # t = 3, with a phase field, a volume fraction and a conservative level set, prints the benchmark's
 # quantities against those of the FEATFLOW groups' finest meshes, which it downloads into data/ on
 # its first run, and of Aland & Voigt's (2012) Model 3, for case 2 over t ≤ 2 too, and plots the
-# centre of mass, the rise velocity and the circularity against TP2D's in results/rising_bubble_1.png
+# centre of mass, the rise velocity and the circularity against TP2D's in output/rising_bubble_1.png
 # and _2.png.
 using SwirlCFD, Plots, Printf
 import Downloads
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 function download_data(dir = DATA)
     has_data(dir) && return

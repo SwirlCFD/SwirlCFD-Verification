@@ -1,0 +1,6 @@
+.DS_Store
+Manifest.toml
+/SwirlCFD/
+/output/
+/validation/turbulent_tall_cavity/data/
+/validation/rising_bubble/data/

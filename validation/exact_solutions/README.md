@@ -157,14 +157,14 @@ removed.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'          # once
-julia --project=examples examples/exact_solutions/convergence.jl    # MAC2, n = 16 to 128 (under two minutes), and the DGSEM (about three)
-julia --project=examples examples/exact_solutions/convergence.jl dgsem    # the DGSEM only (mac2 for MAC2 only)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'            # once
+julia --project=. validation/exact_solutions/convergence.jl    # MAC2, n = 16 to 128 (under two minutes), and the DGSEM (about three)
+julia --project=. validation/exact_solutions/convergence.jl dgsem    # the DGSEM only (mac2 for MAC2 only)
 ```
 
 The script prints the tables above, one per flow: MAC2's, then the periodic Taylor–Green vortex
 with AB2, and both Taylor–Green boxes and the flows with an inflow with van Leer, then the DGSEM's
-at p = 3 and 4. It writes MAC2's convergence plot to `results/exact_solutions.png`.
+at p = 3 and 4. It writes MAC2's convergence plot to `output/exact_solutions.png`.
 
 ## CI check
 

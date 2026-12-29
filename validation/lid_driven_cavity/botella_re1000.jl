@@ -1,7 +1,7 @@
 using SwirlCFD, Plots
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 # Botella & Peyret (1998), Comput. Fluids 27, 421-433: Chebyshev collocation with the corner
 # singularity subtracted, accurate to ~7 digits at Re = 1000. Ghia et al.'s Re = 1000 table is off

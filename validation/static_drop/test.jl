@@ -1,5 +1,5 @@
 # CI check of the static drop, run by test/runtests.jl. To run it alone, set the test environment
-# up as in the README's Tests section, then julia --project=test examples/static_drop/test.jl. The
+# up as in the README's Tests section, then julia --project=test validation/static_drop/test.jl. The
 # full study is static_drop.jl.
 using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))

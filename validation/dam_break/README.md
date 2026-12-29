@@ -97,7 +97,7 @@ With `DamBreak(level_set = true)` the water is fluid 1 of a conservative level s
 (`ConservativeLevelSet`, Olsson & Kreiss 2005): ψ = ½(1 + tanh(d/(2ε))) of the signed distance d
 from the column's free sides, with ε = h, carried in flux form and reinitialized after each
 half-step, the density linear in ψ and the viscosity harmonic, the surface tension σκ∇ψ
-([src/mac/level_set.jl](../../src/mac/level_set.jl)). The front and the column are h Σ ψ along the
+([src/mac/level_set.jl](https://github.com/Yuvraj2710/SwirlCFD/blob/master/src/mac/level_set.jl)). The front and the column are h Σ ψ along the
 same rows and columns of cells, in the same runs:
 
 | Z | T, M&M | 80 × 40 | 160 × 80 | 320 × 160 |
@@ -143,14 +143,14 @@ water's volume is kept to rounding error.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'    # once
-julia --project=examples examples/dam_break/dam_break.jl       # 80 × 40 to 320 × 160 (about 8 minutes)
-julia --project=examples examples/dam_break/dam_break.jl 80    # 80 × 40 and 160 × 80 (about 2 minutes)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'      # once
+julia --project=. validation/dam_break/dam_break.jl       # 80 × 40 to 320 × 160 (about 8 minutes)
+julia --project=. validation/dam_break/dam_break.jl 80    # 80 × 40 and 160 × 80 (about 2 minutes)
 ```
 
 dam_break.jl prints each grid's times and heights against Martin & Moyce's, with a volume fraction
 and with a level set, and plots the front and the residual column against Martin & Moyce's in
-`results/dam_break.png`, the level set's dashed.
+`output/dam_break.png`, the level set's dashed.
 
 ## CI check
 

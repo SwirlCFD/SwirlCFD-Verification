@@ -1,7 +1,7 @@
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 # The onset of convection: on N = 16 to Nmax cells across the layer, the growth rates either side
 # of onset and the Rayleigh number at which the critical mode neither grows nor decays, against

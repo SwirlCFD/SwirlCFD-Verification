@@ -1,6 +1,6 @@
 # CI check of the flows with exact solutions, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then
-# julia --project=test examples/exact_solutions/test.jl. The full study is convergence.jl.
+# julia --project=test validation/exact_solutions/test.jl. The full study is convergence.jl.
 using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 

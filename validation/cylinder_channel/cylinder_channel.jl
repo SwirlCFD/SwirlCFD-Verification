@@ -1,13 +1,13 @@
-# Schäfer & Turek's (1996) cylinder in a channel: julia --project=examples
-# examples/cylinder_channel/cylinder_channel.jl [nmax] runs the benchmark's three cases on D/h = 20,
+# Schäfer & Turek's (1996) cylinder in a channel: julia --project=.
+# validation/cylinder_channel/cylinder_channel.jl [nmax] runs the benchmark's three cases on D/h = 20,
 # 40, ... up to nmax (80 by default) cells across the cylinder by RK3-CN at its default step: case 1
 # to its steady state, case 2 to t = 12, measuring its last cycle, and case 3 over [0, 8]. It prints
 # the benchmark's quantities against FEATFLOW's reference values and plots case 3's C_D, C_L and Δp
-# in results/cylinder_channel.png.
+# in output/cylinder_channel.png.
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 pct(a, b) = 100 * (a / b - 1)
 
@@ -52,7 +52,7 @@ function study(nmax = 80)
     scatter!(p[2], [CASE3.t_cl], [CASE3.cl_max], label = "FEATFLOW's maximum", color = :black)
     scatter!(p[3], [8.0], [CASE3.dp8], label = "FEATFLOW's Δp(8)", color = :black)
     savefig(p, joinpath(OUT, "cylinder_channel.png"))
-    println("\nPlot: results/cylinder_channel.png")
+    println("\nPlot: output/cylinder_channel.png")
 end
 
 study(isempty(ARGS) ? 80 : parse(Int, ARGS[1]))

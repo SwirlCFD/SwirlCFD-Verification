@@ -105,12 +105,12 @@ the most.
 ## Running
 
 ```bash
-julia --project=examples examples/dipole_wall/dipole_wall.jl          # N up to 2048 (about 12 hours)
-julia --project=examples examples/dipole_wall/dipole_wall.jl 1024     # N up to 1024 (about an hour and a half)
-julia --project=examples examples/dipole_wall/dipole_wall.jl 512      # N up to 512 (about 10 minutes)
+julia --project=. validation/dipole_wall/dipole_wall.jl          # N up to 2048 (about 12 hours)
+julia --project=. validation/dipole_wall/dipole_wall.jl 1024     # N up to 1024 (about an hour and a half)
+julia --project=. validation/dipole_wall/dipole_wall.jl 512      # N up to 512 (about 10 minutes)
 ```
 
 The study prints the tables above and plots the enstrophy against time, with Clercx & Bruneau's
-maxima, in `results/dipole_wall.png`. The CI check, test.jl, tests the helpers on known series and
+maxima, in `output/dipole_wall.png`. The CI check, test.jl, tests the helpers on known series and
 the initial field's energy and enstrophy, and runs Re = 625 on 128 × 128 cells to t = 0.5, past the
 first maximum.

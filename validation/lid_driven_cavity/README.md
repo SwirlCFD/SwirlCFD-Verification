@@ -39,7 +39,7 @@ by its polynomials at the table's points):
 | DGSEM, K = 4, p = 6 | 4.70e-3 | 8.93e-3 |
 | DGSEM, K = 8, p = 6 | 5.02e-3 | 9.24e-3 |
 
-![Ghia Re=100 comparison](../../docs/assets/ghia_re100.png)
+![Ghia Re=100 comparison](../../figures/ghia_re100.png)
 
 From N = 32 on, the deviation no longer falls: it approaches about 5e-3 in u and 9e-3 in v, the
 accuracy of the table itself. MAC4's N = 64 and N = 128 solutions agree to 4e-5 at the table's
@@ -102,12 +102,12 @@ u_min = −0.38637 at y = 0.1724.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'           # once
-julia --project=examples examples/lid_driven_cavity/ghia_re100.jl       # Re = 100 against Ghia et al.
-julia --project=examples examples/lid_driven_cavity/botella_re1000.jl   # Re = 1000, MAC2, MAC4 and the DGSEM (about 14 min)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'             # once
+julia --project=. validation/lid_driven_cavity/ghia_re100.jl       # Re = 100 against Ghia et al.
+julia --project=. validation/lid_driven_cavity/botella_re1000.jl   # Re = 1000, MAC2, MAC4 and the DGSEM (about 14 min)
 ```
 
-Each script prints its tables and writes its figures to `results/`.
+Each script prints its tables and writes its figures to `output/`.
 
 ## CI check
 

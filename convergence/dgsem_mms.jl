@@ -91,7 +91,7 @@ function temporal()
 end
 
 # The generic flow at Re = 10 on Lx x Ly = 2 x 1 and 1 x 2 (above Re ≈ 17 it is no longer stable on
-# a 2:1 rectangle, studies/mms_stability.jl), with K square elements across the short side, or K x K
+# a 2:1 rectangle, convergence/mms_stability.jl), with K square elements across the short side, or K x K
 # elements of aspect ratio 2.
 function rectangles(; ps = (2, 3, 4), Ks = (4, 8, 16))
     println("\n4. Steady generic manufactured flow (Re = 10) on rectangles, RK3CN, by h: K = $Ks")

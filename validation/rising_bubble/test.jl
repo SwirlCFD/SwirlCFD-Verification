@@ -1,5 +1,5 @@
 # CI check of the rising bubbles, run by test/runtests.jl. To run it alone, set the test environment
-# up as in the README's Tests section, then julia --project=test examples/rising_bubble/test.jl. The
+# up as in the README's Tests section, then julia --project=test validation/rising_bubble/test.jl. The
 # full study is rising_bubble.jl, which downloads the benchmark's data; this check needs none.
 using Test
 include(joinpath(@__DIR__, "helpers.jl"))

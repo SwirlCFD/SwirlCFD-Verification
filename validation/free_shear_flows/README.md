@@ -125,7 +125,7 @@ The rates with the free streams' eddy viscosity N∞ from 10⁻¹⁰ to 10⁻³,
   TM's standard model of 1988 spans 0.068 to 0.143 and 0.092 to 0.132 over its own range of N∞,
   the jet's low end with large ω∞ too.
 
-`spreading.jl` plots the profiles on 3201 nodes in `results/free_shear_flows.png`: the velocity
+`spreading.jl` plots the profiles on 3201 nodes in `output/free_shear_flows.png`: the velocity
 across each flow with the measurements, the mixing layer's centred where U = ½ and Liepmann and
 Laufer's data displaced by the TM's 0.007, and the eddy viscosity. The models' velocity follows the
 measured shapes; k-ω's mixing layer is the narrowest and Spalart–Allmaras's jet the widest, as
@@ -134,12 +134,12 @@ their spreading rates say.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'             # once
-julia --project=examples examples/free_shear_flows/spreading.jl         # about 3 minutes
+julia --project=. -e 'using Pkg; Pkg.instantiate()'               # once
+julia --project=. validation/free_shear_flows/spreading.jl         # about 3 minutes
 ```
 
 The script prints the spreading rates on the four grids with their last change and the TM's, then
-their sensitivity to N∞, and plots the profiles in `results/free_shear_flows.png`.
+their sensitivity to N∞, and plots the profiles in `output/free_shear_flows.png`.
 
 ## CI check
 

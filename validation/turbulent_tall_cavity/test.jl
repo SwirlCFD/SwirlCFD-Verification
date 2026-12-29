@@ -1,6 +1,6 @@
 # CI check of Betts & Bokhari's tall cavity, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then
-# julia --project=test examples/turbulent_tall_cavity/test.jl. The full study is betts_bokhari.jl,
+# julia --project=test validation/turbulent_tall_cavity/test.jl. The full study is betts_bokhari.jl,
 # which downloads the measurements; this check needs none.
 using Test
 include(joinpath(@__DIR__, "helpers.jl"))

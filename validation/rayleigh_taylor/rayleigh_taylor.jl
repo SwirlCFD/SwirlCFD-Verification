@@ -1,15 +1,15 @@
-# The Rayleigh–Taylor instability: julia --project=examples examples/rayleigh_taylor/rayleigh_taylor.jl [Nmax]
+# The Rayleigh–Taylor instability: julia --project=. validation/rayleigh_taylor/rayleigh_taylor.jl [Nmax]
 # runs RayleighTaylor on N × 4N cells for N = 64, 128, ... up to Nmax (256 by default). First a small
 # wave, a₀ = 1e-3, nearly inviscid and without surface tension, from rest to t = 2: its growth rate
 # against the linear theory of the same diffuse profile and of a sharp interface, with the interface
 # ε = 0.02 wide on every grid and then ε = 2h. Then the instability of Atwood number 0.5, Re = 3000
 # and a₀ = 0.1 to t* = t√(Ag) = 3: the bubble's front and the spike's tip at t* = 1, 2 and 3. Plots
-# the small wave's amplitudes in results/rayleigh_taylor_growth.png and the finest grid's φ at t* = 3
-# in results/rayleigh_taylor.png.
+# the small wave's amplitudes in output/rayleigh_taylor_growth.png and the finest grid's φ at t* = 3
+# in output/rayleigh_taylor.png.
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 function study(Nmax = 256)
     mkpath(OUT)

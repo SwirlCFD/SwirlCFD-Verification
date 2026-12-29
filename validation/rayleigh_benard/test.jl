@@ -1,6 +1,6 @@
 # CI check of the layer and the box heated from below, run by test/runtests.jl. To run it alone,
 # set the test environment up as in the README's Tests section, then
-# julia --project=test examples/rayleigh_benard/test.jl. The full studies are onset.jl and
+# julia --project=test validation/rayleigh_benard/test.jl. The full studies are onset.jl and
 # ouertatani.jl.
 using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))

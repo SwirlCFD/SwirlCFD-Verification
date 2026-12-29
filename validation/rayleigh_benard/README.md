@@ -153,18 +153,18 @@ minutes at 10⁶.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'           # once
-julia --project=examples examples/rayleigh_benard/onset.jl            # N = 16 to 128 (about 15 minutes)
-julia --project=examples examples/rayleigh_benard/onset.jl 64         # N = 16 to 64 (about a minute)
-julia --project=examples examples/rayleigh_benard/ouertatani.jl       # the box at Ra = 10⁴, 10⁵ and 10⁶ (about an hour and a half)
-julia --project=examples examples/rayleigh_benard/ouertatani.jl 1e5   # one Ra
-julia --project=examples examples/rayleigh_benard/onset.jl dgsem      # the onset on the DGSEM (about 10 seconds)
-julia --project=examples examples/rayleigh_benard/ouertatani.jl dgsem # the box on the DGSEM, p = 4, 6 and 8 (about 12 minutes)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'             # once
+julia --project=. validation/rayleigh_benard/onset.jl            # N = 16 to 128 (about 15 minutes)
+julia --project=. validation/rayleigh_benard/onset.jl 64         # N = 16 to 64 (about a minute)
+julia --project=. validation/rayleigh_benard/ouertatani.jl       # the box at Ra = 10⁴, 10⁵ and 10⁶ (about an hour and a half)
+julia --project=. validation/rayleigh_benard/ouertatani.jl 1e5   # one Ra
+julia --project=. validation/rayleigh_benard/onset.jl dgsem      # the onset on the DGSEM (about 10 seconds)
+julia --project=. validation/rayleigh_benard/ouertatani.jl dgsem # the box on the DGSEM, p = 4, 6 and 8 (about 12 minutes)
 ```
 
 onset.jl prints the tables above and writes the error of the critical Ra against the grid to
-`results/rb_onset.png`; ouertatani.jl prints a table for each Ra and writes the isotherms and
-streamlines to `results/rb_box_ra1eN.png`. Given `dgsem`, onset.jl prints the DGSEM's table
+`output/rb_onset.png`; ouertatani.jl prints a table for each Ra and writes the isotherms and
+streamlines to `output/rb_box_ra1eN.png`. Given `dgsem`, onset.jl prints the DGSEM's table
 instead, and ouertatani.jl runs the DGSEM at p = 4, 6 and 8 for each Ra given after it (10⁴, 10⁵
 and 10⁶ by default) and prints a table for each against Ouertatani et al.'s, with the floor's heat
 less the ceiling's; neither writes a figure.

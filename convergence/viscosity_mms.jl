@@ -59,7 +59,7 @@ function viscosity_mms(; ns = (16, 32, 64, 128), tend = 0.25)
         show_orders("$(nameof(typeof(ts)))", r.e, r.order)
         show_orders("$(nameof(typeof(ts))), pressure", r.ep, r.order_p)
     end
-    # RK3CN shows its second order from 32 cells on (studies/mms.jl).
+    # RK3CN shows its second order from 32 cells on (convergence/mms.jl).
     r = mms_temporal_order(MAC2(32), RK3CN(); pb)
     show_orders("RK3CN, N = 32", r.e, r.order)
     show_orders("RK3CN, pressure, N = 32", r.ep, r.order_p)

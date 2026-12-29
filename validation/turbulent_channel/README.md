@@ -192,19 +192,19 @@ y/δ = 0.996, and over all the DNS's points the peaks of k⁺ are 0.2% higher at
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'           # once
-julia --project=examples examples/turbulent_channel/channel.jl       # wall functions (about a minute)
-julia --project=examples examples/turbulent_channel/low_re.jl        # the models that resolve the sublayer (about 10 minutes)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'             # once
+julia --project=. validation/turbulent_channel/channel.jl       # wall functions (about a minute)
+julia --project=. validation/turbulent_channel/low_re.jl        # the models that resolve the sublayer (about 10 minutes)
 ```
 
-channel.jl prints the wall functions' table and writes `results/turbulent_channel.png`: the profiles
+channel.jl prints the wall functions' table and writes `output/turbulent_channel.png`: the profiles
 at y⁺_p = 50 against the DNS and the log law. Re_τ = 5200 at y⁺_p = 30 takes over half of the total:
 the channel takes about 200 time units δ/u_τ to settle, 11,500 to 16,600 steps. The default step
 follows the cells' widths along the channel, whatever their number across, but the diffusion of k
 and ε is explicit, so on 172 cells across they take up to 64 substeps per step.
 
 low_re.jl prints the tables of the models that resolve the sublayer and writes
-`results/turbulent_channel_low_re.png`: the profiles of U⁺ and k⁺ on 256 cells against the DNS.
+`output/turbulent_channel_low_re.png`: the profiles of U⁺ and k⁺ on 256 cells against the DNS.
 Then it runs each model at Re_τ = 392 on 64 to 512 cells and prints the orders of convergence of
 U_b⁺. Launder and Sharma's model takes most of the time: on 256 cells it takes 17,000 to 20,000
 steps to settle, Chien's under 4,000, and the k-ω models and Spalart–Allmaras 2,700 to 3,400. The

@@ -1,5 +1,5 @@
 # CI check of the capillary wave, run by test/runtests.jl. To run it alone, set the test environment
-# up as in the README's Tests section, then julia --project=test examples/capillary_wave/test.jl.
+# up as in the README's Tests section, then julia --project=test validation/capillary_wave/test.jl.
 # The full study is capillary_wave.jl.
 using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))

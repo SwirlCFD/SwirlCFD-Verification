@@ -86,13 +86,13 @@ Newton's method to converge in 100 iterations, and the script allows 1000, about
 ## Running
 
 ```bash
-julia --project=examples examples/cavity_hopf/cavity_hopf.jl          # N = 256 and 512 (about 6 hours)
-julia --project=examples examples/cavity_hopf/cavity_hopf.jl 256      # N = 256 only (about 35 minutes)
-julia --project=examples examples/cavity_hopf/linear_stability.jl     # N = 256 from the eigenvalues (about two hours)
+julia --project=. validation/cavity_hopf/cavity_hopf.jl          # N = 256 and 512 (about 6 hours)
+julia --project=. validation/cavity_hopf/cavity_hopf.jl 256      # N = 256 only (about 35 minutes)
+julia --project=. validation/cavity_hopf/linear_stability.jl     # N = 256 from the eigenvalues (about two hours)
 ```
 
 The study prints the tables above and plots the maxima of ∂²u/∂t² at the first probe against time,
-on a logarithmic scale, in `results/cavity_hopf.png`. The CI check, test.jl, tests `oscillation` on
+on a logarithmic scale, in `output/cavity_hopf.png`. The CI check, test.jl, tests `oscillation` on
 known signals, runs the cavity at Re = 1000 on 32 × 32 cells, from rest and continued from its own
 state, computes the least stable oscillating mode at Re = 1000 on 24 × 24 cells, and tests the
 search for the critical Reynolds number on a known growth rate.

@@ -1,6 +1,6 @@
-# Helpers of the cavity's first Hopf bifurcation, shared by the two studies and the CI check test.jl:
+# Helpers of the cavity's first Hopf bifurcation, shared by the two studies and the quick check test.jl:
 # a run continued from another's state, the probes, the rate and frequency of a damped or growing
-# oscillation in a probe's signal, and the same from the flow's eigenvalues. They use examples/common.jl's bilinear and origin.
+# oscillation in a probe's signal, and the same from the flow's eigenvalues. They use validation/common.jl's bilinear and origin.
 using SwirlCFD
 const SCFD = SwirlCFD
 

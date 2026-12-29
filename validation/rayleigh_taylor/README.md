@@ -74,14 +74,14 @@ back from 0.672 to 0.468 between t* = 2.5 and 3; the van Leer limiter keeps φ w
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'        # once
-julia --project=examples examples/rayleigh_taylor/rayleigh_taylor.jl       # N = 64 to 256 (about 10 minutes)
-julia --project=examples examples/rayleigh_taylor/rayleigh_taylor.jl 128   # N = 64 and 128 (about 2 minutes)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'          # once
+julia --project=. validation/rayleigh_taylor/rayleigh_taylor.jl       # N = 64 to 256 (about 10 minutes)
+julia --project=. validation/rayleigh_taylor/rayleigh_taylor.jl 128   # N = 64 and 128 (about 2 minutes)
 ```
 
 rayleigh_taylor.jl prints the tables above and plots the small wave's amplitudes against
-cosh(nt) in `results/rayleigh_taylor_growth.png` and φ at t* = 3 on the finest grid in
-`results/rayleigh_taylor.png`.
+cosh(nt) in `output/rayleigh_taylor_growth.png` and φ at t* = 3 on the finest grid in
+`output/rayleigh_taylor.png`.
 
 ## CI check
 

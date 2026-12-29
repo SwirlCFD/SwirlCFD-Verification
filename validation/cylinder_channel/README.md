@@ -28,7 +28,7 @@ The benchmark's quantities:
 - the pressure difference Δp = p(0.15, 0.2) − p(0.25, 0.2) between the cylinder's front and back,
   each extrapolated along the grid line y = 0.2 by the parabola through the three nearest cells of
   the fluid, each the mean of the two rows on either side of the line (the cells inside the
-  cylinder's forcing points hold its own pressure: [src/mac/bodies.jl](../../src/mac/bodies.jl));
+  cylinder's forcing points hold its own pressure: [src/mac/bodies.jl](https://github.com/Yuvraj2710/SwirlCFD/blob/master/src/mac/bodies.jl));
 - in case 2, over its last cycle, from one minimum of C_L to the next, the extremes of C_D and C_L
   and the Strouhal number St = D f/Ū; in case 3, the maxima of C_D and C_L and when they occur, and
   Δp at t = 8.
@@ -58,7 +58,7 @@ in helpers.jl.
 The drag converges at close to second order (its error 1.39%, 0.47% and 0.12%, orders 1.55 and
 2.04). The lift, about 500 times smaller, is within 1.6% from D/h = 40 on. Δp converges more slowly
 and less regularly, as the pressure next to an immersed body converges at orders below 1 (on an
-exact flow around a cylinder, [studies/turning_cylinder.jl](../../studies/turning_cylinder.jl)).
+exact flow around a cylinder, [convergence/turning_cylinder.jl](../../convergence/turning_cylinder.jl)).
 
 **Case 2** (Re = 100, periodic), over the last cycle:
 
@@ -92,10 +92,10 @@ the lift's 0.0179 and 0.0053 late on D/h = 40 and 80.
 ## Running
 
 ```bash
-julia --project=examples examples/cylinder_channel/cylinder_channel.jl       # the three cases on D/h = 20, 40 and 80
-julia --project=examples examples/cylinder_channel/cylinder_channel.jl 40    # on D/h = 20 and 40 only
+julia --project=. validation/cylinder_channel/cylinder_channel.jl       # the three cases on D/h = 20, 40 and 80
+julia --project=. validation/cylinder_channel/cylinder_channel.jl 40    # on D/h = 20 and 40 only
 ```
 
 The study prints the quantities in the tables above, the step counts aside, and plots case 3's C_D,
-C_L and Δp against time, with FEATFLOW's maxima and Δp(8), in `results/cylinder_channel.png`. The CI check, test.jl, tests the
+C_L and Δp against time, with FEATFLOW's maxima and Δp(8), in `output/cylinder_channel.png`. The CI check, test.jl, tests the
 helpers on known fields and runs case 1 on D/h = 20.

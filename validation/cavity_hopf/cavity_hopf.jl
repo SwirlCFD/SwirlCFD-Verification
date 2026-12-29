@@ -1,17 +1,17 @@
-# The first Hopf bifurcation of the lid-driven square cavity: julia --project=examples
-# examples/cavity_hopf/cavity_hopf.jl [nmax] finds where MAC2's steady flow loses its stability on
+# The first Hopf bifurcation of the lid-driven square cavity: julia --project=.
+# validation/cavity_hopf/cavity_hopf.jl [nmax] finds where MAC2's steady flow loses its stability on
 # N × N cells, N = 256 and 512 (nmax = 256 for the first only). On each grid it runs RK3-CN at its
 # default step at two Reynolds numbers below the bifurcation, the first from the coarser grid's run
 # at it (the 128 × 128 cells' steady flow to start with) and the second from the first's end,
 # measures the rate σ at which the oscillation decays and its angular frequency ω at the probes over
 # each run's last third, and extends them linearly in Re to σ = 0: the critical Reynolds number and
 # the frequency there, against the literature's. It plots the oscillation's maxima at the first
-# probe in results/cavity_hopf.png.
+# probe in output/cavity_hopf.png.
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "..", "common.jl"))
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 const RUN = 600.0                                     # each run's length
 const PAIRS = Dict(256 => (8000, 8150), 512 => (8000, 8060))
 
@@ -54,7 +54,7 @@ function study(nmax = 512)
     println("  King et al. (2026): Re_c ≈ 8015, ω_c = 2.83; Auteri, Parolini & Quartapelle (2002): Re_c in [8017.6, 8018.8]")
     mkpath(OUT)
     savefig(p, joinpath(OUT, "cavity_hopf.png"))
-    println("\nPlot: results/cavity_hopf.png")
+    println("\nPlot: output/cavity_hopf.png")
 end
 
 study(isempty(ARGS) ? 512 : parse(Int, ARGS[1]))

@@ -9,7 +9,7 @@ const SCFD = SwirlCFD
 # RK3-CN to the steady state on N² cells: the largest errors of the velocity outside the cylinder and
 # of the pressure in the fluid's cells (those outside the fence that the forcing points close around
 # this cylinder, centred on a grid node, their mean taken out), and the torque from the forcing
-# points' forces. julia --project=studies studies/turning_cylinder.jl
+# points' forces. julia --project=. convergence/turning_cylinder.jl
 struct TurningCylinder <: Problem
     A::Float64
     R::Float64

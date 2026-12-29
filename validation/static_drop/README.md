@@ -70,7 +70,7 @@ again of density 1 or of densities 1 and 0.1, from the profile with RK3CN at its
 t = 2. The surface tension σκ∇ψ acts at the faces as the volume fraction's does, with κ from the
 profile inverted to the signed distance, ε ln(ψ/(1 − ψ)); the flow carries ψ, and after each
 half-step a reinitialization over half the largest distance that it moves the fluids keeps the
-profile ([src/mac/level_set.jl](../../src/mac/level_set.jl)).
+profile ([src/mac/level_set.jl](https://github.com/Yuvraj2710/SwirlCFD/blob/master/src/mac/level_set.jl)).
 
 | fluids | N | steps | Δp | \|Δp − σ/R\|/(σ/R) | order | max\|u\|, end | max\|u\|, run |
 |---|---|---|---|---|---|---|---|
@@ -83,7 +83,7 @@ profile ([src/mac/level_set.jl](../../src/mac/level_set.jl)).
 
 Δp converges at second order or faster, 6 to 15 times nearer σ/R than the volume fraction's: the
 curvature of the inverted profile is second order (around a circle 10 cells in radius κR is within
-0.0031 of 1, [test/test_level_set.jl](../../test/test_level_set.jl)). The currents, though, do not
+0.0031 of 1, [test/test_level_set.jl](https://github.com/Yuvraj2710/SwirlCFD/blob/master/test/test_level_set.jl)). The currents, though, do not
 vanish: at rest σκ∇ψ is a gradient only where κ is uniform across the band around the interface,
 which it is to second order, and what is left moves ψ. Their largest falls about fourfold per
 refinement, as the volume fraction's does, and by t = 2 they are down to 1.6e-6 and 3.0e-7 on 64²
@@ -99,13 +99,13 @@ and with densities 1 and 0.1 they grow to 0.038 by t = 2.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'    # once
-julia --project=examples examples/static_drop/static_drop.jl   # N = 32 to 128 (about 5 minutes)
-julia --project=examples examples/static_drop/static_drop.jl 64
+julia --project=. -e 'using Pkg; Pkg.instantiate()'      # once
+julia --project=. validation/static_drop/static_drop.jl   # N = 32 to 128 (about 5 minutes)
+julia --project=. validation/static_drop/static_drop.jl 64
 ```
 
 static_drop.jl prints the tables above, with μ's spread and the change in ∫ φ per cell, and plots
-φ, μ and the pressure along the line through the drop's centre in `results/static_drop.png`.
+φ, μ and the pressure along the line through the drop's centre in `output/static_drop.png`.
 
 ## CI check
 

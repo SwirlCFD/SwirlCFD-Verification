@@ -1,13 +1,13 @@
-# The collapse of a water column (Martin & Moyce 1952): julia --project=examples examples/dam_break/dam_break.jl [Nmax]
+# The collapse of a water column (Martin & Moyce 1952): julia --project=. validation/dam_break/dam_break.jl [Nmax]
 # runs DamBreak on 2N × N cells for N = 40, 80, ... up to Nmax (160 by default) from rest to t = 2.5,
 # before the front reaches the far wall, the water a volume fraction and then a conservative level
 # set, and prints the surge front at Martin & Moyce's times with the times at which it reached their
 # positions, and the residual column's height at their times; plots both against theirs in
-# results/dam_break.png.
+# output/dam_break.png.
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 function study(Nmax = 160)
     plt = plot(layout = (1, 2), size = (1100, 420))

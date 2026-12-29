@@ -1,4 +1,4 @@
-# Helpers shared by the examples' scripts and their CI checks (test.jl). Plain Julia with no
+# Helpers shared by the cases' scripts and their quick checks (test.jl). Plain Julia with no
 # dependencies, so the checks can use them from the test environment.
 
 # The numeric columns of a reference-data file. A line holding a comma is split at its commas,

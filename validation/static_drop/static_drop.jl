@@ -2,14 +2,14 @@
 # interface 2ε wide for ε = 2h, on N × N cells for N = 32 to 128 (the first argument, the largest N),
 # from its flat-interface profile to a steady state. Prints the Laplace pressure against σ/R at the
 # drop's equilibrium radius with the error's order, the largest velocity at the end and over the
-# run, μ's spread and the change in ∫ φ; plots φ, μ and p along y = 1/2 in results/static_drop.png.
+# run, μ's spread and the change in ∫ φ; plots φ, μ and p along y = 1/2 in output/static_drop.png.
 # Then the drop as a volume fraction, its fluids of the same density and of densities 1 and 0.1,
 # from the fractions of the circle to t = 2, and as a conservative level set from its profile: the
 # Laplace pressure against σ/R and the largest velocity at the end and over the run.
 using SwirlCFD, Printf, Plots, LinearAlgebra
 BLAS.set_num_threads(1)
 include(joinpath(@__DIR__, "helpers.jl"))
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 function study(Nmax)
     println("static drop: R = 0.25, σ = 1, ν = 0.1, ε = 2h, M = 0.01, RK3CN to a residual of 1e-10")

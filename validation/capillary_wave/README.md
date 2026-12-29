@@ -55,13 +55,13 @@ M = 1e-4.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'        # once
-julia --project=examples examples/capillary_wave/capillary_wave.jl       # N = 32 to 128 (about 2 minutes)
-julia --project=examples examples/capillary_wave/capillary_wave.jl 256   # N = 32 to 256 (about 20 minutes)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'          # once
+julia --project=. validation/capillary_wave/capillary_wave.jl       # N = 32 to 128 (about 2 minutes)
+julia --project=. validation/capillary_wave/capillary_wave.jl 256   # N = 32 to 256 (about 20 minutes)
 ```
 
 capillary_wave.jl prints the table above and plots the amplitudes against Prosperetti's in
-`results/capillary_wave.png`.
+`output/capillary_wave.png`.
 
 ## CI check
 

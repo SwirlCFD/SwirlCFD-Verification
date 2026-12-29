@@ -1,7 +1,7 @@
 using SwirlCFD, Plots
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 # Centreline profiles at Re = 100 against Ghia, Ghia & Shin (1982): MAC2 with central convection
 # on N = 16-128 cells, MAC4 at N = 64, and the DGSEM on K x K elements of degree p, scored by its

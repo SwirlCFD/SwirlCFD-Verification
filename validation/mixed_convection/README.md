@@ -95,14 +95,14 @@ to steady the run stops.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'   # once
-julia --project=examples examples/mixed_convection/iwatsu.jl     # N = 32 to 128 (about half an hour)
-julia --project=examples examples/mixed_convection/iwatsu.jl 64  # N = 32 and 64 (about 3 minutes)
-julia --project=examples examples/mixed_convection/iwatsu.jl dgsem   # the DGSEM, p = 4, 6 and 8 (about an hour)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'     # once
+julia --project=. validation/mixed_convection/iwatsu.jl     # N = 32 to 128 (about half an hour)
+julia --project=. validation/mixed_convection/iwatsu.jl 64  # N = 32 and 64 (about 3 minutes)
+julia --project=. validation/mixed_convection/iwatsu.jl dgsem   # the DGSEM, p = 4, 6 and 8 (about an hour)
 ```
 
 The script prints the tables above and the lid and floor's heat at Re = 400, Gr = 10⁴, and writes
-the streamlines and isotherms at Re = 400 for each Gr to `results/mixed_re400.png`. Given `dgsem`,
+the streamlines and isotherms at Re = 400 for each Gr to `output/mixed_re400.png`. Given `dgsem`,
 it prints the DGSEM's tables instead, against the published values and with the lid's heat less the
 floor's at degree 8, and writes no figure.
 

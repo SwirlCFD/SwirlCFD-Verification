@@ -1,10 +1,10 @@
 using SwirlCFD, Plots
-include(joinpath(@__DIR__, "..", "examples", "lid_driven_cavity", "helpers.jl"))   # interp1, profiles
+include(joinpath(@__DIR__, "..", "validation", "lid_driven_cavity", "helpers.jl"))   # interp1, profiles
 
-const OUT = joinpath(@__DIR__, "..", "results")
+const OUT = joinpath(@__DIR__, "..", "output")
 
 # Self-convergence on the cavity: Ghia et al.'s table is only accurate to about 5e-3
-# (examples/lid_driven_cavity), so it cannot show a convergence order. Compare each N against a
+# (validation/lid_driven_cavity), so it cannot show a convergence order. Compare each N against a
 # finer reference at the same points.
 function self_convergence(Re; Ns = [16, 32, 64], Nref = 128)
     ref = profiles(solve_cavity(N = Nref, Re = Float64(Re)))

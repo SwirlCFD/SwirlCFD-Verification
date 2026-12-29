@@ -1,7 +1,7 @@
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 # Creeping flow (Re = 0) at Bn = 2 against Syrakos, Georgiou & Alexandrou (2013), Table 1: u on the
 # vertical centreline with M = 400 on their three grids, ours and theirs side by side with each

@@ -1,6 +1,6 @@
 # CI check of the cubic cavity at Re = 12 000, run by test/runtests.jl. To run it alone, set the
 # test environment up as in the README's Tests section, then
-# julia --project=test examples/cubic_cavity/test.jl. The full study is cubic_cavity.jl.
+# julia --project=test validation/cubic_cavity/test.jl. The full study is cubic_cavity.jl.
 using Test
 include(joinpath(@__DIR__, "helpers.jl"))
 

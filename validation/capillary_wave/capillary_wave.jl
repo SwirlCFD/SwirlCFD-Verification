@@ -3,11 +3,11 @@
 # across x, from rest to τ = ω0 t = 25, on N × 3N cells for N = 32 to the first argument (128 by
 # default), the interface 2ε wide for ε = 2h and the mobility M = 1e-4. Prints the
 # largest error of the amplitude against Prosperetti's solution, relative to a0, with its order,
-# and plots the amplitudes in results/capillary_wave.png.
+# and plots the amplitudes in output/capillary_wave.png.
 using SwirlCFD, Printf, Plots, LinearAlgebra
 BLAS.set_num_threads(1)
 include(joinpath(@__DIR__, "helpers.jl"))
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 function study(Nmax)
     println("capillary wave: λ = 1, a0 = 0.01, σ = 1, ν = 1/√3000, ε = 2h, M = 1e-4, RK3CN to τ = 25")

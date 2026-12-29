@@ -1,7 +1,7 @@
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 # Re = 1000, Bn = 10, M = 400 against Syrakos, Georgiou & Alexandrou (2014): u on the vertical
 # centreline on N × N cells, the second-order extrapolation from the two finest grids, and their

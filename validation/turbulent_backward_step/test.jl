@@ -1,6 +1,6 @@
 # CI check of the turbulent backward-facing step, run by test/runtests.jl. To run it alone, set the
 # test environment up as in the README's Tests section, then
-# julia --project=test examples/turbulent_backward_step/test.jl. The full study is
+# julia --project=test validation/turbulent_backward_step/test.jl. The full study is
 # driver_seegmiller.jl.
 using Test
 include(joinpath(@__DIR__, "helpers.jl"))

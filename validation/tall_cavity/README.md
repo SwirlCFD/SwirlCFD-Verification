@@ -120,20 +120,20 @@ about half an hour.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'               # once
-julia --project=examples examples/tall_cavity/christon.jl                # 64 × 512 cells to t = 2000 (about an hour)
-julia --project=examples examples/tall_cavity/christon.jl 128 1200 200   # 128 × 1024 cells to t = 1200 (one to two hours)
-julia --project=examples examples/tall_cavity/christon.jl dgsem          # the DGSEM, 4 × 32 elements of degree 6 to t = 1200 (about 10 minutes)
-julia --project=examples examples/tall_cavity/christon.jl dgsem 4 8      # of degree 8 (about half an hour)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'                 # once
+julia --project=. validation/tall_cavity/christon.jl                # 64 × 512 cells to t = 2000 (about an hour)
+julia --project=. validation/tall_cavity/christon.jl 128 1200 200   # 128 × 1024 cells to t = 1200 (one to two hours)
+julia --project=. validation/tall_cavity/christon.jl dgsem          # the DGSEM, 4 × 32 elements of degree 6 to t = 1200 (about 10 minutes)
+julia --project=. validation/tall_cavity/christon.jl dgsem 4 8      # of degree 8 (about half an hour)
 ```
 
 The arguments are the cells across, the final time and the window. Over the last `window` time
 units (500 by default) the script prints each quantity's mean, peak-to-valley amplitude and period
 against the references, the rate at which θ₁'s oscillation grows or decays, and the largest
 skewness ε₁₂ over the run and over the window, with the rate at which it grows or decays. It
-writes θ₁'s history and the final isotherms and streamlines to `results/tall_cavity_nNx.png`. Given
+writes θ₁'s history and the final isotherms and streamlines to `output/tall_cavity_nNx.png`. Given
 `dgsem` first, the arguments are the elements across, the degree, the final time and the window (4,
-6, 1200 and 200 by default), and it writes θ₁'s history to `results/tall_cavity_dgsem_kKx_pp.png`.
+6, 1200 and 200 by default), and it writes θ₁'s history to `output/tall_cavity_dgsem_kKx_pp.png`.
 
 ## CI check
 

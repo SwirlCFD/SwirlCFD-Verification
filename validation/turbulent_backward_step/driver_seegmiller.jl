@@ -6,10 +6,10 @@
 # the step against the measured, and it plots its profiles of u and -u'v' and its skin friction
 # with the measurements. About 25 minutes; given a level, it stops there (0 takes 15 s). Given
 # "grids", it runs the grids that change one thing at a time instead (grid_study below).
-#   julia --project=examples examples/turbulent_backward_step/driver_seegmiller.jl [level | grids]
+#   julia --project=. validation/turbulent_backward_step/driver_seegmiller.jl [level | grids]
 using Printf, Plots
 include(joinpath(@__DIR__, "helpers.jl"))
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 function run_level(pb, level)
     d = step_discretization(pb; level)

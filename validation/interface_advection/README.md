@@ -50,7 +50,7 @@ With `method = LevelSet()` the same runs carry a conservative level set (Olsson 
 `ConservativeLevelSet`): ψ = ½(1 + tanh(d/(2ε))) of the signed distance d from the interface, with
 ε = Δ, moved in flux form by the scalars' van Leer fluxes and Shu & Osher's three-stage Runge–Kutta
 scheme, and after each half-step reinitialized over half the largest distance the fluids moved
-([src/mac/level_set.jl](../../src/mac/level_set.jl)). The interface is ψ's 0.5-contour, by
+([src/mac/level_set.jl](https://github.com/Yuvraj2710/SwirlCFD/blob/master/src/mac/level_set.jl)). The interface is ψ's 0.5-contour, by
 marching squares over the cell centres interpolated linearly in the inverted profile
 ε ln(ψ/(1 − ψ)), and the error the largest distance of its segments' ends and midpoints from the
 exact interface.
@@ -78,14 +78,14 @@ times the volume fraction's.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'                      # once
-julia --project=examples examples/interface_advection/interface_advection.jl       # N to 256 and 400 (about two minutes)
-julia --project=examples examples/interface_advection/interface_advection.jl 128   # N to 128 and 200
+julia --project=. -e 'using Pkg; Pkg.instantiate()'                        # once
+julia --project=. validation/interface_advection/interface_advection.jl       # N to 256 and 400 (about two minutes)
+julia --project=. validation/interface_advection/interface_advection.jl 128   # N to 128 and 200
 ```
 
 interface_advection.jl prints the tables above and plots the spiral at T/2, the single vortex's
 interfaces at T against the circle and Zalesak's disk after one turn in
-`results/interface_advection.png`, the volume fraction's in the first row and the level set's in
+`output/interface_advection.png`, the volume fraction's in the first row and the level set's in
 the second.
 
 ## CI check

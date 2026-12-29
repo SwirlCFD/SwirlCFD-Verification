@@ -1,16 +1,16 @@
 # Large-eddy simulations of the channel at Re_τ = 178.12 against the DNS of Moser, Kim & Mansour
-# (1999): julia --project=examples examples/les_channel/les_channel.jl [fine] [model ...] runs each
+# (1999): julia --project=. validation/les_channel/les_channel.jl [fine] [model ...] runs each
 # model named (none, smagorinsky, wale, vreman, dynamic; all by default) by RK3-CN on 32 x 48 x 32
 # cells with dt = 0.005, or with `fine` on 64 x 48 x 64, the cells halved along x and z, with
 # dt = 0.004, from t = 0 to 200 δ/u_τ, gathering the statistics every 10 steps from t = 50 on. It
 # prints U_b⁺, U_c⁺, the wall's viscous shear stress and the profiles' deviations from the DNS,
-# writes each run's profiles to results/les_channel_<model>.csv and its time series to
-# results/les_channel_<model>_series.csv (les_channel_fine_<model>... with `fine`), and plots U⁺
-# and k⁺ in results/les_channel.png (les_channel_fine.png).
+# writes each run's profiles to output/les_channel_<model>.csv and its time series to
+# output/les_channel_<model>_series.csv (les_channel_fine_<model>... with `fine`), and plots U⁺
+# and k⁺ in output/les_channel.png (les_channel_fine.png).
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 # Smagorinsky's model with C_s = 0.1 and no damping at the walls, as Vreman (2004) ran it in his
 # channel; the dynamic model averaged over the planes along the walls.
@@ -81,7 +81,7 @@ function study(level = :coarse, names = keys(MODELS))
         plot!(pk, r.p.y .* DNS_RE_TAU, r.p.k; label = string(r.name))
     end
     savefig(plot(pu, pk; layout = (1, 2), size = (1000, 400)), joinpath(OUT, "les_channel$(tag).png"))
-    println("\nProfiles and time series: results/les_channel$(tag)_<model>.csv and _series.csv; plot: results/les_channel$(tag).png")
+    println("\nProfiles and time series: output/les_channel$(tag)_<model>.csv and _series.csv; plot: output/les_channel$(tag).png")
     return results
 end
 

@@ -1,6 +1,6 @@
 # CI check of the turbulent channel, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then
-# julia --project=test examples/turbulent_channel/test.jl. The full studies are channel.jl and
+# julia --project=test validation/turbulent_channel/test.jl. The full studies are channel.jl and
 # low_re.jl.
 using Test
 include(joinpath(@__DIR__, "helpers.jl"))

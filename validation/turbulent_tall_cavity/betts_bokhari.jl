@@ -1,14 +1,14 @@
 # Betts & Bokhari's tall cavity (ERCOFTAC case 79) with the RANS models that resolve the viscous
-# sublayer: julia --project=examples examples/turbulent_tall_cavity/betts_bokhari.jl [Nx] [lo|hi]
+# sublayer: julia --project=. validation/turbulent_tall_cavity/betts_bokhari.jl [Nx] [lo|hi]
 # runs each at both Rayleigh numbers, or at the one named, on Nx × 8Nx cells (32 by default), from
 # rest to a steady state, prints how its profiles of v and θ compare with the measurements, which it
-# downloads into data/ on its first run, and plots them in results/turbulent_tall_cavity_lo.png and
+# downloads into data/ on its first run, and plots them in output/turbulent_tall_cavity_lo.png and
 # _hi.png.
 using SwirlCFD, Plots, Printf
 import Downloads
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 const MODELS = ("Launder–Sharma" => LaunderSharmaKEpsilon(), "Chien" => ChienKEpsilon(), "k-ω" => KOmega(),
                 "SST" => KOmegaSST(), "Spalart–Allmaras" => SpalartAllmaras())
 

@@ -4,10 +4,10 @@
 # 801 to 6401 nodes with their last change, then their sensitivity to the free streams' eddy
 # viscosity, and plots the profiles of the velocity and the eddy viscosity on 3201 nodes with the
 # measured velocity. About 3 minutes.
-#   julia --project=examples examples/free_shear_flows/spreading.jl
+#   julia --project=. validation/free_shear_flows/spreading.jl
 using Printf, Plots
 include(joinpath(@__DIR__, "helpers.jl"))
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 const MODELS = (("k-ε", KEpsilon(), :kε), ("k-ω", KOmega(), nothing), ("SST", KOmegaSST(), :sst),
                 ("Spalart–Allmaras", SpalartAllmaras(), :sa))
 const FLOWS = ((MIXING_LAYER, :mixing_layer), (PLANE_JET, :plane_jet))

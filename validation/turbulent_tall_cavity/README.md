@@ -48,7 +48,7 @@ higher. β = 1/T_m then makes the free-fall velocity 0.2216 and 0.3110 m/s.
 MAC2 on Nx × 8Nx cells clustered toward all four sides by `ClusteredSpacing(2.0)` (`cells(Nx)`),
 RK3-CN with steps of 0.02, from rest to a residual of 1e-5. On 32 × 256 cells the first cells'
 centres lie 0.0026 W (0.2 mm) from the plates. The models resolve the viscous sublayer as in the
-turbulent channel ([examples/turbulent_channel/](../turbulent_channel/)): k, ε̃ and ν̃ vanish on the
+turbulent channel ([validation/turbulent_channel/](../turbulent_channel/)): k, ε̃ and ν̃ vanish on the
 walls, and the k-ω models hold ω at its sublayer value in the cells next to them.
 
 ## Results
@@ -121,9 +121,9 @@ and from the measurements.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'                                   # once
-julia --project=examples examples/turbulent_tall_cavity/betts_bokhari.jl                     # five models, both Rayleigh numbers (about 70 minutes)
-julia --project=examples examples/turbulent_tall_cavity/betts_bokhari.jl 32 hi               # Ra = 1.43 × 10⁶ alone
+julia --project=. -e 'using Pkg; Pkg.instantiate()'                                     # once
+julia --project=. validation/turbulent_tall_cavity/betts_bokhari.jl                     # five models, both Rayleigh numbers (about 70 minutes)
+julia --project=. validation/turbulent_tall_cavity/betts_bokhari.jl 32 hi               # Ra = 1.43 × 10⁶ alone
 ```
 
 The script downloads the measurements on its first run, prints for each Rayleigh number a table of
@@ -131,7 +131,7 @@ the runs (steps, residual, time, the hot plate's mean Nusselt number, the peaks 
 and the largest deviations of v and θ from the measured profiles), then the peaks of v and θ at
 mid-width at each height against the measured, and plots the profiles at y/H = 0.1, 0.5 and 0.9,
 θ at mid-width up the cavity and the hot plate's local Nusselt number in
-`results/turbulent_tall_cavity_lo.png` and `_hi.png`. Given a number of cells across,
+`output/turbulent_tall_cavity_lo.png` and `_hi.png`. Given a number of cells across,
 `betts_bokhari.jl 64` runs on 64 × 512 cells; a second argument, `lo` or `hi`, runs one Rayleigh
 number, so the two can run side by side.
 

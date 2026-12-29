@@ -1,16 +1,16 @@
 # Clercx & Bruneau's (2006) normal collision of a dipole with a no-slip wall: julia
-# --project=examples examples/dipole_wall/dipole_wall.jl [nmax] runs Re = 625, 1250, 2500 and 5000
+# --project=. validation/dipole_wall/dipole_wall.jl [nmax] runs Re = 625, 1250, 2500 and 5000
 # on N × N cells, N = 256, 512 and 1024 at Re = 625 and 512, 1024 and 2048 above (those up to nmax,
 # 2048 by default), by RK3-CN at its default step to t = 1, and prints the times and values of the
 # enstrophy's first two maxima against Clercx & Bruneau's, with Richardson's extrapolation from the
 # three grids at second order and the order they show, and at Re = 2500 the kinetic energy and the
 # enstrophy at t = 0.25, 0.5 and 0.75 against their Table 5. It plots the enstrophy against time in
-# results/dipole_wall.png.
+# output/dipole_wall.png.
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "..", "common.jl"))
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 const GRIDS = Dict(625 => (256, 512, 1024), 1250 => (512, 1024, 2048), 2500 => (512, 1024, 2048), 5000 => (512, 1024, 2048))
 
 function study(nmax = 2048)
@@ -43,7 +43,7 @@ function study(nmax = 2048)
     end
     mkpath(OUT)
     savefig(p, joinpath(OUT, "dipole_wall.png"))
-    println("\nPlot: results/dipole_wall.png")
+    println("\nPlot: output/dipole_wall.png")
 end
 
 study(isempty(ARGS) ? 2048 : parse(Int, ARGS[1]))

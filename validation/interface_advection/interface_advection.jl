@@ -1,14 +1,14 @@
-# The volume fraction carried by prescribed flows: julia --project=examples examples/interface_advection/interface_advection.jl [Nmax]
+# The volume fraction carried by prescribed flows: julia --project=. validation/interface_advection/interface_advection.jl [Nmax]
 # runs Rider & Kothe's single vortex on N × N cells for N = 32 to Nmax (256 by default) and
 # Zalesak's slotted disk for N = 50, 100, ... up to 1.6 Nmax (400 by default), as a volume fraction
 # and as a conservative level set, and prints the interface's largest distance from the exact one
 # at the end, with its order, against that at the start, the change in fluid 1's volume and the
-# extreme fractions; plots the interfaces in results/interface_advection.png, the level set's in the
+# extreme fractions; plots the interfaces in output/interface_advection.png, the level set's in the
 # second row.
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 function table(shape, Ns; method = PLIC())
     println(shape === :vortex ? "\nsingle vortex, T = 8, 8N steps" : "\nZalesak's slotted disk, one turn in round(2πN) steps",

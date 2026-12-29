@@ -1,6 +1,6 @@
 # CI check of the Rayleigh–Taylor instability, run by test/runtests.jl. To run it alone, set the
 # test environment up as in the README's Tests section, then
-# julia --project=test examples/rayleigh_taylor/test.jl. The full study is rayleigh_taylor.jl.
+# julia --project=test validation/rayleigh_taylor/test.jl. The full study is rayleigh_taylor.jl.
 using Test
 include(joinpath(@__DIR__, "helpers.jl"))
 

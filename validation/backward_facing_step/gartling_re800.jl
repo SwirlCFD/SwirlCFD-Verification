@@ -1,7 +1,7 @@
 using SwirlCFD, Plots, Printf
 include(joinpath(@__DIR__, "helpers.jl"))
 
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 
 # Gartling's (1990) backward-facing step at Re = 800: MAC2 with central convection, from rest to the
 # steady state with RK3CN. The flow settles slowly, its residual falling as about e^{-0.016 t}:

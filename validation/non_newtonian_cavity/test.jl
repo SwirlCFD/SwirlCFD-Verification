@@ -1,6 +1,6 @@
 # CI check of the non-Newtonian cavity, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then
-# julia --project=test examples/non_newtonian_cavity/test.jl. The full studies are
+# julia --project=test validation/non_newtonian_cavity/test.jl. The full studies are
 # syrakos_re1000.jl, syrakos_creeping.jl and power_law.jl.
 using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))

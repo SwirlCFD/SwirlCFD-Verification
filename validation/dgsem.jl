@@ -1,4 +1,4 @@
-# Helpers shared by the examples that score the DGSEM, from its polynomials: each quantity is
+# Helpers shared by the cases that score the DGSEM, from its polynomials: each quantity is
 # evaluated where it is needed, as interpolating between the nodes would add an error of its own.
 # Each takes the state, or one of its lines (st.mesh.x or st.mesh.y). SwirlCFD's
 # line_weights gives the weights over a line's nodes that evaluate its polynomial at a point, and

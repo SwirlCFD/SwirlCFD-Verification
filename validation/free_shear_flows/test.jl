@@ -1,6 +1,6 @@
 # CI check of the free shear flows, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then
-# julia --project=test examples/free_shear_flows/test.jl. The full study is spreading.jl.
+# julia --project=test validation/free_shear_flows/test.jl. The full study is spreading.jl.
 using Test
 include(joinpath(@__DIR__, "helpers.jl"))
 

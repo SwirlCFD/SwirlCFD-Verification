@@ -1,6 +1,6 @@
 # CI check of the backward-facing step, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then
-# julia --project=test examples/backward_facing_step/test.jl. The full study is gartling_re800.jl.
+# julia --project=test validation/backward_facing_step/test.jl. The full study is gartling_re800.jl.
 using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 

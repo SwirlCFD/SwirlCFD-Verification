@@ -1,6 +1,6 @@
 # CI check of the lid-driven cavity, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then
-# julia --project=test examples/lid_driven_cavity/test.jl. The full studies are ghia_re100.jl and
+# julia --project=test validation/lid_driven_cavity/test.jl. The full studies are ghia_re100.jl and
 # botella_re1000.jl.
 using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))

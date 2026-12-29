@@ -8,10 +8,10 @@
 # with its height (Spalart–Allmaras has no k). At Re_τ = 392 it also runs each model on 512 cells
 # and prints the orders at which the bulk velocity converges. It plots the profiles of U⁺ and k⁺ on
 # the finest grids with the DNS's. About 10 minutes.
-#   julia --project=examples examples/turbulent_channel/low_re.jl
+#   julia --project=. validation/turbulent_channel/low_re.jl
 using Printf, Plots
 include(joinpath(@__DIR__, "helpers.jl"))
-const OUT = joinpath(@__DIR__, "..", "..", "results")
+const OUT = joinpath(@__DIR__, "..", "..", "output")
 const MODELS = (("Chien", ChienKEpsilon()), ("Launder–Sharma", LaunderSharmaKEpsilon()), ("k-ω", KOmega()),
                 ("SST", KOmegaSST()), ("SA", SpalartAllmaras()))
 

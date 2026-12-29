@@ -189,14 +189,14 @@ Degree 8 on 16 × 16 elements takes about 4.5 minutes at 10⁶.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'                            # once
-julia --project=examples examples/differentially_heated_cavity/benchmark.jl           # Ra = 10³ to 10⁶ (about 10 minutes)
-julia --project=examples examples/differentially_heated_cavity/benchmark.jl 1e7 1e8   # Ra = 10⁷ and 10⁸ (about two hours)
-julia --project=examples examples/differentially_heated_cavity/benchmark.jl dgsem     # the DGSEM, Ra = 10³ to 10⁶ (about 7 minutes)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'                              # once
+julia --project=. validation/differentially_heated_cavity/benchmark.jl           # Ra = 10³ to 10⁶ (about 10 minutes)
+julia --project=. validation/differentially_heated_cavity/benchmark.jl 1e7 1e8   # Ra = 10⁷ and 10⁸ (about two hours)
+julia --project=. validation/differentially_heated_cavity/benchmark.jl dgsem     # the DGSEM, Ra = 10³ to 10⁶ (about 7 minutes)
 ```
 
 The script prints a table for each Ra given (10³ to 10⁶ by default) and writes the isotherms,
-streamlines and the hot wall's local Nusselt number to `results/dhc_ra1eN.png`. Given `dgsem`
+streamlines and the hot wall's local Nusselt number to `output/dhc_ra1eN.png`. Given `dgsem`
 first, it runs the DGSEM at p = 4, 6 and 8 for the Ra given after it, and prints a table for each
 against every reference, and the hot wall's heat less the cold wall's.
 

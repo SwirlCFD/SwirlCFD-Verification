@@ -1,5 +1,5 @@
 using SwirlCFD
-include(joinpath(@__DIR__, "..", "examples", "lid_driven_cavity", "helpers.jl"))   # reference, centreline_errors
+include(joinpath(@__DIR__, "..", "validation", "lid_driven_cavity", "helpers.jl"))   # reference, centreline_errors
 
 # MAC2 on stretched grids (mac/grid.jl): the order of accuracy against manufactured solutions on
 # cells clustered toward both sides of each direction, toward one side, or laid out by maps of
@@ -24,11 +24,11 @@ geometric(ξ) = expm1(2ξ) / expm1(2)
 const SAWTOOTH = MappedSpacing(ξ -> (η = ξ + 0.25; floor(η) + geometric(η - floor(η)) - geometric(0.25)))
 
 # From 2ν where the fluid is at rest down to 0.2ν, with the relaxation time the problem's own
-# (studies/viscosity_mms.jl).
+# (convergence/viscosity_mms.jl).
 carreau(pb) = (ν = SCFD.viscosity(pb); Carreau(zero_shear = 2ν, infinite_shear = 0.2ν,
                                              time = minimum(SCFD.domain(pb)) / SCFD.velocity_scale(pb), index = 0.5))
 
-# From the exact solution at t = 0 to tend, with the steps of studies/viscosity_mms.jl: the default
+# From the exact solution at t = 0 to tend, with the steps of convergence/viscosity_mms.jl: the default
 # for the flows whose exact solutions are steady, tend/500 for those that change in time.
 cases(tend) = (("walls", ManufacturedSolution(generic = true), n -> (n, n), nothing),
                ("walls, 2 × 1 domain", ManufacturedSolution(generic = true, Lx = 2.0), n -> (2n, n), nothing),

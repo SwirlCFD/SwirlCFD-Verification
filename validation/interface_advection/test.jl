@@ -1,6 +1,6 @@
 # CI check of the interface advection, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then julia --project=test
-# examples/interface_advection/test.jl. The full study is interface_advection.jl.
+# validation/interface_advection/test.jl. The full study is interface_advection.jl.
 using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))
 

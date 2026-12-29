@@ -1,5 +1,5 @@
 # The first Hopf bifurcation of the lid-driven square cavity from the eigenvalues of the flow linearized
-# about the steady one: julia --project=examples examples/cavity_hopf/linear_stability.jl [N] finds
+# about the steady one: julia --project=. validation/cavity_hopf/linear_stability.jl [N] finds
 # MAC2's steady flow on N × N cells (256 if not given) by steady_state, from Re = 1000 up to the two
 # Reynolds numbers of cavity_hopf.jl's runs, the least stable oscillating mode at each by leading_modes,
 # and from there, by the secant method, the critical Reynolds number, where its growth rate vanishes.

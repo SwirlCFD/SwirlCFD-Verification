@@ -1,5 +1,5 @@
 # CI check of the dam break, run by test/runtests.jl. To run it alone, set the test environment up
-# as in the README's Tests section, then julia --project=test examples/dam_break/test.jl. The full
+# as in the README's Tests section, then julia --project=test validation/dam_break/test.jl. The full
 # study is dam_break.jl.
 using Test, SwirlCFD
 include(joinpath(@__DIR__, "helpers.jl"))

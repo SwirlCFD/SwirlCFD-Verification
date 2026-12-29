@@ -117,14 +117,14 @@ implicitly beside the blocks would lift the limit.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'                                 # once
-julia --project=examples examples/turbulent_backward_step/driver_seegmiller.jl             # levels 0 to 2 (about 25 minutes)
-julia --project=examples examples/turbulent_backward_step/driver_seegmiller.jl grids       # the grids of the last table (about 35 minutes)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'                                   # once
+julia --project=. validation/turbulent_backward_step/driver_seegmiller.jl             # levels 0 to 2 (about 25 minutes)
+julia --project=. validation/turbulent_backward_step/driver_seegmiller.jl grids       # the grids of the last table (about 35 minutes)
 ```
 
 The script prints the levels' table with each profile's largest deviation, then level 2's peaks of
 −u'v' and its skin friction behind the step, and plots that grid's profiles of u and −u'v' and its
-skin friction with the measurements in `results/turbulent_backward_step.png`. Given a level, it
+skin friction with the measurements in `output/turbulent_backward_step.png`. Given a level, it
 stops there: `driver_seegmiller.jl 0` takes 15 s.
 
 ## CI check

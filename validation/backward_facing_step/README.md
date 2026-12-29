@@ -146,14 +146,14 @@ Degree 4 places the upper eddy's separation x₂ 16% downstream.
 ## Running it
 
 ```bash
-julia --project=examples -e 'using Pkg; Pkg.instantiate()'                      # once
-julia --project=examples examples/backward_facing_step/gartling_re800.jl 64     # N = 16 to 64 (about 20 min)
-julia --project=examples examples/backward_facing_step/gartling_re800.jl        # N = 16 to 128 (over 3 hours)
-julia --project=examples examples/backward_facing_step/gartling_re800.jl dgsem  # the DGSEM, p = 4, 6 and 8 (about half an hour)
-julia --project=examples examples/backward_facing_step/gartling_re800.jl erturk # with an inlet channel, N = 16 to 64 (about half an hour)
+julia --project=. -e 'using Pkg; Pkg.instantiate()'                        # once
+julia --project=. validation/backward_facing_step/gartling_re800.jl 64     # N = 16 to 64 (about 20 min)
+julia --project=. validation/backward_facing_step/gartling_re800.jl        # N = 16 to 128 (over 3 hours)
+julia --project=. validation/backward_facing_step/gartling_re800.jl dgsem  # the DGSEM, p = 4, 6 and 8 (about half an hour)
+julia --project=. validation/backward_facing_step/gartling_re800.jl erturk # with an inlet channel, N = 16 to 64 (about half an hour)
 ```
 
-The script prints the tables above and the outflow study, and writes figures to `results/`. Given
+The script prints the tables above and the outflow study, and writes figures to `output/`. Given
 64, it stops at N = 64 and extrapolates from N = 16, 32 and 64; N = 128 alone takes about 3 hours.
 Given `dgsem`, it runs the DGSEM's table instead, with each solution's centres; degree 8 takes
 about 22 minutes, as each step gets smaller as (p + 1)⁻² and costs more with the nodes. Given
