@@ -189,12 +189,37 @@ y/δ = 0.996, and over all the DNS's points the peaks of k⁺ are 0.2% higher at
   when the substeps followed the cells' length alone; MAC2 now counts no cell as longer than half
   the channel's height, and the turbulence survives with either step.
 
+## The DGSEM
+
+[dgsem.jl](dgsem.jl) runs Spalart–Allmaras on the `DGSEM` too: 1 × K elements of degree 5, clustered
+at the walls as MAC2's cells are, with RK3CN until the flow settles. y⁺_1 is the first node off the
+wall.
+
+| Re_τ | K | y⁺_1 | U_b⁺ | against the DNS | U_c⁺ | DNS | max \|ΔU⁺\|/U⁺ |
+|---|---|---|---|---|---|---|---|
+| 178.12 | 12 | 0.71 | 15.865 | +1.19% | 18.476 | 18.301 | 3.35% |
+| 392.24 | 6 | 4.49 | 17.462 | −0.47% | 19.793 | 20.133 | 51.15% |
+| | 8 | 2.81 | 17.636 | +0.52% | 19.979 | | 6.45% |
+| | 12 | 1.57 | 17.644 | +0.57% | 20.004 | | 5.14% |
+| | 16 | 1.08 | 17.638 | +0.53% | 19.989 | | 5.21% |
+| 543.50 | 12 | 2.18 | 18.409 | +0.05% | 20.729 | 21.000 | 5.49% |
+| 587.19 | 12 | 2.36 | 18.597 | −0.30% | 20.910 | 21.263 | 8.77% |
+
+- **It gives MAC2's flow on far fewer unknowns.** On 12 elements, 72 nodes across the channel, U_b⁺
+  lies within 0.17% of MAC2's on 256 cells at every Re_τ, and from 8 elements to 16 it changes by
+  0.05% at Re_τ = 392. The walls' stress balances the body force to 1e-6.
+- **Six elements are too few at Re_τ = 392.** The DGSEM holds no slip weakly, and with the first node
+  at y⁺ = 4.5 the fluid at the wall slips at −0.42 u_τ. U⁺ is nearly zero there, so the relative
+  deviation is large: 51% at the DNS's point at y⁺ = 0.47, 7.2% at most beyond y⁺ = 5. U_b⁺ is still
+  within 1% of the finer runs'. On 12 elements the slip is 0.011 u_τ.
+
 ## Running it
 
 ```bash
 julia --project=. -e 'using Pkg; Pkg.instantiate()'             # once
 julia --project=. validation/turbulent_channel/channel.jl       # wall functions (about a minute)
 julia --project=. validation/turbulent_channel/low_re.jl        # the models that resolve the sublayer (about 10 minutes)
+julia --project=. validation/turbulent_channel/dgsem.jl         # Spalart–Allmaras on the DGSEM
 ```
 
 channel.jl prints the wall functions' table and writes `output/turbulent_channel.png`: the profiles
@@ -210,6 +235,8 @@ U_b⁺. Launder and Sharma's model takes most of the time: on 256 cells it takes
 steps to settle, Chien's under 4,000, and the k-ω models and Spalart–Allmaras 2,700 to 3,400. The
 diffusion of the models' fields across y is implicit, so the fine cells at the walls cost no extra
 substeps.
+
+dgsem.jl prints the DGSEM's table.
 
 ## CI check
 
@@ -237,4 +264,7 @@ substeps.
   −2.30% and +0.90% observed). The k-ω models' peaks of k⁺ lie between 2.25 and 2.35 (2.298 and
   2.290), k grows from the first cell to the second faster than y², and ω holds its sublayer value
   6ν/(βy²) in the cells next to both walls. Spalart–Allmaras's ν̃ grows from the first cell to the
-  second as y, within 1%. The fields are positive.
+  second as y, within 1%. The fields are positive;
+- Re_τ = 178 with Spalart–Allmaras on the DGSEM, 6 elements of degree 4. The flow is divergence-free,
+  τ_w = 1 on both walls to 2e-3, and the profile is symmetric. U_b⁺ is up to 2% above the DNS's
+  (+0.98% observed) and U_c⁺ within 1% of it (+0.62%).

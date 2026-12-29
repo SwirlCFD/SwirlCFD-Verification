@@ -538,6 +538,21 @@ The tests also check the models' constants, eddy viscosities and blending functi
 default conditions, the wall distances to the sides and to solid blocks, ω's sublayer value in the
 cells next to the walls, and steps that allocate nothing.
 
+On the same flow the DGSEM converges with Spalart–Allmaras at order p + 1 or faster from 8 to 16
+elements a side at p = 3 and 4, and at 2.4 to 2.8 at p = 2 ([dgsem_turbulence_mms.jl](dgsem_turbulence_mms.jl)):
+
+| p | K | velocity | order | pressure | order | ν̃ | order |
+|---|---|---|---|---|---|---|---|
+| 2 | 4 | 1.531 | | 7.286 | | 1.903e-2 | |
+| | 8 | 3.133e-1 | 2.29 | 8.298e-1 | 3.13 | 1.499e-3 | 3.67 |
+| | 16 | 5.856e-2 | 2.42 | 1.237e-1 | 2.75 | 2.102e-4 | 2.83 |
+| 3 | 4 | 5.603e-1 | | 2.291 | | 2.963e-3 | |
+| | 8 | 7.195e-2 | 2.96 | 1.469e-1 | 3.96 | 3.419e-4 | 3.12 |
+| | 16 | 2.611e-3 | 4.78 | 2.831e-3 | 5.70 | 1.799e-5 | 4.25 |
+| 4 | 4 | 1.304e-1 | | 1.694e-1 | | 3.159e-4 | |
+| | 8 | 2.956e-3 | 5.46 | 4.218e-3 | 5.33 | 1.717e-5 | 4.20 |
+| | 16 | 7.886e-5 | 5.23 | 7.070e-5 | 5.90 | 2.341e-7 | 6.20 |
+
 With `buoyancy`, `manufactured_turbulence(; model, buoyancy = Buoyancy(...))` adds a manufactured
 scalar c that pushes the flow and diffuses with κ + ν_t/σ_t (the keywords `diffusivity = 0.01` and
 `turbulent_prandtl = 0.9`), and its sources balance the buoyancy's production of k, ν_t B, and its
@@ -853,6 +868,7 @@ julia --project=. convergence/viscosity_mms.jl      # variable viscosity, MAC2 a
 julia --project=. convergence/density_mms.jl        # variable density, MAC2 and the DGSEM (argument mac2 or dgsem for one): orders in space through every kind of side (pressure too), carried by the flow, and in time
 julia --project=. convergence/kepsilon_mms.jl       # the k-ε models: orders in space (velocity, pressure, k and ε; the low-Reynolds-number models uniform and clustered) and in time
 julia --project=. convergence/komega_sa_mms.jl      # the k-ω models and Spalart–Allmaras: orders in space (velocity, pressure and the fields; about 5 minutes)
+julia --project=. convergence/dgsem_turbulence_mms.jl   # Spalart–Allmaras on the DGSEM: orders in space at p = 2, 3 and 4
 julia --project=. convergence/phase_field_mms.jl           # phase fields: orders in space (velocity, pressure and φ, between walls and periodic; about a minute)
 julia --project=. convergence/two_fluids_mms.jl            # two fluids: orders in space (velocity, pressure and φ, densities 10:1, between walls and periodic; about a minute)
 julia --project=. convergence/vof_curvature.jl             # volumes of fluid: the height functions' curvature on circles of radius 2 to 40 cells, from three columns and from five (a few seconds)
