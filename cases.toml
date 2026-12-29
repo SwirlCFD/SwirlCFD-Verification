@@ -1,0 +1,263 @@
+# The studies verify.jl runs, each printing its tables, which results/<name>.txt records:
+#
+#   script     the file
+#   args       its arguments
+#   runs       for a script that stores its runs (validation/runs.jl), the runs each parallel job
+#              computes; a last job prints the tables from all of them
+#   then       the same for runs that start from the end of one of `runs`
+#   rtol       the relative difference from the recorded numbers allowed, 1e-3 if not given
+#   atol       the absolute one, 1e-9 if not given
+#
+# Either way a number may differ by one in its last printed digit.
+
+# ---- validation/: flows with reference data
+
+[backward_facing_step]
+script = "validation/backward_facing_step/gartling_re800.jl"
+runs = ["128-30", "64-30", "16-30 32-30 32-15 32-20 32-40"]
+
+[backward_facing_step_dgsem]
+script = "validation/backward_facing_step/gartling_re800.jl"
+args = ["dgsem"]
+
+[backward_facing_step_inlet]
+script = "validation/backward_facing_step/gartling_re800.jl"
+args = ["erturk"]
+
+[capillary_wave]
+script = "validation/capillary_wave/capillary_wave.jl"
+args = ["256"]
+
+[cavity_hopf]
+script = "validation/cavity_hopf/cavity_hopf.jl"
+runs = ["128-8000 256-8000 256-8150 512-8000"]
+then = ["512-8060"]
+
+[cavity_hopf_modes]
+script = "validation/cavity_hopf/linear_stability.jl"
+
+[cubic_cavity_32_dynamic]
+script = "validation/cubic_cavity/cubic_cavity.jl"
+args = ["32", "dynamic"]
+
+[cubic_cavity_32_none]
+script = "validation/cubic_cavity/cubic_cavity.jl"
+args = ["32", "none"]
+
+[cubic_cavity_32_vreman]
+script = "validation/cubic_cavity/cubic_cavity.jl"
+args = ["32", "vreman"]
+
+[cubic_cavity_32_wale]
+script = "validation/cubic_cavity/cubic_cavity.jl"
+args = ["32", "wale"]
+
+[cubic_cavity_48_dynamic]
+script = "validation/cubic_cavity/cubic_cavity.jl"
+args = ["48", "dynamic"]
+
+[cylinder_channel]
+script = "validation/cylinder_channel/cylinder_channel.jl"
+runs = ["1-80", "2-80", "3-80", "1-20 2-20 3-20 1-40 2-40 3-40"]
+
+[dam_break]
+script = "validation/dam_break/dam_break.jl"
+
+[differentially_heated_cavity]
+script = "validation/differentially_heated_cavity/benchmark.jl"
+
+[differentially_heated_cavity_1e7]
+script = "validation/differentially_heated_cavity/benchmark.jl"
+args = ["1e7"]
+
+[differentially_heated_cavity_1e8]
+script = "validation/differentially_heated_cavity/benchmark.jl"
+args = ["1e8"]
+
+[differentially_heated_cavity_dgsem]
+script = "validation/differentially_heated_cavity/benchmark.jl"
+args = ["dgsem"]
+
+[dipole_wall]
+script = "validation/dipole_wall/dipole_wall.jl"
+runs = ["1250-2048", "2500-2048", "5000-2048", "625-1024 1250-1024", "2500-1024 5000-1024",
+        "625-256 625-512 1250-512 2500-512 5000-512"]
+
+[exact_solutions]
+script = "validation/exact_solutions/convergence.jl"
+
+[free_shear_flows]
+script = "validation/free_shear_flows/spreading.jl"
+
+[interface_advection]
+script = "validation/interface_advection/interface_advection.jl"
+
+[les_channel]
+script = "validation/les_channel/les_channel.jl"
+runs = ["coarse-none", "coarse-smagorinsky", "coarse-wale", "coarse-vreman", "coarse-dynamic"]
+
+[les_channel_fine]
+script = "validation/les_channel/les_channel.jl"
+args = ["fine", "none", "dynamic"]
+runs = ["fine-none", "fine-dynamic"]
+
+[lid_driven_cavity_re100]
+script = "validation/lid_driven_cavity/ghia_re100.jl"
+
+[lid_driven_cavity_re1000]
+script = "validation/lid_driven_cavity/botella_re1000.jl"
+
+[mixed_convection]
+script = "validation/mixed_convection/iwatsu.jl"
+
+[mixed_convection_dgsem]
+script = "validation/mixed_convection/iwatsu.jl"
+args = ["dgsem"]
+
+[non_newtonian_creeping]
+script = "validation/non_newtonian_cavity/syrakos_creeping.jl"
+
+[non_newtonian_power_law]
+script = "validation/non_newtonian_cavity/power_law.jl"
+
+[non_newtonian_re1000]
+script = "validation/non_newtonian_cavity/syrakos_re1000.jl"
+
+[rayleigh_benard_box_1e4]
+script = "validation/rayleigh_benard/ouertatani.jl"
+args = ["1e4"]
+
+[rayleigh_benard_box_1e5]
+script = "validation/rayleigh_benard/ouertatani.jl"
+args = ["1e5"]
+
+[rayleigh_benard_box_1e6]
+script = "validation/rayleigh_benard/ouertatani.jl"
+args = ["1e6"]
+
+[rayleigh_benard_box_dgsem]
+script = "validation/rayleigh_benard/ouertatani.jl"
+args = ["dgsem"]
+
+[rayleigh_benard_onset]
+script = "validation/rayleigh_benard/onset.jl"
+
+[rayleigh_benard_onset_dgsem]
+script = "validation/rayleigh_benard/onset.jl"
+args = ["dgsem"]
+
+[rayleigh_taylor]
+script = "validation/rayleigh_taylor/rayleigh_taylor.jl"
+
+[rising_bubble]
+script = "validation/rising_bubble/rising_bubble.jl"
+runs = ["1-phase-256 2-phase-256", "1-vof-256 2-vof-256", "1-levelset-256 2-levelset-256",
+        "1-phase-64 1-vof-64 1-levelset-64 2-phase-64 2-vof-64 2-levelset-64 1-phase-128 1-vof-128 1-levelset-128 2-phase-128 2-vof-128 2-levelset-128"]
+
+[static_drop]
+script = "validation/static_drop/static_drop.jl"
+
+[tall_cavity_64]
+script = "validation/tall_cavity/christon.jl"
+
+[tall_cavity_128]
+script = "validation/tall_cavity/christon.jl"
+args = ["128", "1200", "200"]
+
+[tall_cavity_dgsem_6]
+script = "validation/tall_cavity/christon.jl"
+args = ["dgsem", "4", "6"]
+
+[tall_cavity_dgsem_8]
+script = "validation/tall_cavity/christon.jl"
+args = ["dgsem", "4", "8"]
+
+[turbulent_backward_step]
+script = "validation/turbulent_backward_step/driver_seegmiller.jl"
+
+[turbulent_backward_step_grids]
+script = "validation/turbulent_backward_step/driver_seegmiller.jl"
+args = ["grids"]
+
+[turbulent_channel]
+script = "validation/turbulent_channel/channel.jl"
+
+[turbulent_channel_low_re]
+script = "validation/turbulent_channel/low_re.jl"
+
+[turbulent_tall_cavity_lo]
+script = "validation/turbulent_tall_cavity/betts_bokhari.jl"
+args = ["32", "lo"]
+
+[turbulent_tall_cavity_hi]
+script = "validation/turbulent_tall_cavity/betts_bokhari.jl"
+args = ["32", "hi"]
+
+# ---- convergence/: orders of accuracy and stability (time_schemes.jl times the schemes, so it has
+# no numbers to compare)
+
+[ab2_stability]
+script = "convergence/ab2_stability.jl"
+
+[buoyancy_mms]
+script = "convergence/buoyancy_mms.jl"
+
+[buoyant_turbulence_mms]
+script = "convergence/buoyant_turbulence_mms.jl"
+
+[cavity_convergence]
+script = "convergence/convergence.jl"
+
+[density_mms]
+script = "convergence/density_mms.jl"
+
+[dgsem_mms]
+script = "convergence/dgsem_mms.jl"
+
+[dgsem_stability]
+script = "convergence/dgsem_stability.jl"
+
+[kepsilon_mms]
+script = "convergence/kepsilon_mms.jl"
+
+[komega_sa_mms]
+script = "convergence/komega_sa_mms.jl"
+
+[mms]
+script = "convergence/mms.jl"
+
+[mms_stability]
+script = "convergence/mms_stability.jl"
+
+[phase_field_mms]
+script = "convergence/phase_field_mms.jl"
+
+[rk3_stability]
+script = "convergence/rk3_stability.jl"
+
+[scalar_mms]
+script = "convergence/scalar_mms.jl"
+
+[stokes_eigenvalue]
+script = "convergence/stokes_eigenvalue.jl"
+
+[stretched_mms]
+script = "convergence/stretched_mms.jl"
+
+[temporal_order]
+script = "convergence/temporal_order.jl"
+
+[three_d_mms]
+script = "convergence/three_d_mms.jl"
+
+[turning_cylinder]
+script = "convergence/turning_cylinder.jl"
+
+[two_fluids_mms]
+script = "convergence/two_fluids_mms.jl"
+
+[viscosity_mms]
+script = "convergence/viscosity_mms.jl"
+
+[vof_curvature]
+script = "convergence/vof_curvature.jl"
