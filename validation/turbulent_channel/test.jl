@@ -1,7 +1,7 @@
 # CI check of the turbulent channel, run by test/runtests.jl. To run it alone, set the test
 # environment up as in the README's Tests section, then
-# julia --project=test validation/turbulent_channel/test.jl. The full studies are channel.jl and
-# low_re.jl.
+# julia --project=test validation/turbulent_channel/test.jl. The full studies are channel.jl,
+# low_re.jl and dgsem.jl.
 using Test
 include(joinpath(@__DIR__, "helpers.jl"))
 
@@ -130,4 +130,19 @@ end
             @test all(>(0), st.T.k[2:end-1, 2:end-1]) && all(>(0), st.T.ω[2:end-1, 2:end-1])
         end
     end
+end
+
+# Spalart–Allmaras on the DGSEM, on 6 elements of degree 4.
+@testset "Re_τ = 178, 1 × 6 elements at p = 4: the DGSEM's Spalart–Allmaras against Moser, Kim & Mansour's DNS" begin
+    case = LOW_RE_DNS[1]
+    s = dgsem_run(case.Re_τ, 6, 4; tol = 1e-3)
+    st, pb = s.state, TurbulentChannel(Re_τ = case.Re_τ, L = 0.2, model = SpalartAllmaras())
+    @test s.divmax < 1e-10
+    for side in (:south, :north)
+        @test all(τ -> isapprox(τ, 1, atol = 2e-3), wall_shear_stress(st, pb, side))
+    end
+    @test dgsem_velocity(st, 0.3) ≈ dgsem_velocity(st, 1.7) rtol = 1e-6         # symmetric about the centreline
+    # observed: U_b⁺ 15.833 (+0.98%, MAC2's +0.90% on 64 cells) and U_c⁺ 18.415 (+0.62%)
+    @test 1.0 < dgsem_bulk(st) / case.Ub < 1.02
+    @test dgsem_velocity(st, 1.0) ≈ 18.301 rtol = 0.01
 end
