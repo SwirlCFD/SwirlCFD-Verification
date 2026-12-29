@@ -1,0 +1,25 @@
+# SwirlCFD 0.10.0-alpha (6f44679), Julia 1.13.6, 2026-12-29
+Max-norm errors of the velocity and the pressure at t = 0.5 on K = 2, 4, 8 elements of degree p, and their orders
+p = 2
+Beltrami flow, Re = 1                    u 2.125e-01 3.110e-02 3.702e-03  orders 2.77 3.07   p 9.379e-02 1.576e-02 3.580e-03  orders 2.57 2.14
+Beltrami flow, Re = 100                  u 4.127e-01 2.672e-01 1.709e-01  orders 0.63 0.65   p 2.737e-01 7.754e-02 5.567e-02  orders 1.82 0.48
+manufactured, uniform elements           u 3.922e+00 2.084e+00 2.962e-01  orders 0.91 2.82   p 1.671e+01 7.071e+00 1.025e+00  orders 1.24 2.79
+manufactured, clustered elements         u 3.922e+00 2.730e+00 4.910e-01  orders 0.52 2.47   p 1.671e+01 8.550e+00 1.414e+00  orders 0.97 2.60
+manufactured, 2:1:1.5 box                u 3.765e+00 1.257e+00 1.925e-01  orders 1.58 2.71   p 1.896e+01 4.995e+00 3.717e-01  orders 1.92 3.75
+p = 3
+Beltrami flow, Re = 1                    u 2.396e-02 1.424e-03 5.456e-05  orders 4.07 4.71   p 2.504e-02 1.791e-03 2.942e-04  orders 3.80 2.61
+Beltrami flow, Re = 100                  u 2.334e-01 3.526e-02 2.690e-03  orders 2.73 3.71   p 1.382e-01 1.115e-02 4.522e-04  orders 3.63 4.62
+manufactured, uniform elements           u 2.912e+00 3.311e-01 2.057e-02  orders 3.14 4.01   p 1.163e+01 1.136e+00 6.823e-02  orders 3.36 4.06
+manufactured, clustered elements         u 2.912e+00 6.381e-01 2.795e-02  orders 2.19 4.51   p 1.163e+01 1.378e+00 1.205e-01  orders 3.08 3.52
+manufactured, 2:1:1.5 box                u 2.141e+00 2.689e-01 1.244e-02  orders 2.99 4.43   p 9.279e+00 6.771e-01 2.386e-02  orders 3.78 4.83
+p = 4
+Beltrami flow, Re = 1                    u 3.150e-03 1.786e-04 8.054e-06  orders 4.14 4.47   p 1.923e-03 4.057e-04 1.089e-04  orders 2.24 1.90
+Beltrami flow, Re = 100                  u 2.911e-02 6.662e-03 7.827e-04  orders 2.13 3.09   p 7.335e-03 1.410e-03 1.418e-04  orders 2.38 3.31
+manufactured, uniform elements           u 1.098e+00 5.512e-02 1.158e-03  orders 4.32 5.57   p 4.092e+00 1.430e-01 4.685e-03  orders 4.84 4.93
+manufactured, clustered elements         u 1.098e+00 5.606e-02 1.951e-03  orders 4.29 4.84   p 4.092e+00 2.449e-01 9.126e-03  orders 4.06 4.75
+manufactured, 2:1:1.5 box                u 8.893e-01 2.571e-02 5.375e-04  orders 5.11 5.58   p 3.007e+00 5.610e-02 1.280e-03  orders 5.74 5.45
+
+2D flows extruded along z against the DGSEM in 2D: the largest differences of the velocity and of w
+LidDrivenCavity     < 1e-11   < 1e-11
+TaylorGreenVortex   < 1e-11   < 1e-11
+PoiseuilleFlow      < 1e-11   < 1e-11

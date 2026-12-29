@@ -888,6 +888,34 @@ negative, and the dynamic model averaged along z (along x and z in the channel) 
 coefficient along each line in z (each plane). The solves invert the box's Laplacian to rounding
 between walls and across periodic sides, and a step allocates nothing.
 
+## 3D (DGSEM)
+
+[test/test_dgsem_3d.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/test/test_dgsem_3d.jl). The cavity, the Taylor–Green vortex and
+Poiseuille flow extruded along z repeat the DGSEM in 2D over 100 steps of RK3-CN to within 1e-11,
+with w zero. The flows of MAC2's section, to t = 0.5 by RK3-CN at its default step, on K³ elements of
+degree p (2K × K × 3K/2 in the box): max-norm errors at K = 8, orders from K = 4 in brackets
+([three_d_mms.jl](three_d_mms.jl) with the argument `dgsem`):
+
+| Flow | | p = 2 | p = 3 | p = 4 |
+|---|---|---|---|---|
+| manufactured, uniform elements | u | 2.96e-1 (2.82) | 2.06e-2 (4.01) | 1.16e-3 (5.57) |
+| | p | 1.03 (2.79) | 6.82e-2 (4.06) | 4.69e-3 (4.93) |
+| manufactured, clustered elements (β = 0.8) | u | 4.91e-1 (2.47) | 2.80e-2 (4.51) | 1.95e-3 (4.84) |
+| | p | 1.41 (2.60) | 1.21e-1 (3.52) | 9.13e-3 (4.75) |
+| manufactured, 2:1:1.5 box | u | 1.93e-1 (2.71) | 1.24e-2 (4.43) | 5.38e-4 (5.58) |
+| | p | 3.72e-1 (3.75) | 2.39e-2 (4.83) | 1.28e-3 (5.45) |
+| Beltrami, Re = 1 | u | 3.70e-3 (3.07) | 5.46e-5 (4.71) | 8.05e-6 (4.47) |
+| | p | 3.58e-3 (2.14) | 2.94e-4 (2.61) | 1.09e-4 (1.90) |
+| Beltrami, Re = 100 | u | 1.71e-1 (0.65) | 2.69e-3 (3.71) | 7.83e-4 (3.09) |
+| | p | 5.57e-2 (0.48) | 4.52e-4 (4.62) | 1.42e-4 (3.31) |
+
+The manufactured solution converges at about p + 1, still nearing it at p = 2 on these meshes. The
+Beltrami flow falls short of it for two reasons. At Re = 1 and p = 4 the pressure's error is the
+time step's: on 4³ elements half the step divides it by 3.2 and leaves the velocity's alone. At
+Re = 100 the meshes are too coarse for the rate, whatever the step. The Taylor–Green vortex in 2D
+starts as slowly at this Re, at orders 0.69, 2.96 and 2.11 of the velocity from K = 2 to 4 at p = 2, 3
+and 4, and reaches 2.15, 4.61 and 4.92 from K = 8 to 16.
+
 ## Running the studies
 
 Once the environment is installed (see the [main README](../README.md#running-it-yourself)):
@@ -912,6 +940,7 @@ julia --project=. convergence/vof_curvature.jl             # volumes of fluid: t
 julia --project=. convergence/buoyant_turbulence_mms.jl   # every turbulence model with a buoyant scalar: orders in space (velocity, pressure, the fields and the scalar; about 3 minutes)
 julia --project=. convergence/stretched_mms.jl      # stretched grids, MAC2 and the DGSEM (argument mac2 or dgsem for one): orders in space through every kind of side (pressure, a scalar, TVD limiters, variable viscosity and density too) and in time, a thin layer, the cavity at Re = 1000
 julia --project=. convergence/three_d_mms.jl       # MAC2 in 3D: orders on the Beltrami flow, the manufactured solution (uniform and clustered cells, a box) and with an eddy viscosity (several minutes)
+julia --project=. convergence/three_d_mms.jl dgsem # the DGSEM in 3D: orders on the same flows at p = 2, 3 and 4, and 2D flows extruded along z (about 10 minutes)
 julia --project=. convergence/time_schemes.jl    # wall time to steady state per time scheme
 julia --project=. convergence/rk3_stability.jl   # stability margin of the RK3 / RK3-CN steps, MAC2 and MAC4
 julia --project=. convergence/ab2_stability.jl   # stability margin of AB2's steps (central, limiters, blend, mac4 or cavity3d for one part)
