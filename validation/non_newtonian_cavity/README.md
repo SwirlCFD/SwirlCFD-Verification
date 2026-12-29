@@ -4,7 +4,7 @@ The lid-driven cavity (the unit square, its lid y = 1 sliding at u = 1, no slip 
 filled with fluids whose viscosity depends on the strain rate γ̇ = √(2 S:S): a Bingham plastic,
 which flows only where its stress exceeds a yield stress, and power-law fluids, which thin or
 thicken as they shear. Each is `WithViscosity(LidDrivenCavity(Re = Re), model)` with a model of
-[src/viscosity.jl](https://github.com/Yuvraj2710/SwirlCFD/blob/master/src/viscosity.jl), set up in [helpers.jl](helpers.jl). MAC2 with central
+[src/viscosity.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/src/viscosity.jl), set up in [helpers.jl](helpers.jl). MAC2 with central
 convection and RK3CN, from rest to a residual of 1e-7.
 
 ## Bingham plastic

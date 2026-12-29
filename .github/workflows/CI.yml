@@ -41,11 +41,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: Yuvraj2710/SwirlCFD-Verification
+          repository: SwirlCFD/SwirlCFD-Verification
           ref: ${{ inputs.verification || github.ref }}
       - uses: actions/checkout@v7
         with:
-          repository: Yuvraj2710/SwirlCFD
+          repository: SwirlCFD/SwirlCFD
           ref: ${{ inputs.swirlcfd || 'master' }}
           path: SwirlCFD
       - uses: julia-actions/setup-julia@v3
