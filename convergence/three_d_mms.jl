@@ -5,7 +5,9 @@ using SwirlCFD, Printf
 # box of no-slip walls, on uniform cells, cells clustered toward every wall and a 2:1:1.5 box; and
 # on that solution with a prescribed eddy viscosity ν_t from 0.1 to 0.3 against ν = 0.1, through the
 # stress of large-eddy simulation (mac/stress3.jl). Each run goes to t = 0.5 on n³ cells (2n x n x
-# 3n/2 in the box) by RK3-CN at its default step, the Beltrami flow by RK3 too.
+# 3n/2 in the box) by RK3-CN at its default step, the Beltrami flow by RK3 too. With the argument dgsem,
+# the DGSEM in 3D (dgsem/box.jl) at p = 2, 3 and 4 on the same solutions of constant viscosity, the
+# Beltrami flow at Re = 1 too, and three 2D flows extruded along z against the DGSEM in 2D.
 const SCFD = SwirlCFD
 
 # A prescribed eddy viscosity ν_t = f(x, y, z), a model of large eddies that reads only the position.
@@ -65,4 +67,39 @@ function three_d_mms(; ns = (8, 16, 32), tend = 0.5)
     show_orders("eddy viscosity, clustered cells", mms_convergence(clustered, ns; pb = eddy, tend))
 end
 
-isinteractive() || three_d_mms()
+function dgsem_three_d_mms(; ps = (2, 3, 4), Ks = (2, 4, 8), tend = 0.5)
+    c = ClusteredSpacing(0.8)
+    mms = ManufacturedSolution3D(Re = 10.0, transient = true)
+    box = ManufacturedSolution3D(Re = 10.0, transient = true, Lx = 2.0, Lz = 1.5)
+    println("Max-norm errors of the velocity and the pressure at t = $tend on K = $(join(Ks, ", ")) elements of degree p, and their orders")
+    for p in ps
+        println("p = $p")
+        show_orders("Beltrami flow, Re = 1", mms_convergence(K -> DGSEM(K, p), Ks; pb = BeltramiFlow(Re = 1.0), tend))
+        show_orders("Beltrami flow, Re = 100", mms_convergence(K -> DGSEM(K, p), Ks; pb = BeltramiFlow(Re = 100.0), tend))
+        show_orders("manufactured, uniform elements", mms_convergence(K -> DGSEM(K, p), Ks; pb = mms, tend))
+        show_orders("manufactured, clustered elements", mms_convergence(K -> DGSEM(K, p; x = c, y = c, z = c), Ks; pb = mms, tend))
+        show_orders("manufactured, 2:1:1.5 box", mms_convergence(K -> DGSEM(2K, K, 3K ÷ 2, p), Ks; pb = box, tend))
+        flush(stdout)
+    end
+end
+
+# A 2D flow extruded along z on 4 x 4 x 2 elements of degree 4 against the DGSEM's 4 x 4 in 2D, 100 steps of
+# RK3-CN: whether they differ by more than rounding.
+function extruded_flows()
+    println("\n2D flows extruded along z against the DGSEM in 2D: the largest differences of the velocity and of w")
+    for pb in (LidDrivenCavity(Re = 100.0), TaylorGreenVortex(), PoiseuilleFlow())
+        d3, pb3 = DGSEM(4, 4, 2, 4), Extruded(pb; Lz = 0.5)
+        dt = SCFD.stable_dt(d3, pb3, RK3CN())
+        a, b = simulate(pb, DGSEM(4, 4), RK3CN(); tend = 100dt, dt).state, simulate(pb3, d3, RK3CN(); tend = 100dt, dt).state
+        e = maximum(maximum(abs, B .- A) for (A, B) in ((a.U, b.U), (a.V, b.V)))
+        less(x) = x < 1e-11 ? "< 1e-11" : @sprintf("%.1e", x)
+        println(rpad(nameof(typeof(pb)), 20), less(e), "   ", less(maximum(abs, b.W)))
+    end
+end
+
+if "dgsem" in ARGS
+    dgsem_three_d_mms()
+    extruded_flows()
+else
+    isinteractive() || three_d_mms()
+end
