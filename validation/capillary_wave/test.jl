@@ -24,3 +24,9 @@ end
     @test last(run_wave(32)) < 0.35
     @test last(run_wave(64)) < 0.2
 end
+
+# The wave on the DGSEM, 8 × 24 elements of degree 4 with the interface of 32 cells (about 15
+# seconds): the amplitude within 0.35 a0 of Prosperetti's (observed 0.314).
+@testset "the wave on the DGSEM" begin
+    @test last(run_wave(32; d = DGSEM(8, 24, 4))) < 0.35
+end

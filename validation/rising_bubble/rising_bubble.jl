@@ -4,7 +4,8 @@
 # quantities against those of the FEATFLOW groups' finest meshes, which it downloads into data/ on
 # its first run, and of Aland & Voigt's (2012) Model 3, for case 2 over t ≤ 2 too, and plots the
 # centre of mass, the rise velocity and the circularity against TP2D's in output/rising_bubble_1.png
-# and _2.png.
+# and _2.png. With the argument dgsem, the phase field on the DGSEM's K × 2K elements of degree 4 for
+# K = 12, 24 and 48, the interface that of N = 64, 128 and 256 cells.
 using SwirlCFD, Plots, Printf
 import Downloads
 include(joinpath(@__DIR__, "helpers.jl"))
@@ -77,4 +78,36 @@ function study(Nmax = 256)
     end
 end
 
-study(isempty(ARGS) ? 256 : parse(Int, ARGS[1]))
+dgsem_bubble(case, N) = stored("rising_bubble_dgsem", case, N) do
+    r = run_bubble(case, N; d = DGSEM(3N ÷ 16, 3N ÷ 8, 4))
+    (; r.series, r.s.iters)
+end
+
+function dgsem_study()
+    Ns = (64, 128, 256)
+    only_named_runs(dgsem_bubble, [(case, N) for case in (1, 2) for N in Ns])
+    download_data()
+    for case in (1, 2)
+        second = case == 2
+        println("\nCase $case on the DGSEM(K, 2K, 4): M = 1e-5, RK3-CN at its default step to t = 3")
+        println("  ", rpad("", 14), "  c_min    t       v_max    t     ", second ? " v_max,2   t    " : " "^16, "  y_c(3)")
+        f = first(f for f in data_files() if f.case == case)
+        tp = read_series(joinpath(DATA, f.file))
+        row(f.group, benchmark(tp; second_peak = second), second)
+        early = Any[(f.group, early_benchmark(tp))]
+        for N in Ns
+            r = dgsem_bubble(case, N)
+            row("K = $(3N ÷ 16)", benchmark(r.series; second_peak = second), second)
+            push!(early, ("K = $(3N ÷ 16)", early_benchmark(r.series)))
+            @printf("  %-14s ε = 2/%d, %d steps\n", "", N, r.iters)
+        end
+        if second
+            println("\n  Case 2 over t ≤ 2:  c(2)    v_max    t      y_c(2)")
+            for (name, b) in early
+                @printf("  %-14s    %7.4f  %7.4f %6.3f   %7.4f\n", name, b.c2, b.v, b.t_v, b.yc2)
+            end
+        end
+    end
+end
+
+"dgsem" in ARGS ? dgsem_study() : study(isempty(ARGS) ? 256 : parse(Int, ARGS[1]))

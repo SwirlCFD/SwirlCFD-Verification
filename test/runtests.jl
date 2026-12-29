@@ -13,11 +13,11 @@ const VALIDATION = joinpath(ROOT, "validation")
 validation_cases() = filter(c -> isdir(joinpath(VALIDATION, c)), sort(readdir(VALIDATION)))
 
 # The seconds each takes on CI's Linux runners, to balance the parts; one not listed counts as 30.
-const SECONDS_TAKEN = Dict("backward_facing_step" => 24, "capillary_wave" => 22, "cavity_hopf" => 7, "cubic_cavity" => 14,
+const SECONDS_TAKEN = Dict("backward_facing_step" => 24, "capillary_wave" => 40, "cavity_hopf" => 7, "cubic_cavity" => 14,
     "cylinder_channel" => 25, "dam_break" => 20, "differentially_heated_cavity" => 28, "dipole_wall" => 7,
     "exact_solutions" => 46, "free_shear_flows" => 10, "interface_advection" => 17, "les_channel" => 18,
     "lid_driven_cavity" => 30, "mixed_convection" => 31, "non_newtonian_cavity" => 20, "rayleigh_benard" => 34,
-    "rayleigh_taylor" => 10, "rising_bubble" => 73, "static_drop" => 41, "tall_cavity" => 23,
+    "rayleigh_taylor" => 10, "rising_bubble" => 125, "static_drop" => 100, "tall_cavity" => 23,
     "turbulent_backward_step" => 18, "turbulent_channel" => 50, "turbulent_tall_cavity" => 25)
 
 # The cases of part k of n: each, the longest first, goes to the part with the least to do so far.

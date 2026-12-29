@@ -85,3 +85,18 @@ end
     @test abs(b2.v1 / 0.2524 - 1) < 0.08
     @test abs(b2.yc / 1.1380 - 1) < 0.09
 end
+
+# The phase field on the DGSEM, 12 × 24 elements of degree 4 with the interface of 64 cells (about
+# half a minute and ten seconds): case 1 has its peak rise velocity within 15% of 0.2417 (observed
+# 11% below), its centre of mass at t = 3 within 7% of 1.0813 (5.1% below) and its least circularity
+# within 5% of 0.9012 (3.8% above); case 2 its first peak within 8% of 0.2524 (6.0% below) and its
+# centre of mass within 9% of 1.1380 (7.4% below).
+@testset "the bubbles on the DGSEM" begin
+    b1 = benchmark(run_bubble(1, 64; d = DGSEM(12, 24, 4)).series)
+    @test abs(b1.v1 / 0.2417 - 1) < 0.15
+    @test abs(b1.yc / 1.0813 - 1) < 0.07
+    @test abs(b1.c_min / 0.9012 - 1) < 0.05
+    b2 = benchmark(run_bubble(2, 64; d = DGSEM(12, 24, 4)).series)
+    @test abs(b2.v1 / 0.2524 - 1) < 0.08
+    @test abs(b2.yc / 1.1380 - 1) < 0.09
+end

@@ -167,6 +167,7 @@ without the term J·∇u.
 julia --project=. -e 'using Pkg; Pkg.instantiate()'          # once
 julia --project=. validation/rising_bubble/rising_bubble.jl       # N = 64 to 256 (about an hour and a half)
 julia --project=. validation/rising_bubble/rising_bubble.jl 128   # N = 64 and 128 (about 8 minutes)
+julia --project=. validation/rising_bubble/rising_bubble.jl dgsem # the phase field on the DGSEM
 ```
 
 rising_bubble.jl prints the tables above and plots the centre of mass, the rise velocity and the
@@ -198,4 +199,9 @@ phase field's solid, the volume fraction's dashed and the level set's dotted.
   velocity within 3% of 0.2417 (observed 2.2% below), its centre of mass at t = 3 within 1.5% of
   1.0813 (0.89% below) and its least circularity within 1.5% of 0.9012 (1.0% below); case 2 its
   first peak within 8% of 0.2524 (6.8% below) and its centre of mass within 9% of 1.1380 (8.1%
-  below).
+  below);
+- both cases with the phase field on the DGSEM, 12 × 24 elements of degree 4 with the interface of
+  64 cells (about half a minute and ten seconds): case 1 has its peak rise velocity within 15% of
+  0.2417 (observed 11% below), its centre of mass at t = 3 within 7% of 1.0813 (5.1% below) and its
+  least circularity within 5% of 0.9012 (3.8% above); case 2 its first peak within 8% of 0.2524
+  (6.0% below) and its centre of mass within 9% of 1.1380 (7.4% below).

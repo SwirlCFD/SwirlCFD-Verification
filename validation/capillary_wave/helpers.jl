@@ -31,16 +31,22 @@ function amplitude_weights(st, pb::CapillaryWave)
 end
 amplitude(st, w) = sum(w .* view(st.C.φ, 2:size(st.C.φ, 1)-1, 2:size(st.C.φ, 2)-1))
 
+# The same on the DGSEM, by its elements' quadrature.
+function amplitude_weights(st::SwirlCFD.DGState, pb::CapillaryWave)
+    x, y = st.mesh.x, st.mesh.y
+    return cos.(2π .* x.x ./ pb.λ) .* x.ω .* y.ω' ./ pb.λ
+end
+amplitude(st::SwirlCFD.DGState, w) = sum(w .* st.C.φ)
+
 # The wave on N × 3N cells, the interface 2ε wide for ε = 2h, with the mobility M = 1e-4 on every grid
 # (README).
 wave(N) = CapillaryWave(width = 2 / N, mobility = 1e-4)
 
 # The wave from rest to τ = ω0 t = τend with RK3CN. Returns the problem, the solution, τ and the
 # amplitude at each step, and the largest error of the amplitude against Prosperetti's, relative to
-# a0.
-function run_wave(N; τend = 25.0)
+# a0. d is the discretization: MAC2's cells, or the DGSEM's elements for the same interface.
+function run_wave(N; τend = 25.0, d = MAC2(N, 3N))
     pb = wave(N)
-    d = MAC2(N, 3N)
     w = amplitude_weights(SwirlCFD.initial_state(d, pb), pb)
     ω0 = SwirlCFD.capillary_frequency(pb)
     τs, as, err = Float64[], Float64[], Ref(0.0)

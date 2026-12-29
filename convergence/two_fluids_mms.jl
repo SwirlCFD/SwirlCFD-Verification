@@ -5,19 +5,24 @@ using SwirlCFD
 # that ρ and μ vary with the manufactured φ and the momentum carries the mass flux J·∇u, between
 # walls (the generic transient flow) and across periodic sides (the Taylor–Green vortex). As in
 # phase_field_mms.jl, the runs go from the exact state to t = 0.5, RK3-CN at its default step.
+# With the argument dgsem, the DGSEM's on K × K elements of degree 2, 3 and 4 (dgsem/phase_field.jl).
 show_orders(name, e, o) = println(rpad(name, 12), " error ", round.(e, sigdigits = 4), "  order ", round.(o, digits = 2))
 
-function two_fluids_mms(; ns = (16, 32, 64, 128))
+function two_fluids_mms(name_d = "MAC2", make = n -> MAC2(n); ns = (16, 32, 64, 128), letter = "N")
     fluids = TwoFluids(densities = (10.0, 1.0), viscosities = (0.05, 0.005))
     for (name, base) in (("between walls", ManufacturedSolution(generic = true, transient = true)),
                          ("across periodic sides", TaylorGreenVortex(periodic = true)))
         pb = manufactured_phase_field(base; transient = true, fluids)
-        println("\nMAC2, the manufactured phase field with two fluids $name (RK3-CN at its default step, t = 0.5), N = $ns")
-        r = mms_convergence(n -> MAC2(n), ns; pb, tend = 0.5)
+        println("\n$name_d, the manufactured phase field with two fluids $name (RK3-CN at its default step, t = 0.5), $letter = $ns")
+        r = mms_convergence(make, ns; pb, tend = 0.5)
         show_orders("velocity", r.eu, r.order_u)
         show_orders("pressure", r.ep, r.order_p)
         show_orders("φ", r.ec.φ, r.order_c.φ)
     end
 end
 
-two_fluids_mms()
+if "dgsem" in ARGS
+    foreach(p -> two_fluids_mms("DGSEM(K, $p)", K -> DGSEM(K, p); ns = (4, 8, 16), letter = "K"), (2, 3, 4))
+else
+    two_fluids_mms()
+end
