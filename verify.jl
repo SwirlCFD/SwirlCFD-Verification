@@ -74,13 +74,14 @@ function agree(a, b; rtol, atol)
     return abs(x - y) <= max(1.01 * max(unit(a), unit(b)), rtol * max(abs(x), abs(y)), atol)
 end
 
-# A table's lines without the versions, the wall times and trailing blanks.
-lines(file) = [rstrip(replace(l, SECONDS => "(time)")) for l in eachline(file) if !startswith(l, "# SwirlCFD")]
+# A table's lines without the versions, the wall times, what a case ignores and trailing blanks.
+lines(file, ignore = nothing) = [rstrip(replace(l, SECONDS => "(time)", something(ignore, r"(?!)") => "(ignored)"))
+                                 for l in eachline(file) if !startswith(l, "# SwirlCFD")]
 words(line) = split(replace(line, NUMBER => " # "))                  # the text around the numbers
 
 # The lines of two tables that differ, as pairs of the recorded one and the new one.
-function differences(old, new; rtol = 1e-3, atol = 1e-9)
-    a, b = lines(old), lines(new)
+function differences(old, new; rtol = 1e-3, atol = 1e-9, ignore = nothing)
+    a, b = lines(old, ignore), lines(new, ignore)
     length(a) == length(b) || return ["$(length(a)) lines" => "$(length(b)) lines"]
     return [x => y for (x, y) in zip(a, b) if x != y && !(words(x) == words(y) &&
             all(((p, q),) -> agree(p.match, q.match; rtol, atol), zip(eachmatch(NUMBER, x), eachmatch(NUMBER, y))))]
@@ -97,7 +98,8 @@ function compare(names)
             println("- 🆕 $name: nothing recorded yet")
             continue
         else
-            d = differences(old, new; rtol = get(case, "rtol", 1e-3), atol = get(case, "atol", 1e-9))
+            ignore = haskey(case, "ignore") ? Regex(case["ignore"]) : nothing
+            d = differences(old, new; rtol = get(case, "rtol", 1e-3), atol = get(case, "atol", 1e-9), ignore)
             isempty(d) && (println("- ✅ $name"); continue)
             println("- ❌ $name: $(length(d)) line(s) differ\n\n```diff")
             foreach(((x, y),) -> println("- ", x, "\n+ ", y), d)
