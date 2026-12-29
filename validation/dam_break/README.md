@@ -97,7 +97,7 @@ With `DamBreak(level_set = true)` the water is fluid 1 of a conservative level s
 (`ConservativeLevelSet`, Olsson & Kreiss 2005): ψ = ½(1 + tanh(d/(2ε))) of the signed distance d
 from the column's free sides, with ε = h, carried in flux form and reinitialized after each
 half-step, the density linear in ψ and the viscosity harmonic, the surface tension σκ∇ψ
-([src/mac/level_set.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/src/mac/level_set.jl)). The front and the column are h Σ ψ along the
+([src/mac/level_set.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/src/mac/level_set.jl)). The front and the column are h Σ ψ along the
 same rows and columns of cells, in the same runs:
 
 | Z | T, M&M | 80 × 40 | 160 × 80 | 320 × 160 |

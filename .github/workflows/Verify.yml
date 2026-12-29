@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          repository: SwirlCFD/SwirlCFD
+          repository: SwirlCFD/SwirlCFD-Core
           ref: ${{ inputs.swirlcfd }}
           path: SwirlCFD
       # every job runs this commit, whatever happens to the branch meanwhile
@@ -75,7 +75,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          repository: SwirlCFD/SwirlCFD
+          repository: SwirlCFD/SwirlCFD-Core
           ref: ${{ needs.plan.outputs.swirlcfd }}
           path: SwirlCFD
       - uses: julia-actions/setup-julia@v3
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          repository: SwirlCFD/SwirlCFD
+          repository: SwirlCFD/SwirlCFD-Core
           ref: ${{ needs.plan.outputs.swirlcfd }}
           path: SwirlCFD
       - uses: julia-actions/setup-julia@v3
@@ -157,7 +157,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          repository: SwirlCFD/SwirlCFD
+          repository: SwirlCFD/SwirlCFD-Core
           ref: ${{ needs.plan.outputs.swirlcfd }}
           path: SwirlCFD
       - uses: julia-actions/setup-julia@v3

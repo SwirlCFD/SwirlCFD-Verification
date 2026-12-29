@@ -28,7 +28,7 @@ The benchmark's quantities:
 - the pressure difference Δp = p(0.15, 0.2) − p(0.25, 0.2) between the cylinder's front and back,
   each extrapolated along the grid line y = 0.2 by the parabola through the three nearest cells of
   the fluid, each the mean of the two rows on either side of the line (the cells inside the
-  cylinder's forcing points hold its own pressure: [src/mac/bodies.jl](https://github.com/SwirlCFD/SwirlCFD/blob/master/src/mac/bodies.jl));
+  cylinder's forcing points hold its own pressure: [src/mac/bodies.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/src/mac/bodies.jl));
 - in case 2, over its last cycle, from one minimum of C_L to the next, the extremes of C_D and C_L
   and the Strouhal number St = D f/Ū; in case 3, the maxima of C_D and C_L and when they occur, and
   Δp at t = 8.

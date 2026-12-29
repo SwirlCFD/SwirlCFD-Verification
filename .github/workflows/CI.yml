@@ -45,7 +45,7 @@ jobs:
           ref: ${{ inputs.verification || github.ref }}
       - uses: actions/checkout@v7
         with:
-          repository: SwirlCFD/SwirlCFD
+          repository: SwirlCFD/SwirlCFD-Core
           ref: ${{ inputs.swirlcfd || 'master' }}
           path: SwirlCFD
       - uses: julia-actions/setup-julia@v3

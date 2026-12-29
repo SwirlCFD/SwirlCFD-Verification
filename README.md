@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/SwirlCFD/SwirlCFD-Verification/actions/workflows/CI.yml/badge.svg)](https://github.com/SwirlCFD/SwirlCFD-Verification/actions/workflows/CI.yml)
 
-Verification and validation of [SwirlCFD](https://github.com/SwirlCFD/SwirlCFD), a Julia package for
+Verification and validation of [SwirlCFD-Core](https://github.com/SwirlCFD/SwirlCFD-Core), a Julia package for
 incompressible flow. It answers two questions about every version of the solver:
 
 - **Does it solve its equations correctly?** [convergence/](convergence/) measures orders of accuracy
@@ -18,8 +18,8 @@ This repository is one of the three parts of the [SwirlCFD project](https://gith
 
 | | |
 |---|---|
-| [SwirlCFD](https://github.com/SwirlCFD/SwirlCFD) | the solver, a Julia package, with its [documentation](https://swirlcfd.github.io/SwirlCFD/dev/) |
-| [SwirlCFD-app](https://github.com/SwirlCFD/SwirlCFD-app) | the app: the equations and the Julia script of a flow you pick, and a gallery of results, [in the browser](https://swirlcfd.github.io/SwirlCFD-app/) |
+| [SwirlCFD-Core](https://github.com/SwirlCFD/SwirlCFD-Core) | the solver, a Julia package, with its [documentation](https://swirlcfd.github.io/SwirlCFD-Core/dev/) |
+| [SwirlCFD-equations](https://github.com/SwirlCFD/SwirlCFD-equations) | the app: the equations and the Julia script of a flow you pick, and a gallery of results, [in the browser](https://swirlcfd.github.io/SwirlCFD-equations/) |
 | **SwirlCFD-Verification** | the evidence: orders of accuracy, and 23 flows against theory, experiments and other codes |
 
 ## Results
@@ -59,7 +59,7 @@ With Julia 1.10 or later:
 ```bash
 git clone https://github.com/SwirlCFD/SwirlCFD-Verification
 cd SwirlCFD-Verification
-julia --project=. -e 'using Pkg; Pkg.add(url = "https://github.com/SwirlCFD/SwirlCFD"); Pkg.instantiate()'
+julia --project=. -e 'using Pkg; Pkg.add(url = "https://github.com/SwirlCFD/SwirlCFD-Core"); Pkg.instantiate()'
 
 julia --project=. validation/lid_driven_cavity/ghia_re100.jl       # one study, its figures in output/
 julia verify.jl run lid_driven_cavity_re100                        # the same, keeping its tables
@@ -74,7 +74,7 @@ To check a copy of SwirlCFD that you are changing, install it with
 The quick checks have an environment without Plots:
 
 ```bash
-julia --project=test -e 'using Pkg; Pkg.develop(url = "https://github.com/SwirlCFD/SwirlCFD"); Pkg.instantiate()'
+julia --project=test -e 'using Pkg; Pkg.develop(url = "https://github.com/SwirlCFD/SwirlCFD-Core"); Pkg.instantiate()'
 julia --project=test test/runtests.jl                              # all of them
 julia --project=test validation/lid_driven_cavity/test.jl          # one
 ```
