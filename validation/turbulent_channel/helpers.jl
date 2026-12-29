@@ -79,3 +79,14 @@ channel_run(Re_τ, Ny; tol = 1e-8) = simulate(TurbulentChannel(Re_τ = Re_τ), M
 low_re_run(model, Re_τ, Ny; tol = 1e-8) =
     simulate(TurbulentChannel(; Re_τ, L = 4.0, model), MAC2(4, Ny; y = ClusteredSpacing(2.5)), RK3CN(); dt = 0.05, tol,
              maxit = 400_000)
+
+# A run of the DGSEM with Spalart–Allmaras on 1 × K elements of degree p clustered at the walls, to a
+# steady state. The flow is uniform along the channel, so one element along it is enough where it is
+# short: one as long as the channel is high lets a wave along it grow.
+dgsem_run(Re_τ, K, p; spacing = 2.0, tol = 1e-6) =
+    simulate(TurbulentChannel(; Re_τ, L = 0.2, model = SpalartAllmaras()), DGSEM(1, K, p; y = ClusteredSpacing(spacing)),
+             RK3CN(); tol, maxit = 4_000_000)
+
+# u at height y from its polynomials, and its mean over the height by the elements' quadrature.
+dgsem_velocity(st, y) = sum(SCFD.line_weights(st.mesh.y, y) .* @view st.U[1, :])
+dgsem_bulk(st) = sum(st.mesh.y.ω .* @view st.U[1, :]) / 2

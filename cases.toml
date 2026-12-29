@@ -204,6 +204,9 @@ script = "validation/turbulent_channel/channel.jl"
 [turbulent_channel_low_re]
 script = "validation/turbulent_channel/low_re.jl"
 
+[turbulent_channel_dgsem]
+script = "validation/turbulent_channel/dgsem.jl"
+
 [turbulent_tall_cavity_lo]
 script = "validation/turbulent_tall_cavity/betts_bokhari.jl"
 args = ["32", "lo"]
@@ -235,6 +238,9 @@ script = "convergence/dgsem_mms.jl"
 
 [dgsem_stability]
 script = "convergence/dgsem_stability.jl"
+
+[dgsem_turbulence_mms]
+script = "convergence/dgsem_turbulence_mms.jl"
 
 [kepsilon_mms]
 script = "convergence/kepsilon_mms.jl"

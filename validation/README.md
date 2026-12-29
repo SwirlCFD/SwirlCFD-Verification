@@ -59,6 +59,7 @@ julia --project=. validation/tall_cavity/christon.jl                     # 64 ×
 julia --project=. validation/non_newtonian_cavity/syrakos_re1000.jl      # a Bingham plastic at Re = 1000 (about 4 minutes)
 julia --project=. validation/turbulent_channel/channel.jl                # wall functions at Re_τ ≈ 1000 to 5200 (about a minute)
 julia --project=. validation/turbulent_channel/low_re.jl                 # the models that resolve the sublayer at Re_τ ≈ 180 to 590 (about 10 minutes)
+julia --project=. validation/turbulent_channel/dgsem.jl                  # Spalart–Allmaras on the DGSEM (about 20 minutes)
 julia --project=. validation/turbulent_backward_step/driver_seegmiller.jl   # k-ε with wall functions on three grids (about 25 minutes)
 julia --project=. validation/free_shear_flows/spreading.jl               # the mixing layer and the plane jet with four models (about 3 minutes)
 julia --project=. validation/static_drop/static_drop.jl                 # Laplace's law on 32 to 128 cells, a phase field, a volume fraction and a level set (about 5 minutes)
