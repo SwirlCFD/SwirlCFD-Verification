@@ -96,6 +96,29 @@ on the coarser grids, by 0.044% and 0.0099% on 32² and 64² cells (densities 1)
 do not settle: on 128² cells they end at 2.6e-5 with densities 1, above the 5.7e-6 of 64² cells,
 and with densities 1 and 0.1 they grow to 0.038 by t = 2.
 
+## On the DGSEM
+
+The phase field's drop on the `DGSEM`, K × K elements of degree 4 with the interface as wide as on
+32, 64 and 128 cells, ε half an element's width, its fluids of density 1 or of densities 1 and 0.1.
+The runs go to t = 10, long after the drop has settled, instead of to a residual, which levels off
+at rounding, near 5e-10 on 8 × 8 elements. Δp is between the drop's centre and the corner, from the
+polynomials, and R from their integrals:
+
+| fluids | K | ε | steps | R | Δp | \|Δp − σ/R\|/(σ/R) | order | max\|u\|, end | max\|u\|, run |
+|---|---|---|---|---|---|---|---|---|---|
+| densities 1 | 8 | 0.0625 | 5751 | 0.2432 | 4.2451 | 3.25% | | 4.5e-13 | 5.9e-2 |
+| | 16 | 0.03125 | 16267 | 0.2431 | 4.1495 | 0.859% | 1.92 | 2.7e-12 | 8.9e-3 |
+| | 32 | 0.015625 | 46008 | 0.2459 | 4.0731 | 0.166% | 2.37 | 1.7e-11 | 1.7e-2 |
+| densities 1 and 0.1 | 8 | 0.0625 | 7755 | 0.2432 | 4.2451 | 3.25% | | 1.7e-12 | 2.2e-1 |
+| | 16 | 0.03125 | 21934 | 0.2431 | 4.1495 | 0.859% | 1.92 | 8.2e-12 | 1.8e-2 |
+| | 32 | 0.015625 | 62037 | 0.2459 | 4.0731 | 0.166% | 2.37 | 2.9e-11 | 2.8e-2 |
+
+The drop settles at the radii that it does on MAC2, and Δp nears σ/R at the same second order in ε,
+alike with either pair of densities. At rest the velocity is rounding error: the capillary force is
+taken as ∇(μφ) − φ∇μ, the first term by the pressure's own gradient, so that at a uniform μ the
+pressure cancels it exactly. While the profile settles the flow stirs more than on MAC2, up to
+0.059 with densities 1 and 0.22 with 1 and 0.1 on 8 × 8 elements.
+
 ## Running it
 
 ```bash

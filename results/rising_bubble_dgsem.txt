@@ -1,0 +1,28 @@
+# SwirlCFD 0.10.0-alpha (e73a337), Julia 1.13.6, 2026-12-30
+Downloading the benchmark's time series from the FEATFLOW site into /home/runner/work/SwirlCFD-Verification/SwirlCFD-Verification/validation/rising_bubble/data
+
+Case 1 on the DGSEM(K, 2K, 4): M = 1e-5, RK3-CN at its default step to t = 3
+                  c_min    t       v_max    t                       y_c(3)
+  TP2D            0.9012  1.904    0.2417  0.921                     1.0813
+  K = 12          0.9352  2.000    0.2144  1.013                     1.0259
+                 ε = 2/64, 669 steps
+  K = 24          0.9131  1.911    0.2332  0.941                     1.0604
+                 ε = 2/128, 1893 steps
+  K = 48          0.9071  1.930    0.2385  0.920                     1.0739
+                 ε = 2/256, 5352 steps
+
+Case 2 on the DGSEM(K, 2K, 4): M = 1e-5, RK3-CN at its default step to t = 3
+                  c_min    t       v_max    t      v_max,2   t      y_c(3)
+  TP2D            0.5869  2.400    0.2524  0.733    0.2434  2.071    1.1380
+  K = 12          0.5213  3.000    0.2373  0.804    0.1977  1.573    1.0537
+                 ε = 2/64, 429 steps
+  K = 24          0.5050  3.000    0.2464  0.741    0.2158  1.521    1.0985
+                 ε = 2/128, 858 steps
+  K = 48          0.5011  3.000    0.2497  0.731    0.2196  1.851    1.1047
+                 ε = 2/256, 1715 steps
+
+  Case 2 over t ≤ 2:  c(2)    v_max    t      y_c(2)
+  TP2D               0.6913   0.2524  0.733    0.9165
+  K = 12             0.6768   0.2373  0.804    0.8740
+  K = 24             0.6782   0.2464  0.741    0.9036
+  K = 48             0.6844   0.2497  0.731    0.9068

@@ -1,0 +1,31 @@
+# SwirlCFD 0.10.0-alpha (e73a337), Julia 1.13.6, 2026-12-29
+
+DGSEM(K, 2), the manufactured phase field between walls (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (1.328, 0.2933, 0.05172)  order [2.18, 2.5]
+pressure     error (4.352, 0.6805, 0.1096)  order [2.68, 2.63]
+φ            error (0.03448, 0.004668, 0.0008331)  order [2.88, 2.49]
+
+DGSEM(K, 2), the manufactured phase field across periodic sides (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.2273, 0.1304, 0.05099)  order [0.8, 1.35]
+pressure     error (0.1287, 0.04006, 0.01013)  order [1.68, 1.98]
+φ            error (0.05456, 0.01434, 0.0006229)  order [1.93, 4.53]
+
+DGSEM(K, 3), the manufactured phase field between walls (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.589, 0.06801, 0.002349)  order [3.11, 4.86]
+pressure     error (2.169, 0.1414, 0.002523)  order [3.94, 5.81]
+φ            error (0.009009, 0.001352, 7.102e-6)  order [2.74, 7.57]
+
+DGSEM(K, 3), the manufactured phase field across periodic sides (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.1772, 0.03197, 0.001658)  order [2.47, 4.27]
+pressure     error (0.08975, 0.01081, 0.0003006)  order [3.05, 5.17]
+φ            error (0.02061, 0.001012, 1.996e-5)  order [4.35, 5.66]
+
+DGSEM(K, 4), the manufactured phase field between walls (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.1719, 0.004035, 6.541e-5)  order [5.41, 5.95]
+pressure     error (0.1384, 0.003989, 5.45e-5)  order [5.12, 6.19]
+φ            error (0.001848, 3.925e-5, 8.871e-8)  order [5.56, 8.79]
+
+DGSEM(K, 4), the manufactured phase field across periodic sides (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.0473, 0.002355, 0.0001435)  order [4.33, 4.04]
+pressure     error (0.01522, 0.0005965, 3.011e-5)  order [4.67, 4.31]
+φ            error (0.003914, 9.103e-5, 8.565e-7)  order [5.43, 6.73]
