@@ -61,6 +61,9 @@ time, and the centre of mass's height at t = 3:
 | N = 64, ε = 0.03125 (737 steps) | 0.9343 | 1.991 | 0.2144 | 1.014 | 1.0239 |
 | N = 128, ε = 0.015625 (2085 steps) | 0.9127 | 1.931 | 0.2328 | 0.941 | 1.0589 |
 | N = 256, ε = 0.0078125 (5896 steps) | 0.9069 | 1.930 | 0.2380 | 0.920 | 1.0727 |
+| DGSEM, K = 12, ε = 0.03125 (669 steps) | 0.9352 | 2.000 | 0.2144 | 1.013 | 1.0259 |
+| DGSEM, K = 24, ε = 0.015625 (1893 steps) | 0.9131 | 1.911 | 0.2332 | 0.941 | 1.0604 |
+| DGSEM, K = 48, ε = 0.0078125 (5352 steps) | 0.9071 | 1.930 | 0.2385 | 0.920 | 1.0739 |
 | VOF, N = 64 (737 steps) | 0.8994 | 1.763 | 0.2425 | 0.924 | 1.0838 |
 | VOF, N = 128 (2085 steps) | 0.9011 | 1.881 | 0.2422 | 0.921 | 1.0830 |
 | VOF, N = 256 (5896 steps) | 0.9013 | 1.860 | 0.2420 | 0.920 | 1.0825 |
@@ -72,6 +75,10 @@ Each quantity nears the groups' as the grid and the interface are refined: on 25
 circularity is 0.6% above TP2D's, the peak rise velocity 1.5% below and the centre of mass 0.8%
 below, at times within 0.03 of TP2D's. Aland & Voigt's Model 3, with an interface 0.64 times as
 wide, lies between these and the groups' in all three.
+
+The phase field on the DGSEM, on K × 2K elements of degree 4 with the same interfaces, gives the same
+bubble: at each width its peak rise velocity and its centre of mass are within 0.21% of MAC2's and as
+near TP2D's or nearer, on 48 × 96 elements 1.3% and 0.7% below.
 
 With a volume fraction the bubble is within 0.33% of TP2D's in all three on 64 cells already, where
 the phase field is 3.7% to 11% off, and on 256 cells its least circularity and peak rise velocity
@@ -94,6 +101,9 @@ of mass 0.08% above), at times within 0.03 of TP2D's.
 | N = 64 (219 steps) | 0.5456 | 3.000 | 0.2453 | 0.877 | 0.2137 | 1.521 | 1.0895 |
 | N = 128 (619 steps) | 0.5104 | 3.000 | 0.2474 | 0.751 | 0.2128 | 1.502 | 1.0906 |
 | N = 256 (1749 steps) | 0.4998 | 3.000 | 0.2493 | 0.741 | 0.2200 | 1.851 | 1.1042 |
+| DGSEM, K = 12 (429 steps) | 0.5213 | 3.000 | 0.2373 | 0.804 | 0.1977 | 1.573 | 1.0537 |
+| DGSEM, K = 24 (858 steps) | 0.5050 | 3.000 | 0.2464 | 0.741 | 0.2158 | 1.521 | 1.0985 |
+| DGSEM, K = 48 (1715 steps) | 0.5011 | 3.000 | 0.2497 | 0.731 | 0.2196 | 1.851 | 1.1047 |
 | VOF, N = 64 (219 steps) | 0.5197 | 2.986 | 0.2500 | 0.726 | 0.2397 | 1.959 | 1.1414 |
 | VOF, N = 128 (619 steps) | 0.5631 | 2.990 | 0.2508 | 0.722 | 0.2412 | 2.040 | 1.1424 |
 | VOF, N = 256 (1749 steps) | 0.5873 | 2.991 | 0.2506 | 0.731 | 0.2409 | 2.031 | 1.1412 |
@@ -113,6 +123,9 @@ its time, and the centre of mass's height at t = 2:
 | N = 64 | 0.7016 | 0.2453 | 0.877 | 0.8936 |
 | N = 128 | 0.6808 | 0.2474 | 0.751 | 0.8994 |
 | N = 256 | 0.6801 | 0.2493 | 0.741 | 0.9083 |
+| DGSEM, K = 12 | 0.6768 | 0.2373 | 0.804 | 0.8740 |
+| DGSEM, K = 24 | 0.6782 | 0.2464 | 0.741 | 0.9036 |
+| DGSEM, K = 48 | 0.6844 | 0.2497 | 0.731 | 0.9068 |
 | VOF, N = 64 | 0.6760 | 0.2500 | 0.726 | 0.9196 |
 | VOF, N = 128 | 0.7116 | 0.2508 | 0.722 | 0.9170 |
 | VOF, N = 256 | 0.7084 | 0.2506 | 0.731 | 0.9177 |
@@ -129,6 +142,11 @@ the largest rise velocity after t = 1.5 sits at its start on 64 and 128 cells, a
 a small rise to 0.2200 at t = 1.85; on 512 × 1024 cells the velocity rises from 0.2199 at t = 1.5
 to 0.2285 at t = 2, with the centre of mass at t = 3 at 1.1165, so the second peak appears as the
 interface thins.
+
+On the DGSEM 12 × 24 elements are coarse for this case, the first peak 6.0% below TP2D's against
+MAC2's 2.8% on 64 cells. On 48 × 96 it is 1.1% below, at a time within 0.002, with the circularity at
+t = 2 0.007 below and the centre of mass at t = 3 at 1.1047, near MAC2's 1.1042; the second peak is
+as weak, 0.2196 at t = 1.85.
 
 With a volume fraction the bubble keeps near TP2D's to t = 3 on every grid. Its first peak is
 0.2500, 0.2508 and 0.2506 on 64, 128 and 256 cells, 0.7% below TP2D's on 256 cells at a time within

@@ -1,0 +1,31 @@
+# SwirlCFD 0.10.0-alpha (e73a337), Julia 1.13.6, 2026-12-29
+
+DGSEM(K, 2), the manufactured phase field with two fluids between walls (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (1.436, 0.3716, 0.08731)  order [1.95, 2.09]
+pressure     error (41.94, 9.57, 1.141)  order [2.13, 3.07]
+φ            error (0.03455, 0.008092, 0.0009765)  order [2.09, 3.05]
+
+DGSEM(K, 2), the manufactured phase field with two fluids across periodic sides (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.2143, 0.02701, 0.01086)  order [2.99, 1.31]
+pressure     error (0.7294, 0.1263, 0.02251)  order [2.53, 2.49]
+φ            error (0.05492, 0.01437, 0.0006489)  order [1.93, 4.47]
+
+DGSEM(K, 3), the manufactured phase field with two fluids between walls (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.8155, 0.09884, 0.004696)  order [3.04, 4.4]
+pressure     error (29.6, 1.369, 0.05144)  order [4.43, 4.73]
+φ            error (0.0152, 0.001388, 3.11e-5)  order [3.45, 5.48]
+
+DGSEM(K, 3), the manufactured phase field with two fluids across periodic sides (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.03965, 0.008012, 0.0005207)  order [2.31, 3.94]
+pressure     error (0.2016, 0.01562, 0.000984)  order [3.69, 3.99]
+φ            error (0.02087, 0.00101, 2.054e-5)  order [4.37, 5.62]
+
+DGSEM(K, 4), the manufactured phase field with two fluids between walls (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.1759, 0.004062, 0.0001321)  order [5.44, 4.94]
+pressure     error (1.151, 0.05514, 0.000637)  order [4.38, 6.44]
+φ            error (0.002282, 8.293e-5, 2.484e-7)  order [4.78, 8.38]
+
+DGSEM(K, 4), the manufactured phase field with two fluids across periodic sides (RK3-CN at its default step, t = 0.5), K = (4, 8, 16)
+velocity     error (0.01636, 0.0004826, 1.977e-5)  order [5.08, 4.61]
+pressure     error (0.02758, 0.0009874, 4.453e-5)  order [4.8, 4.47]
+φ            error (0.003937, 9.161e-5, 1.474e-6)  order [5.43, 5.96]

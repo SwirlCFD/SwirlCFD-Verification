@@ -661,6 +661,37 @@ gradients now settle: they agree with the repetitions' to rounding (the manufact
 velocity after 50 steps on 16 × 16 cells within 3.8e-14 with RK3-CN and 5.7e-13 with AB2, of
 velocities up to 0.88 and 3.1).
 
+## Phase fields and two fluids (DGSEM)
+
+On the same flows, from the exact state to t = 0.5, on K × K elements of degree p (errors at K = 16,
+orders from K = 8; [phase_field_mms.jl](phase_field_mms.jl) and
+[two_fluids_mms.jl](two_fluids_mms.jl) with the argument `dgsem`). With one fluid:
+
+| Flow | p | velocity | order | pressure | order | φ | order |
+|---|---|---|---|---|---|---|---|
+| between walls | 2 | 5.172e-2 | 2.50 | 1.096e-1 | 2.63 | 8.331e-4 | 2.49 |
+| | 3 | 2.349e-3 | 4.86 | 2.523e-3 | 5.81 | 7.102e-6 | 7.57 |
+| | 4 | 6.541e-5 | 5.95 | 5.450e-5 | 6.19 | 8.871e-8 | 8.79 |
+| across periodic sides | 2 | 5.099e-2 | 1.35 | 1.013e-2 | 1.98 | 6.229e-4 | 4.53 |
+| | 3 | 1.658e-3 | 4.27 | 3.006e-4 | 5.17 | 1.996e-5 | 5.66 |
+| | 4 | 1.435e-4 | 4.04 | 3.011e-5 | 4.31 | 8.565e-7 | 6.73 |
+
+and with two, of densities 10 and 1 and viscosities 0.05 and 0.005:
+
+| Flow | p | velocity | order | pressure | order | φ | order |
+|---|---|---|---|---|---|---|---|
+| between walls | 2 | 8.731e-2 | 2.09 | 1.141 | 3.07 | 9.765e-4 | 3.05 |
+| | 3 | 4.696e-3 | 4.40 | 5.144e-2 | 4.73 | 3.110e-5 | 5.48 |
+| | 4 | 1.321e-4 | 4.94 | 6.370e-4 | 6.44 | 2.484e-7 | 8.38 |
+| across periodic sides | 2 | 1.086e-2 | 1.31 | 2.251e-2 | 2.49 | 6.489e-4 | 4.47 |
+| | 3 | 5.207e-4 | 3.94 | 9.840e-4 | 3.99 | 2.054e-5 | 5.62 |
+| | 4 | 1.977e-5 | 4.61 | 4.453e-5 | 4.47 | 1.474e-6 | 5.96 |
+
+Between walls every order at p = 3 and 4 is p + 1 or more, but for the velocity's 4.94 with two
+fluids at p = 4. Across periodic sides, the Taylor–Green vortex at Re = 100, the orders at p = 3 and
+4 are 3.94 to 6.73, and at p = 2 the velocity is still short of its rate on these meshes, as it is
+without a phase field ([3D (DGSEM)](#3d-dgsem)).
+
 ## Volumes of fluid (MAC2)
 
 [test/test_volume_of_fluid.jl](https://github.com/SwirlCFD/SwirlCFD-Core/blob/master/test/test_volume_of_fluid.jl). The
@@ -934,8 +965,8 @@ julia --project=. convergence/density_mms.jl        # variable density, MAC2 and
 julia --project=. convergence/kepsilon_mms.jl       # the k-ε models: orders in space (velocity, pressure, k and ε; the low-Reynolds-number models uniform and clustered) and in time
 julia --project=. convergence/komega_sa_mms.jl      # the k-ω models and Spalart–Allmaras: orders in space (velocity, pressure and the fields; about 5 minutes)
 julia --project=. convergence/dgsem_turbulence_mms.jl   # Spalart–Allmaras on the DGSEM (with the argument komega the k-ω models, with kepsilon the k-ε ones): orders in space at p = 2, 3 and 4
-julia --project=. convergence/phase_field_mms.jl           # phase fields: orders in space (velocity, pressure and φ, between walls and periodic; about a minute)
-julia --project=. convergence/two_fluids_mms.jl            # two fluids: orders in space (velocity, pressure and φ, densities 10:1, between walls and periodic; about a minute)
+julia --project=. convergence/phase_field_mms.jl           # phase fields: orders in space (velocity, pressure and φ, between walls and periodic; about a minute); with the argument dgsem on the DGSEM
+julia --project=. convergence/two_fluids_mms.jl            # two fluids: orders in space (velocity, pressure and φ, densities 10:1, between walls and periodic; about a minute); with the argument dgsem on the DGSEM
 julia --project=. convergence/vof_curvature.jl             # volumes of fluid: the height functions' curvature on circles of radius 2 to 40 cells, from three columns and from five (a few seconds)
 julia --project=. convergence/buoyant_turbulence_mms.jl   # every turbulence model with a buoyant scalar: orders in space (velocity, pressure, the fields and the scalar; about 3 minutes)
 julia --project=. convergence/stretched_mms.jl      # stretched grids, MAC2 and the DGSEM (argument mac2 or dgsem for one): orders in space through every kind of side (pressure, a scalar, TVD limiters, variable viscosity and density too) and in time, a thin layer, the cavity at Re = 1000
