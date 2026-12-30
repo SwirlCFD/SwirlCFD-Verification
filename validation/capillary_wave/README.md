@@ -52,6 +52,21 @@ M falling as ε² (1e-4 on 64 cells) it falls to 0.0396 on 128 cells and then ri
 there the wave decays too fast with M = 2.5e-5, its error 0.034 by τ = 10, against 0.0072 with
 M = 1e-4.
 
+## On the DGSEM
+
+The same interfaces on the `DGSEM`, K × 3K elements of degree 4, each 4ε/3 wide:
+
+| K | ε | steps | max\|a − a_P\|/a₀ | order |
+|---|---|---|---|---|
+| 12 | 0.0625 | 2372 | 0.307 | |
+| 24 | 0.03125 | 6709 | 0.154 | 1.00 |
+| 48 | 0.015625 | 18974 | 0.0517 | 1.57 |
+
+These are the errors of the interface's width, as on MAC2's finer grids: at ε = 1/16 MAC2 gives
+0.308 on 64 and 128 cells, and at ε = 1/32 0.160 on 128. Wider elements are too coarse for a thin
+interface. On elements 2ε wide the error is 0.314, 0.192 and 0.140 at the three widths, the last
+nearly three times as large.
+
 ## Running it
 
 ```bash
